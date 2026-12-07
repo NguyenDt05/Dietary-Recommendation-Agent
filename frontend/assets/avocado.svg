@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 180" role="img" aria-label="Thớt gỗ với bơ và cà chua">
+  <defs>
+    <radialGradient id="tom2" cx=".35" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ff7a5c"/>
+      <stop offset="1" stop-color="#d63a22"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-14 110 110)">
+    <rect x="34" y="62" width="170" height="104" rx="18" fill="#dca46a"/>
+    <rect x="34" y="62" width="170" height="104" rx="18" fill="none" stroke="#bf8448" stroke-width="2"/>
+    <path d="M52 86h130M52 112h130M52 138h130" stroke="#c99257" stroke-width="1.5" opacity=".5"/>
+    <circle cx="188" cy="80" r="6" fill="#f6efe4"/>
+  </g>
+  <!-- bơ -->
+  <g transform="rotate(-20 110 116)">
+    <ellipse cx="110" cy="116" rx="38" ry="30" fill="#33592a"/>
+    <ellipse cx="110" cy="116" rx="33" ry="25" fill="#bcd96b"/>
+    <ellipse cx="110" cy="116" rx="27" ry="19" fill="#dcec9a"/>
+    <circle cx="114" cy="118" r="13" fill="#8a5a33"/>
+    <ellipse cx="110" cy="113" rx="4" ry="3" fill="#c08a5c"/>
+  </g>
+  <!-- cà chua -->
+  <circle cx="160" cy="34" r="16" fill="url(#tom2)"/><ellipse cx="154" cy="28" rx="5" ry="3" fill="#fff" opacity=".5"/>
+  <path d="M160 18l-6 5 6 1 6-1z" fill="#3d7a2e"/>
+  <circle cx="186" cy="60" r="13" fill="url(#tom2)"/><ellipse cx="181" cy="55" rx="4" ry="2.5" fill="#fff" opacity=".5"/>
+  <circle cx="140" cy="62" r="11" fill="url(#tom2)"/>
+  <!-- lá húng -->
+  <path d="M120 26c10-12 26-12 34-2-12 2-22 4-34 2z" fill="#5f9f3f"/>
+  <path d="M176 92c10-6 22-2 26 8-10 0-18-2-26-8z" fill="#6aae46"/>
+  <!-- hạt -->
+  <g fill="#e2c48e"><ellipse cx="40" cy="150" rx="4" ry="2.5"/><ellipse cx="52" cy="160" rx="4" ry="2.5"/><ellipse cx="30" cy="164" rx="4" ry="2.5"/></g>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "datasets": [
+    {
+      "id": "cgmacros",
+      "title": "CGMacros: a scientific dataset for personalized nutrition and diet monitoring",
+      "version": "1.0.0",
+      "source": "PhysioNet",
+      "url": "https://physionet.org/content/cgmacros/1.0.0/",
+      "file_base_url": "https://physionet.org/files/cgmacros/1.0.0/",
+      "doi": "10.13026/3z8q-x658",
+      "access": "open access",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "checksums_url": "https://physionet.org/files/cgmacros/1.0.0/SHA256SUMS.txt",
+      "local_directory": "backend/data/datasets/cgmacros/raw",
+      "files_sha256": {
+        "CGMacros_dateshifted365.zip": "05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d",
+        "DataDictionary.pdf": "f161ff8df4bd95efa79d3daa8aba5eab754df287ab0f4dfc74bce156f6862c1a",
+        "DataDictionary_Bio.csv": "2d5b4c27873284ddbf218df51172b69ffa9caf6e97a3a122977b7a2761da4c61",
+        "DataDictionary_CGMacros-00X.csv": "db7bf114d61b90fc5de43fed5e5cd6ba33af37e900a706e1b5747d7b0ffac3f8",
+        "DataDictionary_Gut_Health_Test.csv": "fbc7555aacb93b2fb107b65db8d4a3d88d3546e7818fe5378fd2840cdceeb1b0",
+        "DataDictionary_Microbes.csv": "eb75be859489f59f6b81c3f8d29c307f078498655b4ae0878e1aa49a57d61f76",
+        "LICENSE.txt": "a2370e85832c5505829d586629b8806e597f5047688315626287bf0a956ca9f6"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "id": "cgmacros-scientific-data-2025",
+      "title": "CGMacros: a pilot scientific dataset for personalized nutrition and diet monitoring",
+      "doi": "10.1038/s41597-025-05851-7",
+      "article_url": "https://www.nature.com/articles/s41597-025-05851-7",
+      "pdf_url": "https://www.nature.com/articles/s41597-025-05851-7.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256_observed": "9a1009224ef6268c746977662fe07044289a317c1bf1feb4f8975c5a53d79d95",
+      "local_path": "backend/data/papers/cgmacros_scientific_data_2025.pdf"
+    }
+  ]
+}

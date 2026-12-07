@@ -1,0 +1,277 @@
+{
+  "dataset": "CGMacros v1.0.0",
+  "dataset_doi": "10.13026/3z8q-x658",
+  "target": "target_glucose_120m_mg_dl",
+  "unit": "mg/dL",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "participants": [
+        "CGMacros-001",
+        "CGMacros-004",
+        "CGMacros-005",
+        "CGMacros-010",
+        "CGMacros-011",
+        "CGMacros-012",
+        "CGMacros-013",
+        "CGMacros-014",
+        "CGMacros-017",
+        "CGMacros-019",
+        "CGMacros-020",
+        "CGMacros-021",
+        "CGMacros-022",
+        "CGMacros-023",
+        "CGMacros-026",
+        "CGMacros-027",
+        "CGMacros-028",
+        "CGMacros-029",
+        "CGMacros-031",
+        "CGMacros-032",
+        "CGMacros-033",
+        "CGMacros-034",
+        "CGMacros-035",
+        "CGMacros-036",
+        "CGMacros-041",
+        "CGMacros-042",
+        "CGMacros-043",
+        "CGMacros-044",
+        "CGMacros-046",
+        "CGMacros-048",
+        "CGMacros-049"
+      ],
+      "participant_count": 31,
+      "sample_count": 882
+    },
+    "validation": {
+      "participants": [
+        "CGMacros-003",
+        "CGMacros-006",
+        "CGMacros-030",
+        "CGMacros-038",
+        "CGMacros-039",
+        "CGMacros-047"
+      ],
+      "participant_count": 6,
+      "sample_count": 171
+    },
+    "test": {
+      "participants": [
+        "CGMacros-002",
+        "CGMacros-007",
+        "CGMacros-008",
+        "CGMacros-009",
+        "CGMacros-015",
+        "CGMacros-016",
+        "CGMacros-018",
+        "CGMacros-045"
+      ],
+      "participant_count": 8,
+      "sample_count": 194
+    }
+  },
+  "split_sha256": {
+    "train": "fc5347d798b7ce1acb6764602307e0f6d6566548220d055683e203d60fc6df7e",
+    "validation": "aa57e3997c8728bc462169b676fb2fe29747c7f0f476460d009534beca2de24e",
+    "test": "4f0fda6c11fd0cbed5defd3932bee703d63081971d013e62024a4351e7d7f605"
+  },
+  "training": {
+    "max_epochs": 300,
+    "epochs_run": 103,
+    "best_epoch": 78,
+    "patience": 25,
+    "dropout": 0.15,
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "validation_mae": 29.913943759850802,
+    "delta_mean": 22.093348450491305,
+    "delta_scale": 41.15967822657957
+  },
+  "m0_protocol": "Global M0 posterior trained on the same train meals; type2 prior fallback; unavailable GI/GL and insulin dose fixed to zero. This is a reduced-input M0 comparison, not the full live M0.",
+  "baseline_protocol": "Predict 120-minute glucose equal to premeal glucose.",
+  "metrics": {
+    "M1_MLP": {
+      "count": 194,
+      "mae": 20.30891276057874,
+      "rmse": 28.192792464866937,
+      "bias": -2.3457081291019692
+    },
+    "M0_available_features": {
+      "count": 194,
+      "mae": 23.816049320379832,
+      "rmse": 30.71131128106398,
+      "bias": 4.142729904061861
+    },
+    "premeal_persistence": {
+      "count": 194,
+      "mae": 28.476288659793813,
+      "rmse": 38.09149712854169,
+      "bias": -23.292096219931267
+    }
+  },
+  "by_participant": {
+    "CGMacros-002": {
+      "M1_MLP": {
+        "count": 22,
+        "mae": 20.731661471628875,
+        "rmse": 25.614702294668632,
+        "bias": -5.183017291325129
+      },
+      "M0_available_features": {
+        "count": 22,
+        "mae": 27.284578771412193,
+        "rmse": 31.998085592705767,
+        "bias": 6.427013711038251
+      },
+      "premeal_persistence": {
+        "count": 22,
+        "mae": 28.224242424242426,
+        "rmse": 39.28000493735696,
+        "bias": -24.56363636363636
+      }
+    },
+    "CGMacros-007": {
+      "M1_MLP": {
+        "count": 13,
+        "mae": 17.05084490920577,
+        "rmse": 22.84279829958143,
+        "bias": -7.503075979658947
+      },
+      "M0_available_features": {
+        "count": 13,
+        "mae": 20.749529014471687,
+        "rmse": 24.589448083896507,
+        "bias": 8.537235613904954
+      },
+      "premeal_persistence": {
+        "count": 13,
+        "mae": 25.661538461538463,
+        "rmse": 32.70347481472366,
+        "bias": -23.107692307692307
+      }
+    },
+    "CGMacros-008": {
+      "M1_MLP": {
+        "count": 30,
+        "mae": 16.20622168183569,
+        "rmse": 18.87293298216739,
+        "bias": -5.519512810934446
+      },
+      "M0_available_features": {
+        "count": 30,
+        "mae": 15.416669749398322,
+        "rmse": 19.321568549342892,
+        "bias": -1.1583673175843738
+      },
+      "premeal_persistence": {
+        "count": 30,
+        "mae": 32.951111111111125,
+        "rmse": 37.497974266273026,
+        "bias": -30.875555555555568
+      }
+    },
+    "CGMacros-009": {
+      "M1_MLP": {
+        "count": 32,
+        "mae": 21.31047987925144,
+        "rmse": 29.093840871817,
+        "bias": -5.891501350919923
+      },
+      "M0_available_features": {
+        "count": 32,
+        "mae": 16.944756199302653,
+        "rmse": 24.996019621414426,
+        "bias": -3.5535249375205513
+      },
+      "premeal_persistence": {
+        "count": 32,
+        "mae": 30.23333333333333,
+        "rmse": 36.648874471121204,
+        "bias": -27.59583333333333
+      }
+    },
+    "CGMacros-015": {
+      "M1_MLP": {
+        "count": 24,
+        "mae": 15.75642758757852,
+        "rmse": 29.014288166483553,
+        "bias": 11.576446206234701
+      },
+      "M0_available_features": {
+        "count": 24,
+        "mae": 30.563598416281263,
+        "rmse": 33.39006050884467,
+        "bias": 30.563598416281263
+      },
+      "premeal_persistence": {
+        "count": 24,
+        "mae": 12.905555555555557,
+        "rmse": 18.587839513450124,
+        "bias": -4.477777777777779
+      }
+    },
+    "CGMacros-016": {
+      "M1_MLP": {
+        "count": 18,
+        "mae": 14.899050822763185,
+        "rmse": 17.841955379010503,
+        "bias": 10.292338128362022
+      },
+      "M0_available_features": {
+        "count": 18,
+        "mae": 21.84528831279819,
+        "rmse": 26.183593100298193,
+        "bias": 15.84081965777269
+      },
+      "premeal_persistence": {
+        "count": 18,
+        "mae": 16.15555555555555,
+        "rmse": 21.31917354152893,
+        "bias": -11.525925925925925
+      }
+    },
+    "CGMacros-018": {
+      "M1_MLP": {
+        "count": 27,
+        "mae": 19.36658734378062,
+        "rmse": 25.395727356991234,
+        "bias": 2.6698525999356177
+      },
+      "M0_available_features": {
+        "count": 27,
+        "mae": 19.645723376393626,
+        "rmse": 23.706717822782636,
+        "bias": 4.8964548201109706
+      },
+      "premeal_persistence": {
+        "count": 27,
+        "mae": 23.049382716049376,
+        "rmse": 30.38716699028511,
+        "bias": -21.054320987654318
+      }
+    },
+    "CGMacros-045": {
+      "M1_MLP": {
+        "count": 28,
+        "mae": 33.029089198998186,
+        "rmse": 43.036711388057036,
+        "bias": -15.163228457214387
+      },
+      "M0_available_features": {
+        "count": 28,
+        "mae": 38.87144944111099,
+        "rmse": 48.96306008391348,
+        "bias": -16.11036934575253
+      },
+      "premeal_persistence": {
+        "count": 28,
+        "mae": 49.67857142857143,
+        "rmse": 61.838130990873616,
+        "bias": -35.18333333333333
+      }
+    }
+  },
+  "limitations": [
+    "CGM values in the source are interpolated to minute intervals.",
+    "Research model; not clinically validated."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "reviewed_at": "2026-11-27",
+  "method": "Tóm tắt biên soạn từ các trang nguồn; không sao chép toàn văn và không dùng làm dữ liệu huấn luyện mô hình.",
+  "items": [
+    {
+      "id": "lc_overview",
+      "topic": "Tổng quan",
+      "title": "Đái tháo đường: triệu chứng, nguyên nhân, chẩn đoán và điều trị",
+      "publisher": "Nhà thuốc FPT Long Châu",
+      "url": "https://nhathuoclongchau.com.vn/benh/benh-tieu-duong-289.html",
+      "keywords": ["đái tháo đường là gì", "tiểu đường là gì", "type 1 type 2", "tuýp 1 tuýp 2"],
+      "summary": "Đái tháo đường là tình trạng glucose máu tăng do cơ thể thiếu insulin hoặc sử dụng insulin không hiệu quả. Típ 1 thường liên quan đến thiếu insulin nặng; típ 2 thường liên quan đến đề kháng insulin. Cần xét nghiệm và đánh giá y tế để xác định loại bệnh."
+    },
+    {
+      "id": "vm_symptoms",
+      "topic": "Triệu chứng",
+      "title": "Triệu chứng sớm của đái tháo đường type 2",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/dau-hieu-som-cua-tieu-duong-type-2-vi",
+      "keywords": ["triệu chứng", "dấu hiệu", "khát nước", "tiểu nhiều", "sụt cân"],
+      "summary": "Đái tháo đường típ 2 có thể tiến triển âm thầm và ít biểu hiện. Khát nhiều, tiểu nhiều, mệt hoặc sụt cân là những dấu hiệu cần chú ý, nhưng triệu chứng riêng lẻ không xác định được bệnh; hãy trao đổi với nhân viên y tế về xét nghiệm phù hợp."
+    },
+    {
+      "id": "lc_risk",
+      "topic": "Yếu tố nguy cơ",
+      "title": "Đái tháo đường: triệu chứng, nguyên nhân, chẩn đoán và điều trị",
+      "publisher": "Nhà thuốc FPT Long Châu",
+      "url": "https://nhathuoclongchau.com.vn/benh/benh-tieu-duong-289.html",
+      "keywords": ["nguy cơ", "nguyên nhân", "di truyền", "béo phì", "ít vận động"],
+      "summary": "Các yếu tố liên quan đến nguy cơ đái tháo đường típ 2 gồm tiền sử gia đình, thừa cân, ít vận động, tăng huyết áp và từng có rối loạn đường huyết. Có yếu tố nguy cơ không đồng nghĩa đã mắc bệnh; việc tầm soát cần trao đổi với cơ sở y tế."
+    },
+    {
+      "id": "vm_tests",
+      "topic": "Xét nghiệm",
+      "title": "Các xét nghiệm cần thực hiện trong chẩn đoán đái tháo đường",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/cac-xet-nghiem-can-thuc-hien-trong-chan-doan-dai-thao-duong-vi",
+      "keywords": ["xét nghiệm", "chẩn đoán", "hba1c", "a1c", "đường huyết lúc đói"],
+      "summary": "Các xét nghiệm dùng để đánh giá đái tháo đường có thể gồm glucose máu lúc đói, HbA1c, nghiệm pháp dung nạp glucose hoặc glucose máu ngẫu nhiên trong hoàn cảnh phù hợp. Bác sĩ cần diễn giải kết quả cùng triệu chứng và có thể yêu cầu xác nhận lại."
+    },
+    {
+      "id": "vm_complications",
+      "topic": "Biến chứng",
+      "title": "Các biến chứng nguy hiểm của bệnh đái tháo đường type 2",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/cac-bien-chung-nguy-hiem-cua-benh-dai-thao-duong-type-2-vi",
+      "keywords": ["biến chứng", "tim mạch", "thận", "mắt", "thần kinh"],
+      "summary": "Đường huyết cao kéo dài có thể ảnh hưởng đến tim mạch, thận, mắt và thần kinh. Theo dõi định kỳ, kiểm soát đường huyết và các yếu tố nguy cơ theo kế hoạch của bác sĩ giúp phát hiện vấn đề sớm."
+    },
+    {
+      "id": "vm_hypo",
+      "topic": "Hạ đường huyết",
+      "title": "Các triệu chứng tụt đường huyết",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/cac-trieu-chung-tut-duong-huyet-vi",
+      "keywords": ["hạ đường huyết", "tụt đường", "run tay", "vã mồ hôi", "đói lả"],
+      "summary": "Hạ đường huyết có thể gây đói, run, vã mồ hôi, hồi hộp hoặc lú lẫn. Nếu nghi ngờ, hãy đo đường huyết nếu có thể và làm theo kế hoạch xử trí đã được nhân viên y tế hướng dẫn. Người lú lẫn nặng, co giật hoặc bất tỉnh cần được cấp cứu; không cho ăn uống qua miệng khi họ không tỉnh táo."
+    },
+    {
+      "id": "vm_hyper",
+      "topic": "Tăng đường huyết",
+      "title": "Cách xử trí tăng đường huyết",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/cach-xu-tri-tang-duong-huyet-vi",
+      "keywords": ["tăng đường huyết", "đường huyết cao", "khát nhiều", "ceton", "nôn"],
+      "summary": "Tăng đường huyết có thể gây khát nhiều và tiểu nhiều; đôi khi không có dấu hiệu sớm. Nếu chỉ số cao kéo dài hoặc kèm nôn, đau bụng, lơ mơ hay không uống được, hãy liên hệ cơ sở y tế ngay. Không tự chỉnh thuốc hoặc insulin theo câu trả lời của chatbot."
+    },
+    {
+      "id": "lc_foot",
+      "topic": "Chăm sóc bàn chân",
+      "title": "Các cách chăm sóc bàn chân cho người tiểu đường",
+      "publisher": "Nhà thuốc FPT Long Châu",
+      "url": "https://nhathuoclongchau.com.vn/bai-viet/cac-cach-cham-soc-ban-chan-cho-nguoi-tieu-duong-60552.html",
+      "keywords": ["bàn chân", "loét chân", "vết thương", "chăm sóc chân"],
+      "summary": "Người đái tháo đường nên quan sát bàn chân mỗi ngày để phát hiện vết cắt, phồng rộp hoặc đổi màu; rửa và lau khô chân, dùng giày dép phù hợp. Vết thương, đặc biệt khi đỏ, sưng hoặc lâu lành, cần được nhân viên y tế kiểm tra."
+    },
+    {
+      "id": "vm_nutrition",
+      "topic": "Dinh dưỡng",
+      "title": "Chế độ dinh dưỡng và luyện tập cho người bệnh tiểu đường",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/che-do-dinh-duong-va-luyen-tap-cho-nguoi-benh-tieu-duong-vi",
+      "keywords": ["dinh dưỡng", "ăn uống", "ăn gì", "nên ăn", "tinh bột", "thực phẩm", "bữa ăn"],
+      "summary": "Chế độ ăn cho người đái tháo đường cần cân đối các nhóm thực phẩm và khẩu phần; không nên tự loại bỏ hoàn toàn tinh bột. Lựa chọn món và lượng ăn nên phù hợp với điều trị, vận động và mục tiêu cá nhân do nhân viên y tế hướng dẫn."
+    },
+    {
+      "id": "vm_activity",
+      "topic": "Vận động",
+      "title": "Cảnh giác biến chứng thần kinh ở bệnh nhân đái tháo đường",
+      "publisher": "Vinmec",
+      "url": "https://www.vinmec.com/vie/bai-viet/canh-giac-bien-chung-kinh-o-benh-nhan-dai-thao-duong-vi",
+      "keywords": ["vận động", "tập thể dục", "đi bộ", "hoạt động thể lực"],
+      "summary": "Vận động thường xuyên là một phần của kế hoạch quản lý đái tháo đường. Cường độ và hình thức nên phù hợp với sức khỏe, thuốc đang dùng và tình trạng bàn chân; trao đổi với bác sĩ khi mới bắt đầu hoặc thay đổi nhiều mức vận động."
+    }
+  ]
+}

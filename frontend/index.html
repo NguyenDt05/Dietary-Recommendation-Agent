@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý sức khỏe đái tháo đường</title>
+  <link rel="icon" href="assets/bowl.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261202-chat-ui">
+</head>
+<body>
+  <!-- ============================== ĐẦU TRANG -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="assets/bowl.svg" alt="">
+      <div>
+        <h1>Trợ lý sức khỏe đái tháo đường</h1>
+        <p>Tra cứu kiến thức có nguồn và theo dõi bữa ăn</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Chức năng">
+      <button class="tab active" data-tab="today" role="tab"><i data-icon="home"></i><span>Hôm nay</span></button>
+      <button class="tab" data-tab="chat" role="tab"><i data-icon="message"></i><span>Trợ lý AI</span></button>
+      <button class="tab" data-tab="recommend" role="tab"><i data-icon="utensils"></i><span>Gợi ý bữa ăn</span></button>
+      <button class="tab" data-tab="feedback" role="tab"><i data-icon="message"></i><span>Phản hồi sau ăn</span></button>
+      <button class="tab" data-tab="history" role="tab"><i data-icon="clock"></i><span>Lịch sử</span></button>
+      <button class="tab" data-tab="profile" role="tab"><i data-icon="user"></i><span>Hồ sơ</span></button>
+    </nav>
+
+    <div class="user-area">
+      <div class="user-card">
+        <span class="avatar"><i data-icon="user"></i></span>
+        <label class="user-select">
+          <span>Người dùng</span>
+          <select id="userSelect" aria-label="Chọn người dùng" data-variant="user"></select>
+        </label>
+      </div>
+      <button id="newUserBtn" class="btn outline" type="button"><i data-icon="plus"></i>Mới</button>
+      <span id="llmBadge" class="badge" title="Trạng thái LLM">LLM: …</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============================== CỘT BÊN -->
+    <aside class="side" aria-live="polite">
+      <img class="side-leaf l1" src="assets/leaf.svg" alt="">
+      <img class="side-leaf l2" src="assets/leaf.svg" alt="">
+      <img class="side-leaf l3" src="assets/leaf.svg" alt="">
+      <div class="side-text">
+        <h2 id="sideTitle">Hôm nay</h2>
+        <p id="sideDesc"></p>
+      </div>
+      <img class="side-art" src="assets/bowl.svg" alt="">
+      <div class="tip">
+        <span class="tip-icon"><i data-icon="bulb"></i></span>
+        <p id="sideTip"></p>
+      </div>
+    </aside>
+
+    <main>
+
+      <!-- ============================== HÔM NAY -->
+      <section id="tab-today" class="panel">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <span class="icon-tile"><i data-icon="flame"></i></span>
+              <div><h2>Năng lượng hôm nay</h2><p>Lượng calo đã nạp so với ngưỡng bác sĩ chỉ định.</p></div>
+            </div>
+            <div id="todayCalories" class="muted">Chưa có dữ liệu.</div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="icon-tile"><i data-icon="activity"></i></span>
+              <div><h2>Cần nhập đường huyết sau ăn</h2><p>Các bữa đã ăn đang chờ chỉ số 2 giờ sau ăn.</p></div>
+            </div>
+            <div id="todayPending" class="muted">Không có bữa nào đang chờ.</div>
+          </div>
+        </div>
+        <div class="card has-art">
+          <img class="card-art" src="assets/clipboard.svg" alt="">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="sparkle"></i></span>
+            <div><h2>Bắt đầu</h2><p>Tra cứu kiến thức và theo dõi bữa ăn trong cùng một nơi.</p></div>
+          </div>
+          <ol class="steps">
+            <li><span class="step-no">1</span><div><b>Trợ lý AI</b>: hỏi về sức khỏe hoặc dự án và mở nguồn tham khảo dưới câu trả lời.</div></li>
+            <li><span class="step-no">2</span><div><b>Hồ sơ</b>: nhập chỉ số cơ thể, ngưỡng calo bác sĩ cho phép, dị ứng và khẩu vị.</div></li>
+            <li><span class="step-no">3</span><div><b>Gợi ý bữa ăn</b>: trước khi ăn, nhập đường huyết hiện tại và chọn bữa.</div></li>
+            <li><span class="step-no">4</span><div><b>Phản hồi sau ăn</b>: sau 2 giờ, nhập đường huyết và đánh giá món. Hệ thống sẽ học từ đó.</div></li>
+          </ol>
+          <p class="small muted" id="disclaimerToday"></p>
+        </div>
+      </section>
+
+      <!-- ============================== TRỢ LÝ AI -->
+      <section id="tab-chat" class="panel" hidden>
+        <div class="card chat-card">
+          <div class="card-head chat-header">
+            <span class="icon-tile"><i data-icon="message"></i></span>
+            <div><h2>Trợ lý AI</h2><p>Hỏi về sức khỏe, dinh dưỡng hoặc mã nguồn dự án.</p></div>
+            <button type="button" id="newChatBtn" class="btn outline small-btn chat-new"><i data-icon="plus"></i>Cuộc trò chuyện mới</button>
+          </div>
+          <div id="chatWelcome" class="chat-welcome">
+            <span class="chat-welcome-icon"><i data-icon="sparkle"></i></span>
+            <h3>Mình có thể giúp gì cho bạn?</h3>
+            <p>Chọn câu hỏi gợi ý hoặc nhập câu hỏi bên dưới.</p>
+            <div class="chat-prompts" aria-label="Câu hỏi gợi ý">
+              <button type="button" class="chat-prompt" data-chat-question="Triệu chứng sớm của tiểu đường là gì?"><i data-icon="activity"></i>Triệu chứng sớm</button>
+              <button type="button" class="chat-prompt" data-chat-question="Cần làm xét nghiệm gì để đánh giá tiểu đường?"><i data-icon="droplet"></i>Xét nghiệm</button>
+              <button type="button" class="chat-prompt" data-chat-question="Biến chứng của tiểu đường là gì?"><i data-icon="heart"></i>Biến chứng</button>
+              <button type="button" class="chat-prompt" data-chat-question="Chăm sóc bàn chân khi bị tiểu đường thế nào?"><i data-icon="shield"></i>Chăm sóc bàn chân</button>
+              <button type="button" class="chat-prompt" data-chat-question="Hàm Coordinator.call gọi agent như thế nào?"><i data-icon="info"></i>Kiến trúc dự án</button>
+            </div>
+          </div>
+          <div id="chatMessages" class="chat-messages" role="log" aria-label="Cuộc trò chuyện" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <div class="chat-compose">
+              <label class="sr-only" for="chatInput">Câu hỏi của bạn</label>
+              <textarea id="chatInput" name="message" rows="2" minlength="2" maxlength="500" required placeholder="Nhắn cho Trợ lý AI…"></textarea>
+              <button class="btn primary" type="submit" aria-label="Gửi tin nhắn"><i data-icon="arrowRight"></i><span>Gửi</span></button>
+            </div>
+            <p class="chat-hint">Enter để gửi · Shift+Enter để xuống dòng. Nội dung nghiên cứu chưa được kiểm chứng lâm sàng.</p>
+          </form>
+        </div>
+        <div class="card chat-info-card">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="shield"></i></span>
+            <div><h2>Nguồn và phạm vi</h2><p>Thông tin để bạn đối chiếu khi đọc câu trả lời.</p></div>
+          </div>
+          <div class="notice info"><i data-icon="info"></i><div>Nội dung chỉ cung cấp thông tin chung, không dùng để chẩn đoán hoặc chỉ định thuốc. Câu hỏi không được lưu vào hồ sơ.</div></div>
+          <a class="btn outline small-btn chat-source-list" href="/api/knowledge/sources" target="_blank" rel="noopener noreferrer">Xem danh sách nguồn đã biên soạn<i data-icon="arrowRight"></i></a>
+        </div>
+      </section>
+
+      <!-- ============================== GỢI Ý -->
+      <section id="tab-recommend" class="panel" hidden>
+        <form id="recForm" class="card has-art">
+          <img class="card-art" src="assets/avocado.svg" alt="">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="utensils"></i></span>
+            <div><h2>Trước bữa ăn</h2><p>Nhập đường huyết hiện tại và chọn bữa để nhận mâm cơm phù hợp.</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label"><i data-icon="utensils"></i>Bữa ăn</span>
+              <select name="meal_type">
+                <option value="breakfast">Bữa sáng</option>
+                <option value="lunch" selected>Bữa trưa</option>
+                <option value="dinner">Bữa tối</option>
+                <option value="snack">Bữa phụ</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label"><i data-icon="droplet" class="red"></i>Đường huyết hiện tại</span>
+              <span class="input-group">
+                <input name="g_pre" type="number" step="0.1" min="1" placeholder="Ví dụ 135">
+                <select name="g_pre_unit" aria-label="Đơn vị"><option>mg/dL</option><option>mmol/L</option></select>
+              </span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" name="use_cgm">
+              <span><b>Đồng bộ từ thiết bị CGM</b><small>Bản demo dùng thiết bị giả lập.</small></span>
+            </label>
+            <label class="field" id="insulinField" hidden>
+              <span class="field-label"><i data-icon="syringe"></i>Liều insulin đã/sẽ tiêm</span>
+              <span class="input-wrap"><input name="insulin_units" type="number" step="0.5" min="0" placeholder="Chỉ để ghi nhận"><span class="suffix">đơn vị</span></span>
+            </label>
+            <label class="field span-all">
+              <span class="field-label"><i data-icon="message"></i>Câu hỏi (không bắt buộc)</span>
+              <textarea name="question" rows="2" maxlength="500" placeholder="Ví dụ: Trưa nay tôi muốn ăn bún thì ăn kèm món gì để không vọt đường huyết?"></textarea>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit"><i data-icon="sparkle"></i><span class="btn-text">Gợi ý cho tôi</span><i data-icon="arrowRight"></i></button>
+          </div>
+        </form>
+        <div id="reportArea"></div>
+      </section>
+
+      <!-- ============================== PHẢN HỒI -->
+      <section id="tab-feedback" class="panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="clock"></i></span>
+            <div><h2>Bữa ăn chờ phản hồi</h2><p>Chọn bữa bạn đã ăn để nhập đường huyết 2 giờ sau ăn.</p></div>
+          </div>
+          <div id="pendingList" class="muted">Không có bữa nào đang chờ.</div>
+        </div>
+        <form id="fbForm" class="card" hidden>
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="message"></i></span>
+            <div><h2>Phản hồi 2 giờ sau ăn <span id="fbMealLabel" class="muted small"></span></h2><p>Chỉ số và cảm nhận của bạn giúp gợi ý lần sau chính xác hơn.</p></div>
+          </div>
+          <input type="hidden" name="meal_log_id">
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label"><i data-icon="droplet" class="red"></i>Đường huyết sau ăn 2 giờ</span>
+              <span class="input-group">
+                <input name="g_post" type="number" step="0.1" min="1" required placeholder="Ví dụ 150">
+                <select name="g_post_unit" aria-label="Đơn vị"><option>mg/dL</option><option>mmol/L</option></select>
+              </span>
+            </label>
+          </div>
+          <fieldset class="tint-box">
+            <legend class="tint-head"><i data-icon="heart"></i><span><b>Bạn thấy bữa ăn thế nào?</b><small>Chọn một mức đánh giá.</small></span></legend>
+            <div class="chips">
+              <label class="check-chip"><input type="radio" name="rating_type" value="heart" required>❤️ Rất thích</label>
+              <label class="check-chip"><input type="radio" name="rating_type" value="stars">⭐ Chấm sao
+                <select name="stars" aria-label="Số sao" class="inline-select">
+                  <option value="5">5 sao</option><option value="4" selected>4 sao</option><option value="3">3 sao</option>
+                  <option value="2">2 sao</option><option value="1">1 sao</option>
+                </select>
+              </label>
+              <label class="check-chip"><input type="radio" name="rating_type" value="abandoned">🍽️ Bỏ dở (không hợp khẩu vị)</label>
+              <label class="check-chip warn"><input type="radio" name="rating_type" value="nausea">🤢 Buồn nôn / nôn</label>
+            </div>
+          </fieldset>
+          <div class="actions"><button class="btn primary" type="submit"><i data-icon="check"></i>Gửi phản hồi<i data-icon="arrowRight"></i></button></div>
+        </form>
+        <div id="fbResult"></div>
+      </section>
+
+      <!-- ============================== LỊCH SỬ -->
+      <section id="tab-history" class="panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="chart"></i></span>
+            <div><h2>Dự báo và thực tế</h2><p>So sánh đường huyết dự báo với chỉ số đo được sau mỗi bữa.</p></div>
+          </div>
+          <div id="historyChart" class="chart"></div>
+          <div class="legend small muted">
+            <span><span class="dot hollow"></span>Dự báo</span><span><span class="dot"></span>Đo thực tế</span><span><span class="band-swatch"></span>Ngưỡng mục tiêu</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="clock"></i></span>
+            <div><h2>Các bữa đã ăn</h2><p>Món ăn, năng lượng và đường huyết của từng bữa.</p></div>
+          </div>
+          <div id="historyTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- ============================== HỒ SƠ -->
+      <section id="tab-profile" class="panel" hidden>
+        <form id="profileForm" class="card has-art">
+          <img class="card-art" src="assets/clipboard.svg" alt="">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="user"></i></span>
+            <div><h2>Chỉ số cơ thể và bệnh lý</h2><p>Cung cấp các thông số cơ bản để cá nhân hóa gợi ý dinh dưỡng</p></div>
+          </div>
+          <div class="form-grid four">
+            <label class="field">
+              <span class="field-label"><i data-icon="calendar"></i>Tuổi</span>
+              <span class="input-wrap"><input name="age" type="number" min="1" max="120" required placeholder="Nhập tuổi"><span class="suffix">tuổi</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label"><i data-icon="gender"></i>Giới tính</span>
+              <select name="sex"><option value="female">Nữ</option><option value="male">Nam</option><option value="other">Khác</option></select>
+            </label>
+            <label class="field">
+              <span class="field-label"><i data-icon="scale"></i>Cân nặng (kg)</span>
+              <span class="input-wrap"><input name="weight_kg" type="number" step="0.1" min="20" max="300" required placeholder="Nhập cân nặng"><span class="suffix">kg</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label"><i data-icon="height"></i>Chiều cao (cm)</span>
+              <span class="input-wrap"><input name="height_cm" type="number" step="0.1" min="80" max="250" required placeholder="Nhập chiều cao"><span class="suffix">cm</span></span>
+            </label>
+          </div>
+          <div class="form-grid two-col">
+            <label class="field">
+              <span class="field-label"><i data-icon="droplet"></i>Loại tiểu đường</span>
+              <select name="diabetes_type">
+                <option value="type2">Típ 2</option><option value="type1">Típ 1</option><option value="prediabetes">Tiền tiểu đường</option>
+              </select>
+            </label>
+            <label class="check-row with-icon">
+              <i data-icon="syringe" class="accent"></i>
+              <input type="checkbox" name="uses_insulin">
+              <span><b>Đang dùng insulin</b><small>Đánh dấu nếu bạn đang sử dụng insulin để kiểm soát đường huyết.</small></span>
+            </label>
+          </div>
+          <fieldset class="tint-box">
+            <legend class="tint-head"><i data-icon="pill"></i><span><b>Nhóm thuốc đang dùng (không cần liều)</b><small>Chọn tất cả các loại thuốc bạn đang sử dụng (nếu có).</small></span></legend>
+            <div class="chips" id="medChips"></div>
+          </fieldset>
+          <div class="form-grid two-col">
+            <label class="field">
+              <span class="field-label"><i data-icon="flame" class="orange"></i>Ngưỡng calo/ngày bác sĩ chỉ định</span>
+              <small class="field-help">Tổng năng lượng khuyến nghị mỗi ngày.</small>
+              <span class="input-wrap"><input name="cmax_kcal" type="number" min="800" max="5000" required><span class="suffix">kcal</span></span>
+            </label>
+            <div class="field">
+              <span class="field-label"><i data-icon="droplet" class="red"></i>Ngưỡng đường huyết mục tiêu</span>
+              <small class="field-help">Mức đường huyết khuyến nghị theo hướng dẫn của bác sĩ.</small>
+              <span class="range-row">
+                <span class="input-wrap"><input name="target_low" type="number" min="60" max="140" value="80" aria-label="Ngưỡng dưới"><span class="suffix">mg/dL</span></span>
+                <span class="range-sep">–</span>
+                <span class="input-wrap"><input name="target_high" type="number" min="110" max="250" value="180" aria-label="Ngưỡng trên"><span class="suffix">mg/dL</span></span>
+              </span>
+              <small class="field-help">Mặc định 80–180 theo hướng dẫn chung; hãy chỉnh theo chỉ định của bác sĩ.</small>
+            </div>
+          </div>
+          <div id="bmiInfo" class="bmi-info"></div>
+          <div class="actions"><button class="btn primary" type="submit"><i data-icon="save"></i>Lưu hồ sơ<i data-icon="arrowRight"></i></button></div>
+        </form>
+
+        <form id="prefForm" class="card has-art">
+          <img class="card-art" src="assets/avocado.svg" alt="">
+          <div class="card-head">
+            <span class="icon-tile"><i data-icon="utensils"></i></span>
+            <div><h2>Khẩu vị và dị ứng</h2><p>Chọn những thực phẩm bạn không dùng được hoặc không thích để nhận gợi ý phù hợp hơn.</p></div>
+          </div>
+          <div class="sub-section">
+            <div class="sub-head"><i data-icon="ban"></i><span><b>Dị ứng / không ăn được</b><small>Chọn tất cả các thực phẩm bạn dị ứng hoặc không ăn được.</small></span></div>
+            <div class="chips" id="allergenChips"></div>
+          </div>
+          <div class="sub-section">
+            <div class="sub-head"><i data-icon="cooking"></i><span><b>Cách chế biến ưa thích</b><small>Hệ thống sẽ ưu tiên các món nấu theo cách này.</small></span></div>
+            <div class="chips" id="cookingChips"></div>
+          </div>
+          <div class="sub-section">
+            <div class="sub-head"><i data-icon="leaf"></i><span><b>Phong cách món ăn</b><small>Kiểu món bạn thường ăn hằng ngày.</small></span></div>
+            <div class="chips" id="tagChips"></div>
+          </div>
+          <div class="sub-section">
+            <div class="sub-head"><i data-icon="heart"></i><span><b>Đánh giá nhanh vài món</b><small>Giúp hệ thống hiểu khẩu vị ban đầu của bạn.</small></span></div>
+            <div id="rateList" class="rate-list"></div>
+          </div>
+          <label class="field sub-section">
+            <span class="field-label"><i data-icon="ban"></i>Món không ăn được</span>
+            <select name="excluded_foods" id="excludedSelect" multiple data-placeholder="Chưa chọn món nào — bấm để tìm và chọn"></select>
+          </label>
+          <div class="actions"><button class="btn primary" type="submit"><i data-icon="save"></i>Lưu khẩu vị<i data-icon="arrowRight"></i></button></div>
+        </form>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="icon-tile danger"><i data-icon="shield"></i></span>
+            <div><h2>Dữ liệu của bạn</h2><p>Bạn có toàn quyền xuất hoặc xoá dữ liệu cá nhân.</p></div>
+          </div>
+          <div class="actions">
+            <button id="exportBtn" class="btn outline" type="button"><i data-icon="download"></i>Xuất dữ liệu (JSON)</button>
+            <button id="deleteBtn" class="btn danger" type="button"><i data-icon="trash"></i>Xoá người dùng này</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer small muted" id="footerDisclaimer"></footer>
+    </main>
+  </div>
+
+  <dialog id="otherMealDialog" class="modal tone-primary">
+    <form method="dialog" id="otherMealForm">
+      <button type="button" class="modal-x" aria-label="Đóng" data-close-dialog>×</button>
+      <div class="modal-head">
+        <span class="modal-icon"><i data-icon="utensils"></i></span>
+        <div><h2>Tôi ăn món khác</h2><p>Chọn món đã ăn và khối lượng ước tính để hệ thống ghi nhận đúng.</p></div>
+      </div>
+      <div class="other-head small muted"><span>Món ăn</span><span>Khối lượng (g)</span><span></span></div>
+      <div id="otherRows"></div>
+      <button type="button" class="btn outline small-btn" id="addRowBtn"><i data-icon="plus"></i>Thêm món</button>
+      <div class="modal-actions">
+        <button value="cancel" class="btn outline">Huỷ</button>
+        <button value="ok" class="btn primary" id="otherSubmit"><i data-icon="check"></i>Ghi nhận</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="icons.js?v=20261127-chat2"></script>
+  <script src="ui.js?v=20261127-chat2"></script>
+  <script src="app.js?v=20261202-chat-ui"></script>
+</body>
+</html>

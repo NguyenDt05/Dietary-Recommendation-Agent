@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Bát salad">
+  <defs>
+    <linearGradient id="bowlBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6ebe3"/>
+    </linearGradient>
+    <radialGradient id="tom" cx=".35" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ff7a5c"/>
+      <stop offset="1" stop-color="#d63a22"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="186" rx="92" ry="9" fill="#2b3b2e" opacity=".10"/>
+  <ellipse cx="120" cy="98" rx="102" ry="24" fill="#eef2ea" stroke="#dfe5db" stroke-width="2"/>
+  <!-- rau xà lách -->
+  <path d="M30 98c4-22 22-34 40-30-6 10-2 22 6 28z" fill="#5f9f3f"/>
+  <path d="M52 92c2-26 26-40 48-32-10 8-10 22-2 32z" fill="#7cbf55"/>
+  <path d="M150 90c6-24 32-34 52-24-12 6-14 18-8 30z" fill="#6aae46"/>
+  <path d="M176 100c8-18 26-24 38-14-10 4-12 12-8 20z" fill="#8cc865"/>
+  <path d="M96 78c10-18 32-22 48-12-12 4-16 14-12 24z" fill="#4f913a"/>
+  <!-- hạt ngũ cốc -->
+  <g fill="#e8d6a8">
+    <circle cx="88" cy="96" r="2.4"/><circle cx="94" cy="92" r="2.4"/><circle cx="100" cy="97" r="2.4"/>
+    <circle cx="106" cy="92" r="2.4"/><circle cx="112" cy="98" r="2.4"/><circle cx="118" cy="93" r="2.4"/>
+    <circle cx="124" cy="99" r="2.4"/><circle cx="130" cy="94" r="2.4"/><circle cx="91" cy="101" r="2.4"/>
+  </g>
+  <g fill="#b98d55"><circle cx="97" cy="101" r="2"/><circle cx="109" cy="102" r="2"/><circle cx="121" cy="104" r="2"/></g>
+  <!-- gà nướng -->
+  <g transform="rotate(-18 70 80)">
+    <rect x="44" y="70" width="46" height="16" rx="8" fill="#e9b47e"/>
+    <path d="M54 72l-4 12M64 72l-4 12M74 72l-4 12M84 72l-4 12" stroke="#b97a45" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-6 78 92)">
+    <rect x="52" y="84" width="48" height="16" rx="8" fill="#f0c08c"/>
+    <path d="M62 86l-4 12M72 86l-4 12M82 86l-4 12M92 86l-4 12" stroke="#c0844f" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- bơ -->
+  <g transform="rotate(24 168 74)">
+    <ellipse cx="168" cy="74" rx="24" ry="11" fill="#3f6e2a"/>
+    <ellipse cx="168" cy="74" rx="21" ry="8.5" fill="#bfdc6e"/>
+    <ellipse cx="164" cy="72" rx="12" ry="4" fill="#e3f0a6"/>
+  </g>
+  <g transform="rotate(10 178 92)">
+    <ellipse cx="178" cy="92" rx="24" ry="11" fill="#3f6e2a"/>
+    <ellipse cx="178" cy="92" rx="21" ry="8.5" fill="#c7e276"/>
+    <ellipse cx="174" cy="90" rx="12" ry="4" fill="#e8f3b0"/>
+  </g>
+  <!-- súp lơ xanh -->
+  <g>
+    <path d="M136 98l4-14h6l2 14z" fill="#9ccc6a"/>
+    <circle cx="136" cy="80" r="8" fill="#3d7a2e"/><circle cx="146" cy="76" r="9" fill="#468a34"/>
+    <circle cx="154" cy="84" r="7" fill="#3a7330"/><circle cx="142" cy="86" r="6" fill="#4e9640"/>
+  </g>
+  <!-- cà chua bi -->
+  <g>
+    <circle cx="118" cy="70" r="11" fill="url(#tom)"/><ellipse cx="114" cy="66" rx="3.5" ry="2.2" fill="#fff" opacity=".55"/>
+    <path d="M118 59l-3 3h6z" fill="#3d7a2e"/>
+    <circle cx="66" cy="62" r="10" fill="url(#tom)"/><ellipse cx="62" cy="58" rx="3" ry="2" fill="#fff" opacity=".55"/>
+    <circle cx="196" cy="74" r="10" fill="url(#tom)"/><ellipse cx="192" cy="70" rx="3" ry="2" fill="#fff" opacity=".55"/>
+    <circle cx="150" cy="60" r="9" fill="url(#tom)"/><ellipse cx="147" cy="57" rx="3" ry="2" fill="#fff" opacity=".55"/>
+  </g>
+  <!-- thân bát (mép trước che phần dưới của thức ăn) -->
+  <path d="M18 98c30 26 174 26 204 0-4 52-48 82-102 82S22 150 18 98z" fill="url(#bowlBody)" stroke="#dfe5db" stroke-width="2"/>
+  <path d="M40 120c22 16 138 16 160 0" stroke="#ffffff" stroke-width="3" opacity=".8" fill="none" stroke-linecap="round"/>
+</svg>

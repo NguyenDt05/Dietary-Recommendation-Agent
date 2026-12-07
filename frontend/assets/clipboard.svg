@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 180" role="img" aria-label="Bảng ghi chú sức khoẻ">
+  <g opacity=".9">
+    <path d="M18 120c-6-26 6-48 30-56-2 22-12 42-30 56z" fill="#8cc865"/>
+    <path d="M10 150c4-22 20-34 40-34-8 18-22 30-40 34z" fill="#6aae46"/>
+    <path d="M150 128c10-22 4-44-14-56-2 22 2 42 14 56z" fill="#7cbf55"/>
+  </g>
+  <g transform="rotate(10 90 92)">
+    <rect x="40" y="26" width="98" height="132" rx="12" fill="#e7b57d"/>
+    <rect x="40" y="26" width="98" height="132" rx="12" fill="none" stroke="#c98f52" stroke-width="2"/>
+    <rect x="50" y="40" width="78" height="108" rx="6" fill="#ffffff"/>
+    <rect x="68" y="18" width="42" height="18" rx="6" fill="#5aa57a"/>
+    <circle cx="89" cy="22" r="4" fill="#e8f3ec"/>
+    <path d="M89 98c-14-9-22-17-22-26a10 10 0 0 1 22-5 10 10 0 0 1 22 5c0 9-8 17-22 26z" fill="#ef5b6b"/>
+    <path d="M70 76h8l4-7 6 14 4-7h9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#7cc59a">
+      <rect x="84" y="128" width="7" height="12" rx="2"/><rect x="95" y="121" width="7" height="19" rx="2"/>
+      <rect x="106" y="114" width="7" height="26" rx="2"/>
+    </g>
+    <path d="M60 112h20M60 120h16M60 128h18" stroke="#d6ddd3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "note": "Bộ ba cơ chế kế thừa viết tay; nguồn là ghi chú diễn giải trong backend/data/corpus, chưa xác minh theo từng bản ghi gốc. Chỉ sinh mức GI hoặc thuộc tính định tính từ giá trị dinh dưỡng khi có tham chiếu đã xác minh.",
+    "node_types": {
+      "Food": "Món ăn",
+      "GILevel": "Mức chỉ số đường huyết",
+      "NutrientProperty": "Đặc điểm dinh dưỡng định tính kế thừa; khác Nutrient định lượng",
+      "CookingMethod": "Cách chế biến",
+      "FoodGroup": "Nhóm thực phẩm",
+      "PhysiologicalEffect": "Cơ chế sinh lý",
+      "GlycemicOutcome": "Kết quả về đường huyết",
+      "EnergyOutcome": "Kết quả về năng lượng"
+    }
+  },
+  "nodes": [
+    {"id": "GI_LOW", "label": "GI thấp", "type": "GILevel"},
+    {"id": "GI_MEDIUM", "label": "GI trung bình", "type": "GILevel"},
+    {"id": "GI_HIGH", "label": "GI cao", "type": "GILevel"},
+    {"id": "NUT_FIBER", "label": "Giàu chất xơ", "type": "NutrientProperty"},
+    {"id": "NUT_PROTEIN", "label": "Giàu đạm", "type": "NutrientProperty"},
+    {"id": "NUT_FAT", "label": "Nhiều chất béo", "type": "NutrientProperty"},
+    {"id": "NUT_LOW_CARB", "label": "Rất ít tinh bột", "type": "NutrientProperty"},
+    {"id": "GRP_WHOLE_GRAIN", "label": "Ngũ cốc nguyên hạt", "type": "FoodGroup"},
+    {"id": "GRP_NONSTARCHY_VEG", "label": "Rau không tinh bột", "type": "FoodGroup"},
+    {"id": "COOK_LOW_FAT", "label": "Chế biến ít dầu mỡ (luộc/hấp)", "type": "CookingMethod"},
+    {"id": "COOK_WELL_DONE", "label": "Nấu nhừ, dạng lỏng (cháo)", "type": "CookingMethod"},
+    {"id": "EFF_SLOW_GLUCOSE", "label": "Glucose hấp thu chậm", "type": "PhysiologicalEffect"},
+    {"id": "EFF_MODERATE_GLUCOSE", "label": "Glucose hấp thu vừa phải", "type": "PhysiologicalEffect"},
+    {"id": "EFF_FAST_GLUCOSE", "label": "Glucose hấp thu nhanh", "type": "PhysiologicalEffect"},
+    {"id": "EFF_SLOW_CARB_ABSORPTION", "label": "Làm chậm hấp thu tinh bột", "type": "PhysiologicalEffect"},
+    {"id": "EFF_SATIETY", "label": "Tăng cảm giác no", "type": "PhysiologicalEffect"},
+    {"id": "EFF_LOWER_PEAK_PREMEAL", "label": "Giảm đỉnh đường huyết khi ăn trước tinh bột", "type": "PhysiologicalEffect"},
+    {"id": "EFF_LESS_ADDED_FAT", "label": "Ít năng lượng từ dầu mỡ thêm vào", "type": "PhysiologicalEffect"},
+    {"id": "EFF_DELAYED_RISE", "label": "Đường huyết có thể tăng muộn hơn", "type": "PhysiologicalEffect"},
+    {"id": "EFF_EASY_DIGEST_STARCH", "label": "Tinh bột dễ tiêu hơn", "type": "PhysiologicalEffect"},
+    {"id": "OUT_SMALL_RISE", "label": "Đường huyết sau ăn tăng ít", "type": "GlycemicOutcome", "polarity": "good"},
+    {"id": "OUT_FAST_RISE", "label": "Đường huyết sau ăn tăng nhanh", "type": "GlycemicOutcome", "polarity": "caution"},
+    {"id": "OUT_ENERGY_CONTROL", "label": "Dễ kiểm soát năng lượng nạp vào", "type": "EnergyOutcome", "polarity": "good"}
+  ],
+  "edges": [
+    {"s": "GI_LOW", "r": "LEADS_TO", "o": "EFF_SLOW_GLUCOSE", "source": "note_gi_gl"},
+    {"s": "GI_MEDIUM", "r": "LEADS_TO", "o": "EFF_MODERATE_GLUCOSE", "source": "note_gi_gl"},
+    {"s": "GI_HIGH", "r": "LEADS_TO", "o": "EFF_FAST_GLUCOSE", "source": "note_gi_gl"},
+    {"s": "EFF_SLOW_GLUCOSE", "r": "RELATED_TO", "o": "OUT_SMALL_RISE", "source": "note_gi_gl"},
+    {"s": "EFF_FAST_GLUCOSE", "r": "RELATED_TO", "o": "OUT_FAST_RISE", "source": "note_gi_gl"},
+    {"s": "NUT_FIBER", "r": "AFFECTS", "o": "EFF_SLOW_CARB_ABSORPTION", "source": "note_fiber"},
+    {"s": "EFF_SLOW_CARB_ABSORPTION", "r": "RELATED_TO", "o": "OUT_SMALL_RISE", "source": "note_fiber"},
+    {"s": "GRP_WHOLE_GRAIN", "r": "RICH_IN", "o": "NUT_FIBER", "source": "note_whole_grains"},
+    {"s": "GRP_NONSTARCHY_VEG", "r": "RICH_IN", "o": "NUT_FIBER", "source": "note_plate_method"},
+    {"s": "GRP_NONSTARCHY_VEG", "r": "AFFECTS", "o": "EFF_LOWER_PEAK_PREMEAL", "source": "note_food_order"},
+    {"s": "NUT_PROTEIN", "r": "AFFECTS", "o": "EFF_LOWER_PEAK_PREMEAL", "source": "note_food_order"},
+    {"s": "EFF_LOWER_PEAK_PREMEAL", "r": "RELATED_TO", "o": "OUT_SMALL_RISE", "source": "note_food_order"},
+    {"s": "NUT_PROTEIN", "r": "AFFECTS", "o": "EFF_SATIETY", "source": "note_protein_fat"},
+    {"s": "EFF_SATIETY", "r": "RELATED_TO", "o": "OUT_ENERGY_CONTROL", "source": "note_protein_fat"},
+    {"s": "NUT_FAT", "r": "AFFECTS", "o": "EFF_DELAYED_RISE", "source": "note_protein_fat"},
+    {"s": "NUT_LOW_CARB", "r": "RELATED_TO", "o": "OUT_SMALL_RISE", "source": "note_plate_method"},
+    {"s": "COOK_LOW_FAT", "r": "LEADS_TO", "o": "EFF_LESS_ADDED_FAT", "source": "note_cooking_methods"},
+    {"s": "EFF_LESS_ADDED_FAT", "r": "RELATED_TO", "o": "OUT_ENERGY_CONTROL", "source": "note_cooking_methods"},
+    {"s": "COOK_WELL_DONE", "r": "LEADS_TO", "o": "EFF_EASY_DIGEST_STARCH", "source": "note_cooking_methods"},
+    {"s": "EFF_EASY_DIGEST_STARCH", "r": "RELATED_TO", "o": "OUT_FAST_RISE", "source": "note_cooking_methods"}
+  ]
+}

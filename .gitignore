@@ -1,0 +1,16 @@
+.env
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+.pytest_cache/
+pytest-chat-scope-temp/
+.venv/
+venv/
+
+# Research data and downloaded papers (may be large or contain sensitive records)
+backend/data/datasets/**/raw/
+backend/data/datasets/**/processed/
+backend/data/datasets/**/interim/
+backend/data/papers/*.pdf
+backend/data/papers/*.pdf.part
