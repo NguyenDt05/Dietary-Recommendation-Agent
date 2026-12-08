@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import networkx as nx
@@ -12,6 +13,19 @@ from ..nutrition import gi_category
 from ..schemas import KGPath
 
 OUTCOME_TYPES = {"GlycemicOutcome", "EnergyOutcome"}
+
+
+@dataclass(frozen=True)
+class GraphPath:
+    node_ids: list[str]
+    labels: list[str]
+    relations: list[str]
+    edge_sources: list[str]
+    polarity: str
+
+    def explanation(self) -> KGPath:
+        return KGPath(nodes=self.labels, sources=list(dict.fromkeys(s for s in self.edge_sources if s)),
+                      polarity=self.polarity)
 
 
 class KnowledgeGraph:
@@ -117,6 +131,9 @@ class KnowledgeGraph:
 
     def explain_food(self, food_id: str, cutoff: int = 4) -> list[KGPath]:
         """Trả về tối đa 2 đường giải thích: một đường có lợi và một đường cần lưu ý (nếu có)."""
+        return [path.explanation() for path in self.food_paths(food_id, cutoff)]
+
+    def food_paths(self, food_id: str, cutoff: int = 4) -> list[GraphPath]:
         if food_id not in self.g:
             return []
         good: list[tuple[float, list[str]]] = []
@@ -132,12 +149,9 @@ class KnowledgeGraph:
                 continue
             bucket.sort(key=lambda t: (-t[0], len(t[1])))
             path = bucket[0][1]
-            sources = []
-            for a, b in zip(path, path[1:]):
-                src = self.g.edges[a, b].get("source")
-                if src and src not in sources:
-                    sources.append(src)
-            result.append(KGPath(nodes=[self.label(n) for n in path], sources=sources, polarity=polarity))
+            edges = [self.g.edges[a, b] for a, b in zip(path, path[1:])]
+            result.append(GraphPath(path, [self.label(n) for n in path], [edge["relation"] for edge in edges],
+                                    [edge["source"] for edge in edges], polarity))
         return result
 
     def stats(self) -> dict:

@@ -101,7 +101,7 @@ def verify(settings, uri, database):
         cases += [("F_UNKNOWN", 1), ("F_UNKNOWN", 4)]
         try:
             for food_id, cutoff in cases:
-                assert graph.explain_food(food_id, cutoff) == source.explain_food(food_id, cutoff), (food_id, cutoff)
+                assert graph.food_paths(food_id, cutoff) == source.food_paths(food_id, cutoff), (food_id, cutoff)
         finally:
             graph.close()
         with driver.session(database=database) as session:

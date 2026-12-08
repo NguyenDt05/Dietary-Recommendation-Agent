@@ -6,6 +6,7 @@ import re
 
 from ..kg.graph import KnowledgeGraph
 from ..kg.neo4j_graph import Neo4jKnowledgeGraph
+from ..rag.ranking import KnowledgeRanking
 from ..rag.retriever import Chunk, Retriever
 from ..schemas import Candidate, Evidence, Explanation
 from .base import Agent
@@ -46,8 +47,14 @@ class KnowledgeAgent(Agent):
         super().__init__()
         self.kg = kg
         self.retriever = retriever
+        self.ranking = KnowledgeRanking(retriever, kg.catalog, kg.food_paths)
         self.handlers = {"EXPLAIN": self.explain, "TOPIC_EVIDENCE": self.topic_evidence,
-                         "SEARCH_HEALTH": self.search_health, "QUERY_GRAPH": self.query_graph}
+                         "SEARCH_HEALTH": self.search_health, "QUERY_GRAPH": self.query_graph,
+                         "RETRIEVE_KNOWLEDGE": self.retrieve_knowledge}
+
+    def retrieve_knowledge(self, payload: dict) -> dict:
+        return {"retrieval": self.ranking.search(payload["query"], payload["mode"], k=payload["k"],
+                                                 allow_fallback=payload.get("allow_fallback", False))}
 
     def search_health(self, payload: dict) -> dict:
         hits = self.retriever.search(payload["query"], k=2, min_score=2.0)

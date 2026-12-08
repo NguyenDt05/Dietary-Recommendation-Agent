@@ -1,0 +1,30 @@
+{
+  "dimensions": [
+    35,
+    384
+  ],
+  "truncated_chunks": [],
+  "index": "IndexFlatIP",
+  "parity": [
+    {
+      "query": "chất xơ",
+      "max_abs_delta": 1.1920928955078125e-07,
+      "same_top5": true
+    },
+    {
+      "query": "chat xo",
+      "max_abs_delta": 1.1920928955078125e-07,
+      "same_top5": true
+    },
+    {
+      "query": "thức ăn có phần cám và mầm",
+      "max_abs_delta": 5.960464477539063e-08,
+      "same_top5": true
+    },
+    {
+      "query": "F_COM_GAO_LUT",
+      "max_abs_delta": 1.1920928955078125e-07,
+      "same_top5": true
+    }
+  ]
+}

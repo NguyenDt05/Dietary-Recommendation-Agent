@@ -7,5 +7,11 @@
 | N2 | PASS | Hai lượt sync kiểm toàn bộ nhãn, thuộc tính và cạnh, diff rỗng. Unique constraint trên `KGNode.id`, 0 cạnh `HAS_GI_LEVEL`. |
 | N3 | PASS cho driver/shell | 126 so sánh path, truy vấn Cypher gạo lứt bốn cạnh ghi từ driver và cypher-shell. |
 | N4 | PASS | Health, trace `QUERY_GRAPH`/ `EXPLAIN`, NetworkX chủ động, fallback startup và thiếu mật khẩu. |
+| R1 | PASS | Catalog chung 11 tài liệu, 35 chunk, manifest hash và hồi quy BM25. |
+| R2 | PASS | E5 trên CPU, 35 × 384, không cắt chunk. FAISS và NumPy cùng top 5 trên 4 smoke query, sai số tối đa 1,20 × 10⁻⁷. |
+| R3 | PASS | RRF depth 10, hằng số 60, test tie, bảng rỗng và top-k. |
+| R4 | PASS cho mã và test | Trace gạo lứt có 4 cạnh provenance, ca không có thực thể dùng ranking hybrid; kiểm thử vector lỗi chuyển BM25. |
 
 [Neo4j demo](NEO4J_DEMO.md) · [Kết quả Neo4j](../../evaluation/project_completion/neo4j_evidence.json)
+
+Sau Phase 1 chạy 81 test. Sau Phase 2 chạy 84 test. [Corpus manifest](../../evaluation/project_completion/corpus_manifest.json) · [Vector smoke](../../evaluation/project_completion/vector_smoke.json)

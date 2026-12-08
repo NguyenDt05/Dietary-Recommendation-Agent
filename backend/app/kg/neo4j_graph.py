@@ -8,7 +8,7 @@ from collections import defaultdict
 from neo4j import GraphDatabase
 
 from ..schemas import KGPath
-from .graph import KnowledgeGraph, OUTCOME_TYPES
+from .graph import GraphPath, KnowledgeGraph, OUTCOME_TYPES
 
 
 _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
@@ -23,6 +23,7 @@ def _identifier(value: str) -> str:
 class Neo4jKnowledgeGraph:
     def __init__(self, source: KnowledgeGraph, uri: str, user: str, password: str, database: str):
         self.database = database
+        self.catalog = source.catalog
         self._outcome_order = {
             node_id: index
             for index, node_id in enumerate(
@@ -93,6 +94,9 @@ class Neo4jKnowledgeGraph:
         return {"nodes": nodes, "edges": edges}
 
     def explain_food(self, food_id: str, cutoff: int = 4) -> list[KGPath]:
+        return [path.explanation() for path in self.food_paths(food_id, cutoff)]
+
+    def food_paths(self, food_id: str, cutoff: int = 4) -> list[GraphPath]:
         if not isinstance(cutoff, int) or not 1 <= cutoff <= 10:
             raise ValueError("cutoff must be an integer between 1 and 10")
         records = self.driver.execute_query(
@@ -103,6 +107,7 @@ class Neo4jKnowledgeGraph:
             "RETURN [n IN nodes(p) | n.id] AS ids, "
             "[n IN nodes(p) | n.label] AS labels, "
             "[n IN nodes(p) | n.type] AS types, "
+            "[r IN relationships(p) | type(r)] AS relations, "
             "[r IN relationships(p) | r.source] AS sources, o.polarity AS polarity",
             food_id=food_id,
             outcome_types=list(OUTCOME_TYPES),
@@ -132,6 +137,5 @@ class Neo4jKnowledgeGraph:
                 )
             )
             row = bucket[0][1]
-            sources = list(dict.fromkeys(src for src in row["sources"] if src))
-            result.append(KGPath(nodes=row["labels"], sources=sources, polarity=polarity))
+            result.append(GraphPath(row["ids"], row["labels"], row["relations"], row["sources"], polarity))
         return result

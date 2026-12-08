@@ -6,6 +6,8 @@ BM25 được tự cài để không phụ thuộc thư viện ngoài và hoạt
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 from collections import Counter
@@ -36,6 +38,8 @@ class Chunk:
     source: str
     doc_type: str
     text: str
+    file_name: str = ""
+    position: int = 0
 
 
 def _parse_note(path: Path) -> tuple[dict, list[tuple[str, str]]]:
@@ -82,6 +86,8 @@ class Retriever:
                         source=meta.get("source", ""),
                         doc_type=meta.get("type", ""),
                         text=text,
+                        file_name=path.name,
+                        position=i,
                     )
                 )
         self.by_id = {c.chunk_id: c for c in self.chunks}
@@ -125,3 +131,14 @@ class Retriever:
 
     def stats(self) -> dict:
         return {"documents": len({c.doc_id for c in self.chunks}), "chunks": len(self.chunks)}
+
+    def manifest(self) -> dict:
+        rows = [
+            {"index": index, "chunk_id": chunk.chunk_id, "doc_id": chunk.doc_id,
+             "title": chunk.title, "section": chunk.section, "source": chunk.source,
+             "type": chunk.doc_type, "file": chunk.file_name, "position": chunk.position,
+             "sha256": hashlib.sha256(chunk.text.encode("utf-8")).hexdigest()}
+            for index, chunk in enumerate(self.chunks)
+        ]
+        version = hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+        return {"corpus_sha256": version, "chunks": rows}
