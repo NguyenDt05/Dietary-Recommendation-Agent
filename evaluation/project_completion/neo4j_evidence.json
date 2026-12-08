@@ -1,0 +1,324 @@
+{
+  "uri": "bolt://127.0.0.1:17687",
+  "database": "neo4j",
+  "server": [
+    {
+      "edition": "community",
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.35"
+      ]
+    }
+  ],
+  "driver": "6.4.1",
+  "return_1": 1,
+  "first_sync_started_empty": false,
+  "sync_passes": 2,
+  "diff": [],
+  "stats": {
+    "nodes": 265,
+    "edges": 619
+  },
+  "node_types": {
+    "Allergen": 8,
+    "Condition": 1,
+    "CookingMethod": 2,
+    "EnergyOutcome": 1,
+    "Food": 62,
+    "FoodGroup": 2,
+    "GILevel": 3,
+    "GlycemicOutcome": 2,
+    "Nutrient": 5,
+    "NutrientProperty": 4,
+    "PhysiologicalEffect": 9,
+    "Portion": 155,
+    "Source": 11
+  },
+  "edge_types": {
+    "AFFECTS": 5,
+    "BELONGS_TO": 20,
+    "COOKED_BY": 31,
+    "HAS_ALLERGEN": 20,
+    "HAS_NUTRIENT": 310,
+    "HAS_NUTRITION_SOURCE": 62,
+    "HAS_PORTION": 155,
+    "LEADS_TO": 5,
+    "PROVIDES_GUIDANCE_FOR": 1,
+    "RELATED_TO": 8,
+    "RICH_IN": 2
+  },
+  "constraints": [
+    {
+      "name": "kg_node_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "KGNode"
+      ],
+      "properties": [
+        "id"
+      ]
+    }
+  ],
+  "ranked_path_cases": 126,
+  "raw_brown_rice_paths": [
+    {
+      "nodes": [
+        "F_COM_GAO_LUT",
+        "GRP_WHOLE_GRAIN",
+        "NUT_FIBER",
+        "EFF_SLOW_CARB_ABSORPTION",
+        "OUT_SMALL_RISE"
+      ],
+      "relations": [
+        "BELONGS_TO",
+        "RICH_IN",
+        "AFFECTS",
+        "RELATED_TO"
+      ],
+      "sources": [
+        "note_whole_grains",
+        "note_whole_grains",
+        "note_fiber",
+        "note_fiber"
+      ],
+      "polarity": "good"
+    }
+  ],
+  "profiles": {
+    "neo4j": {
+      "health": {
+        "status": "ok",
+        "version": "0.1.0",
+        "llm": {
+          "provider": "none",
+          "available": false,
+          "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+        },
+        "foods": 62,
+        "knowledge_graph": {
+          "nodes": 265,
+          "edges": 619
+        },
+        "kg_backend": "neo4j",
+        "corpus": {
+          "documents": 11,
+          "chunks": 35
+        },
+        "health_chat": {
+          "entries": 10,
+          "source_urls": 9,
+          "publishers": [
+            "Nhà thuốc FPT Long Châu",
+            "Vinmec"
+          ],
+          "reviewed_at": "2026-11-27"
+        }
+      },
+      "chat": {
+        "status": "answered",
+        "answer": "Cơm gạo lứt → Ngũ cốc nguyên hạt → Giàu chất xơ → Làm chậm hấp thu tinh bột → Đường huyết sau ăn tăng ít. Nguồn KG: note_fiber, note_whole_grains.",
+        "sources": [],
+        "topic": "Knowledge Graph",
+        "tool_calls": [
+          "query_knowledge_graph"
+        ],
+        "kg_paths": [
+          {
+            "nodes": [
+              "Cơm gạo lứt",
+              "Ngũ cốc nguyên hạt",
+              "Giàu chất xơ",
+              "Làm chậm hấp thu tinh bột",
+              "Đường huyết sau ăn tăng ít"
+            ],
+            "sources": [
+              "note_whole_grains",
+              "note_fiber"
+            ],
+            "polarity": "good"
+          }
+        ]
+      },
+      "recommendation_status": "OK",
+      "knowledge_trace": [
+        {
+          "receiver": "knowledge",
+          "type": "QUERY_GRAPH",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "EXPLAIN",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "TOPIC_EVIDENCE",
+          "ok": 1,
+          "detail": null
+        }
+      ]
+    },
+    "networkx": {
+      "health": {
+        "status": "ok",
+        "version": "0.1.0",
+        "llm": {
+          "provider": "none",
+          "available": false,
+          "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+        },
+        "foods": 62,
+        "knowledge_graph": {
+          "nodes": 265,
+          "edges": 619
+        },
+        "kg_backend": "networkx",
+        "corpus": {
+          "documents": 11,
+          "chunks": 35
+        },
+        "health_chat": {
+          "entries": 10,
+          "source_urls": 9,
+          "publishers": [
+            "Nhà thuốc FPT Long Châu",
+            "Vinmec"
+          ],
+          "reviewed_at": "2026-11-27"
+        }
+      },
+      "chat": {
+        "status": "answered",
+        "answer": "Cơm gạo lứt → Ngũ cốc nguyên hạt → Giàu chất xơ → Làm chậm hấp thu tinh bột → Đường huyết sau ăn tăng ít. Nguồn KG: note_fiber, note_whole_grains.",
+        "sources": [],
+        "topic": "Knowledge Graph",
+        "tool_calls": [
+          "query_knowledge_graph"
+        ],
+        "kg_paths": [
+          {
+            "nodes": [
+              "Cơm gạo lứt",
+              "Ngũ cốc nguyên hạt",
+              "Giàu chất xơ",
+              "Làm chậm hấp thu tinh bột",
+              "Đường huyết sau ăn tăng ít"
+            ],
+            "sources": [
+              "note_whole_grains",
+              "note_fiber"
+            ],
+            "polarity": "good"
+          }
+        ]
+      },
+      "recommendation_status": "OK",
+      "knowledge_trace": [
+        {
+          "receiver": "knowledge",
+          "type": "QUERY_GRAPH",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "EXPLAIN",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "TOPIC_EVIDENCE",
+          "ok": 1,
+          "detail": null
+        }
+      ]
+    },
+    "fallback": {
+      "health": {
+        "status": "ok",
+        "version": "0.1.0",
+        "llm": {
+          "provider": "none",
+          "available": false,
+          "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+        },
+        "foods": 62,
+        "knowledge_graph": {
+          "nodes": 265,
+          "edges": 619
+        },
+        "kg_backend": "networkx",
+        "corpus": {
+          "documents": 11,
+          "chunks": 35
+        },
+        "health_chat": {
+          "entries": 10,
+          "source_urls": 9,
+          "publishers": [
+            "Nhà thuốc FPT Long Châu",
+            "Vinmec"
+          ],
+          "reviewed_at": "2026-11-27"
+        }
+      },
+      "chat": {
+        "status": "answered",
+        "answer": "Cơm gạo lứt → Ngũ cốc nguyên hạt → Giàu chất xơ → Làm chậm hấp thu tinh bột → Đường huyết sau ăn tăng ít. Nguồn KG: note_fiber, note_whole_grains.",
+        "sources": [],
+        "topic": "Knowledge Graph",
+        "tool_calls": [
+          "query_knowledge_graph"
+        ],
+        "kg_paths": [
+          {
+            "nodes": [
+              "Cơm gạo lứt",
+              "Ngũ cốc nguyên hạt",
+              "Giàu chất xơ",
+              "Làm chậm hấp thu tinh bột",
+              "Đường huyết sau ăn tăng ít"
+            ],
+            "sources": [
+              "note_whole_grains",
+              "note_fiber"
+            ],
+            "polarity": "good"
+          }
+        ]
+      },
+      "recommendation_status": "OK",
+      "knowledge_trace": [
+        {
+          "receiver": "knowledge",
+          "type": "NEO4J_FALLBACK_NETWORKX",
+          "ok": 0,
+          "detail": "\"ServiceUnavailable\""
+        },
+        {
+          "receiver": "knowledge",
+          "type": "QUERY_GRAPH",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "EXPLAIN",
+          "ok": 1,
+          "detail": null
+        },
+        {
+          "receiver": "knowledge",
+          "type": "TOPIC_EVIDENCE",
+          "ok": 1,
+          "detail": null
+        }
+      ]
+    }
+  },
+  "missing_password": "rejected"
+}

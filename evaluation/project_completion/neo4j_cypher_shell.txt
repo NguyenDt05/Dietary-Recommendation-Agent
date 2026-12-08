@@ -1,0 +1,2 @@
+﻿nodes, relations, sources
+["F_COM_GAO_LUT", "GRP_WHOLE_GRAIN", "NUT_FIBER", "EFF_SLOW_CARB_ABSORPTION", "OUT_SMALL_RISE"], ["BELONGS_TO", "RICH_IN", "AFFECTS", "RELATED_TO"], ["note_whole_grains", "note_whole_grains", "note_fiber", "note_fiber"]
