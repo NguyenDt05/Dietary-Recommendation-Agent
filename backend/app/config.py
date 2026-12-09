@@ -88,6 +88,9 @@ class Settings:
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "deepseek-chat"))
     llm_timeout_s: float = field(default_factory=lambda: float(os.getenv("LLM_TIMEOUT_S", "20")))
     llm_polish_report: bool = field(default_factory=lambda: _env_bool("LLM_POLISH_REPORT", True))
+    rag_generation_enabled: bool = field(default_factory=lambda: _env_bool("RAG_GENERATION_ENABLED", False))
+    rag_deepseek_enabled: bool = field(default_factory=lambda: _env_bool("RAG_DEEPSEEK_ENABLED", False))
+    rag_retrieval_mode: str = field(default_factory=lambda: os.getenv("RAG_RETRIEVAL_MODE", "bm25").strip().lower())
     agent_timeout_s: float = field(default_factory=lambda: float(os.getenv("AGENT_TIMEOUT_S", "30")))
     random_seed: int | None = None
     safety: SafetyThresholds = field(default_factory=SafetyThresholds)

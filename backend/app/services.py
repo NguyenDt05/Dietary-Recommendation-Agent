@@ -22,7 +22,9 @@ from .config import Settings
 from .db import Database
 from .kg.graph import KnowledgeGraph
 from .kg.neo4j_graph import Neo4jKnowledgeGraph
-from .llm.client import BaseLLM, build_llm
+from .llm.client import BaseLLM, NullLLM, build_llm
+from .rag.generation import RagGeneration
+from .rag.ranking import MODES
 from .rag.retriever import Retriever
 from .rag.health_chat import HealthChat
 
@@ -48,6 +50,8 @@ def build_services(
     audit: bool = True,
 ) -> Services:
     settings = settings or Settings()
+    if settings.rag_generation_enabled and settings.rag_retrieval_mode not in MODES:
+        raise ValueError(f"Unsupported RAG_RETRIEVAL_MODE: {settings.rag_retrieval_mode}")
     db = db or Database(settings.db_path, audit=audit)
     catalog = FoodCatalog(settings.data_dir / "foods.json")
     source_kg = KnowledgeGraph(catalog, settings.data_dir / "kg_triples.json")
@@ -69,6 +73,13 @@ def build_services(
     retriever = Retriever(settings.data_dir / "corpus")
     health_chat = HealthChat(settings.data_dir / "health_sources.json")
     llm = llm or build_llm(settings)
+    route_llm = llm
+    rag = None
+    if settings.rag_generation_enabled:
+        route_llm = NullLLM("Ra quyết định cục bộ trong profile RAG")
+        generator = (llm if settings.rag_deepseek_enabled and llm.name == "deepseek"
+                     and settings.llm_base_url.rstrip("/") == "https://api.deepseek.com" else route_llm)
+        rag = RagGeneration(retriever, generator)
     if settings.prediction_model not in {"bayesian", "mlp"}:
         raise ValueError(f"Unsupported PREDICTION_MODEL: {settings.prediction_model}")
 
@@ -86,14 +97,14 @@ def build_services(
     agents = {
         "profile": ProfileAgent(db, catalog),
         "glucose_context": GlucoseContextAgent(db, cgm or MockCGMAdapter(), t.glucose_min_valid, t.glucose_max_valid),
-        "intent": IntentAgent(llm, catalog),
+        "intent": IntentAgent(route_llm, catalog),
         "meal_planner": MealPlannerAgent(catalog),
         "glucose_predictor": GlucosePredictorAgent(db, deep_predictor, settings.prediction_model),
         "recommender": RecommenderAgent(db, catalog, settings.reward, seed=settings.random_seed),
         "knowledge": KnowledgeAgent(kg, retriever),
         "safety": SafetyAgent(t, catalog, retriever),
-        "report_composer": ReportComposer(llm),
+        "report_composer": ReportComposer(route_llm),
     }
     coordinator = Coordinator(db, catalog, agents, settings, config)
-    agents["chatbot"] = ChatbotAgent(llm, health_chat, catalog, coordinator)
+    agents["chatbot"] = ChatbotAgent(route_llm, health_chat, catalog, coordinator, rag)
     return Services(settings, db, catalog, kg, retriever, llm, coordinator, health_chat)

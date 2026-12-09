@@ -1,0 +1,60 @@
+{
+  "completed_at_utc": "2026-12-17T03:34:54.934849+00:00",
+  "question": "Phương pháp đĩa ăn chia đĩa thế nào?",
+  "http_status": 200,
+  "latency_ms": 2493.4776000000056,
+  "response": {
+    "status": "answered",
+    "answer": "Phương pháp đĩa ăn gợi ý: một nửa đĩa là rau không tinh bột (rau lá xanh, súp lơ, bắp cải, dưa chuột...), một phần tư là thực phẩm giàu đạm nạc (cá, thịt nạc, trứng, đậu phụ), một phần tư là thực phẩm chứa carbohydrate (cơm, bún, khoai, ngũ cốc nguyên hạt). [note_plate_method#1]\n\nThông tin mang tính hỗ trợ dinh dưỡng, không thay thế chẩn đoán hay chỉ định của bác sĩ. Không tự ý thay đổi thuốc hoặc liều insulin dựa trên ứng dụng này.",
+    "topic": "Kiến thức dinh dưỡng",
+    "sources": [
+      {
+        "id": "note_plate_method#1",
+        "title": "Phương pháp đĩa ăn cho người đái tháo đường",
+        "url": "https://diabetes.org/living-with-diabetes/treatment-care/using-cgm-manage-diabetes",
+        "publisher": "American Diabetes Association",
+        "topic": "Chia đĩa ăn"
+      }
+    ],
+    "evidence": [
+      {
+        "chunk_id": "note_plate_method#1",
+        "doc_id": "note_plate_method",
+        "title": "Phương pháp đĩa ăn cho người đái tháo đường",
+        "section": "Chia đĩa ăn",
+        "source": "American Diabetes Association. Diabetes Plate Method (tài liệu giáo dục dinh dưỡng)",
+        "quote_short": "Phương pháp đĩa ăn gợi ý: một nửa đĩa là rau không tinh bột (rau lá xanh, súp lơ, bắp cải, dưa chuột...), một phần tư là thực phẩm giàu đạm nạc (cá, thịt nạc, trứng, đậu phụ), một phần tư là thực phẩm chứa carbohydrate (cơm, bún, khoai,…",
+        "score": 29.21
+      }
+    ],
+    "tool_calls": [
+      "search_health_knowledge"
+    ]
+  },
+  "generation": {
+    "prompt_version": "verbatim-vi-v2",
+    "mode": "bm25",
+    "retrieval_fallback": null,
+    "context_ids": [
+      "note_plate_method#1",
+      "note_plate_method#3"
+    ],
+    "fallback": null,
+    "provider_called": true,
+    "usage": {
+      "prompt_tokens": 458,
+      "completion_tokens": 285,
+      "total_tokens": 743,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 458
+    },
+    "model": "deepseek-flash",
+    "validated_claims": [
+      {
+        "chunk_id": "note_plate_method#1",
+        "sha256": "26896b483e8df6ec2496c1b43aae6ad6b70e7e8a8e50e0fc4d32e38b68e2c427"
+      }
+    ],
+    "reason": "generated"
+  }
+}

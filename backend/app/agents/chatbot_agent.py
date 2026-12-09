@@ -8,10 +8,12 @@ import json
 from ..catalog import FoodCatalog
 from ..config import PROJECT_DIR
 from ..llm.client import BaseLLM, LLMError
+from ..rag.generation import NO_EVIDENCE, TOP_K, RagGeneration
 from ..rag.health_chat import HealthChat, plain
 from ..rag.retriever import tokenize
 from ..schemas import RecommendationRequest
 from .base import Agent, AgentError
+from .knowledge_agent import to_evidence
 
 
 PROJECT_FILES = (
@@ -53,9 +55,11 @@ PROJECT_HINTS = (
 class ChatbotAgent(Agent):
     name = "chatbot"
 
-    def __init__(self, llm: BaseLLM, health_chat: HealthChat, catalog: FoodCatalog, coordinator):
+    def __init__(self, llm: BaseLLM, health_chat: HealthChat, catalog: FoodCatalog, coordinator,
+                 rag: RagGeneration | None = None):
         super().__init__()
         self.llm, self.health_chat, self.catalog, self.coordinator = llm, health_chat, catalog, coordinator
+        self.rag = rag
         self.handlers = {"REPLY": self.reply}
 
     @staticmethod
@@ -378,6 +382,11 @@ class ChatbotAgent(Agent):
         elif any(x in q for x in ("goi y bua", "goi y mon", "nen an bua", "recommend meal")):
             tool = self._plan(query, "meal")
             result = self._meal_tool(payload, predict=False)
+        elif self.rag is not None and not (
+            history or any(payload.get(key) is not None for key in ("user_id", "meal_type", "g_pre"))
+            or re.search(r"\b(toi|minh|nguoi nha|me em|bo em)\b", q)
+        ):
+            return self._rag_reply(query, task_id)
         else:
             base = self.health_chat.reply(query, history)
             if base["status"] != "answered":
@@ -410,6 +419,26 @@ class ChatbotAgent(Agent):
             # The curated answer and URLs are authoritative; model text cannot add clinical claims.
         result["tool_calls"] = [] if result["status"] == "needs_context" else [tool][:MAX_TOOL_CALLS]
         return result
+
+    def _rag_reply(self, query: str, task_id: str) -> dict:
+        question = self.rag.lookup(query)
+        if question is None:
+            self.coordinator.db.audit(task_id, self.name, self.name, "RAG_RESULT", True, 0,
+                                      {"reason": "question_out_of_scope", "provider_called": False})
+            return self._result("no_evidence", NO_EVIDENCE, evidence=[])
+        try:
+            retrieval = self.coordinator.call("knowledge", "RETRIEVE_KNOWLEDGE", {
+                "query": query, "mode": self.coordinator.settings.rag_retrieval_mode,
+                "k": TOP_K, "allow_fallback": True,
+            }, task_id)["retrieval"]
+        except AgentError:
+            self.coordinator.db.audit(task_id, self.name, self.name, "RAG_RESULT", False, 0,
+                                      {"reason": "retrieval_error", "provider_called": False})
+            return self._result("no_evidence", NO_EVIDENCE, evidence=[])
+        result, metadata = self.rag.run(question, retrieval, lambda chunk, score: to_evidence(chunk, score).model_dump())
+        self.coordinator.db.audit(task_id, self.name, self.name, "RAG_RESULT", True, 0,
+                                  metadata)
+        return {**result, "tool_calls": ["search_health_knowledge"]}
 
     def _meal_tool(self, payload: dict, predict: bool) -> dict:
         user_id, meal_type, g_pre = (payload.get(key) for key in ("user_id", "meal_type", "g_pre"))

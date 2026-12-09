@@ -23,12 +23,21 @@ class LLMError(Exception):
     pass
 
 
+class LLMResponseError(LLMError):
+    def __init__(self, message: str, usage: dict | None):
+        super().__init__(message)
+        self.usage = usage
+
+
 class BaseLLM:
     name = "base"
     available = False
 
     def chat_json(self, system: str, user: str, max_tokens: int = 600) -> dict:
         raise NotImplementedError
+
+    def chat_json_with_usage(self, system: str, user: str, max_tokens: int = 600) -> tuple[dict, dict | None]:
+        return self.chat_json(system, user, max_tokens), None
 
     def chat_text(self, system: str, user: str, max_tokens: int = 800) -> str:
         raise NotImplementedError
@@ -89,6 +98,12 @@ class OpenAICompatibleLLM(BaseLLM):
             raise LLMError("Phản hồi LLM thiếu nội dung") from exc
 
     def chat_json(self, system: str, user: str, max_tokens: int = 600) -> dict:
+        result, _ = self.chat_json_with_usage(system, user, max_tokens)
+        return result
+
+    def chat_json_with_usage(self, system: str, user: str, max_tokens: int = 600) -> tuple[dict, dict | None]:
+        controls = ({"thinking": {"type": "disabled"}}
+                    if self.name == "deepseek" and self.model in {"deepseek-flash", "deepseek-v4-pro"} else {})
         data = self._post(
             {
                 "model": self.model,
@@ -96,17 +111,23 @@ class OpenAICompatibleLLM(BaseLLM):
                 "response_format": {"type": "json_object"},
                 "max_tokens": max_tokens,
                 "temperature": 0.0,
+                **controls,
             }
         )
-        text = self._content(data).strip()
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+        usage = data.get("usage")
+        public_usage = {
+            key: usage[key] for key in ("prompt_tokens", "completion_tokens", "total_tokens",
+                                       "prompt_cache_hit_tokens", "prompt_cache_miss_tokens")
+            if isinstance(usage, dict) and type(usage.get(key)) is int and usage[key] >= 0
+        }
         try:
-            out = json.loads(text)
-        except json.JSONDecodeError as exc:
-            raise LLMError("LLM không trả về JSON hợp lệ") from exc
+            text = self._content(data).strip()
+            out = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text))
+        except (LLMError, AttributeError, json.JSONDecodeError) as exc:
+            raise LLMResponseError("LLM không trả về JSON hợp lệ", public_usage or None) from exc
         if not isinstance(out, dict):
-            raise LLMError("JSON của LLM không phải object")
-        return out
+            raise LLMResponseError("JSON của LLM không phải object", public_usage or None)
+        return out, public_usage or None
 
     def chat_text(self, system: str, user: str, max_tokens: int = 800) -> str:
         data = self._post(

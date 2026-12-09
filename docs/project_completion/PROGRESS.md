@@ -11,7 +11,12 @@
 | R2 | PASS | E5 trên CPU, 35 × 384, không cắt chunk. FAISS và NumPy cùng top 5 trên 4 smoke query, sai số tối đa 1,20 × 10⁻⁷. |
 | R3 | PASS | RRF depth 10, hằng số 60, test tie, bảng rỗng và top-k. |
 | R4 | PASS cho mã và test | Trace gạo lứt có 4 cạnh provenance, ca không có thực thể dùng ranking hybrid; kiểm thử vector lỗi chuyển BM25. |
+| G1 | PASS smoke | `deepseek-flash` sinh câu trả lời từ public context, 743 token do provider báo. Chế độ vẫn opt-in. |
+| G2 | PASS cho kiểm thử | Kiểm schema, đủ ý, ID trong context, văn bản canonical và đoạn được duyệt cho câu hỏi. Hai lượt với prompt v1 bị đưa về fallback vì sai schema. |
+| G3 | PASS cho kiểm thử | Kiểm lại Safety với cả đầu ra và fallback, từ chối khi thiếu căn cứ. Suite sau Phase 3 đạt 93 test. |
 
 [Neo4j demo](NEO4J_DEMO.md) · [Kết quả Neo4j](../../evaluation/project_completion/neo4j_evidence.json)
 
 Sau Phase 1 chạy 81 test. Sau Phase 2 chạy 84 test. [Corpus manifest](../../evaluation/project_completion/corpus_manifest.json) · [Vector smoke](../../evaluation/project_completion/vector_smoke.json)
+
+[DeepSeek smoke](../../evaluation/project_completion/deepseek_smoke.json)

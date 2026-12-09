@@ -1,0 +1,141 @@
+{
+  "sources": {
+    "note_fiber#2": {
+      "sha256": "cd6d97c5d81fd4f1daf5b2394b97c491c7817c922b4230d8f7cc5422a5cc0f16",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetesjournals.org/care/article/42/5/731/40480/Nutrition-Therapy-for-Adults-With-Diabetes-or"
+    },
+    "note_fiber#3": {
+      "sha256": "dc8ec8ceeb675640480ec1bc3eabb304fca755240593dfb99b8be25de74cc3d7",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetesjournals.org/care/article/42/5/731/40480/Nutrition-Therapy-for-Adults-With-Diabetes-or"
+    },
+    "note_whole_grains#1": {
+      "sha256": "5449b9edd24139b5262b61d8a7c61cff4129ebc9735e1f5321a581eae69b968c",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetesjournals.org/care/article/42/5/731/40480/Nutrition-Therapy-for-Adults-With-Diabetes-or"
+    },
+    "note_whole_grains#3": {
+      "sha256": "f9bf311e1fbfbe8e7ab87664c5bf45d0d211b8013b235a1c549f0bd1a2c5cc81",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetesjournals.org/care/article/42/5/731/40480/Nutrition-Therapy-for-Adults-With-Diabetes-or"
+    },
+    "note_plate_method#1": {
+      "sha256": "26896b483e8df6ec2496c1b43aae6ad6b70e7e8a8e50e0fc4d32e38b68e2c427",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetes.org/living-with-diabetes/treatment-care/using-cgm-manage-diabetes"
+    },
+    "note_plate_method#3": {
+      "sha256": "68c638d6ef4545fc060ab0eaee21cd0981e6ea3f301f4399fc57b33efb53d12c",
+      "publisher": "American Diabetes Association",
+      "url": "https://diabetes.org/living-with-diabetes/treatment-care/using-cgm-manage-diabetes"
+    },
+    "note_gi_gl#3": {
+      "sha256": "580cf36e75b40be7e659685d758185740707f85c9964666e56fe50436e83b378",
+      "publisher": "University of Sydney Glycemic Index Research Service",
+      "url": "https://glycemicindex.com/faqs/"
+    },
+    "note_food_order#1": {
+      "sha256": "1d43cc8cb609190bb89ab0fcc690a0ea553807db2b59e70a37c63ea2c48f8ceb",
+      "publisher": "Shukla và cộng sự, Diabetes Care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26106234/"
+    },
+    "note_food_order#3": {
+      "sha256": "6a243268a964304dadea3f792c086f4fe7595d1b62153492f453637b2b77a8ed",
+      "publisher": "Shukla và cộng sự, Diabetes Care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26106234/"
+    },
+    "note_post_meal_walking#1": {
+      "sha256": "8bf55d65e75f44033eff3e1a2003eaeb7f2cb5f3dfba020cd4cd1d0c9e0155db",
+      "publisher": "Reynolds và cộng sự, Diabetologia",
+      "url": "https://doi.org/10.1007/s00125-016-4085-2"
+    }
+  },
+  "questions": [
+    {
+      "text": "Phương pháp đĩa ăn chia đĩa thế nào?",
+      "requires": [
+        "note_plate_method#1"
+      ],
+      "aliases": [
+        "Chia đĩa ăn theo phương pháp đĩa như thế nào?",
+        "Tỷ lệ rau, đạm và tinh bột trên đĩa ăn là bao nhiêu?"
+      ]
+    },
+    {
+      "text": "Phương pháp đĩa ăn gợi ý đồ uống nào?",
+      "requires": [
+        "note_plate_method#3"
+      ],
+      "aliases": [
+        "Nên dùng đồ uống nào theo phương pháp đĩa ăn?"
+      ]
+    },
+    {
+      "text": "Mức khuyến nghị chất xơ theo năng lượng là bao nhiêu?",
+      "requires": [
+        "note_fiber#2"
+      ],
+      "aliases": [
+        "Mỗi 1000 kcal cần bao nhiêu chất xơ?"
+      ]
+    },
+    {
+      "text": "Nên ưu tiên nguồn chất xơ nào?",
+      "requires": [
+        "note_fiber#3"
+      ],
+      "aliases": [
+        "Vì sao nên chọn trái cây nguyên quả thay nước ép?"
+      ]
+    },
+    {
+      "text": "Ngũ cốc nguyên hạt nào có thể thay cho ngũ cốc tinh chế?",
+      "requires": [
+        "note_whole_grains#1"
+      ],
+      "aliases": [
+        "Có thể thay gạo trắng bằng loại ngũ cốc nào?",
+        "Gạo lứt có thuộc nhóm ngũ cốc nguyên hạt không?"
+      ]
+    },
+    {
+      "text": "Vì sao khẩu phần ngũ cốc nguyên hạt vẫn quan trọng?",
+      "requires": [
+        "note_whole_grains#3"
+      ],
+      "aliases": [
+        "Vì sao vẫn cần để ý khẩu phần ngũ cốc nguyên hạt?"
+      ]
+    },
+    {
+      "text": "Tải đường huyết GL được tính thế nào?",
+      "requires": [
+        "note_gi_gl#3"
+      ],
+      "aliases": [
+        "Công thức tính tải đường huyết GL là gì?",
+        "Giảm khẩu phần ảnh hưởng GL thế nào khi GI không đổi?"
+      ]
+    },
+    {
+      "text": "Nghiên cứu về thứ tự ăn cho thấy gì và có giới hạn nào?",
+      "requires": [
+        "note_food_order#1",
+        "note_food_order#3"
+      ],
+      "aliases": [
+        "Ăn rau và đạm trước tinh bột ảnh hưởng thế nào và bằng chứng có giới hạn gì?"
+      ]
+    },
+    {
+      "text": "Nghiên cứu về đi bộ sau ăn ở người đái tháo đường típ 2 so sánh điều gì?",
+      "requires": [
+        "note_post_meal_walking#1"
+      ],
+      "aliases": [
+        "Đi bộ sau bữa ăn được nghiên cứu với thời lượng nào ở người đái tháo đường típ 2?"
+      ]
+    }
+  ]
+}
