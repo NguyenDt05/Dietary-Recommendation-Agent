@@ -14,9 +14,13 @@
 | G1 | PASS smoke | `deepseek-flash` sinh câu trả lời từ public context, 743 token do provider báo. Chế độ vẫn opt-in. |
 | G2 | PASS cho kiểm thử | Kiểm schema, đủ ý, ID trong context, văn bản canonical và đoạn được duyệt cho câu hỏi. Hai lượt với prompt v1 bị đưa về fallback vì sai schema. |
 | G3 | PASS cho kiểm thử | Kiểm lại Safety với cả đầu ra và fallback, từ chối khi thiếu căn cứ. Suite sau Phase 3 đạt 93 test. |
+| E1 | DRAFT / BLOCKED | Bộ dự thảo do agent soạn có 50 câu, kiểm tự động 15 Dev/35 Test và toàn bộ chunk. Người dùng báo bộ câu hỏi của họ chưa được gửi. Chờ tiếp nhận và rà soát trước khi khóa nhãn. |
+| E2–E3 | BLOCKED | Runner và cách tính đã chuẩn bị. Chưa chấm tập Test, chưa chạy DeepSeek hàng loạt, chưa có chấm tay. |
 
 [Neo4j demo](NEO4J_DEMO.md) · [Kết quả Neo4j](../../evaluation/project_completion/neo4j_evidence.json)
 
 Sau Phase 1 chạy 81 test. Sau Phase 2 chạy 84 test. [Corpus manifest](../../evaluation/project_completion/corpus_manifest.json) · [Vector smoke](../../evaluation/project_completion/vector_smoke.json)
 
 [DeepSeek smoke](../../evaluation/project_completion/deepseek_smoke.json)
+
+[Câu hỏi và đáp án dự thảo](../../evaluation/project_completion/BENCHMARK_REVIEW.md) · [Qrels dự thảo](../../evaluation/project_completion/qrels_draft.json) · [Đối chiếu đề thi](../project_audit/11-examination-question-mapping.md)
