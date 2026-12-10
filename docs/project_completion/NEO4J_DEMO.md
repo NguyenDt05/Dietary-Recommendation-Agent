@@ -1,6 +1,6 @@
 # Neo4j Community trên Windows
 
-Phiên kiểm chứng dùng Neo4j Community 5.26.35, Corretto JDK 21.0.13 và Python 3.13.6. Docker CLI có sẵn, daemon chưa chạy. Bản ZIP chạy trong thư mục tạm riêng với data directory mặc định của bản giải nén. Bolt và HTTP lắng nghe trên `127.0.0.1` ở cổng 17687 và 17474. Bolt dùng xác thực trên loopback, không bật TLS cho instance cục bộ này. [Bằng chứng driver và API](../../evaluation/project_completion/neo4j_evidence.json) · [Kết quả cypher-shell](../../evaluation/project_completion/neo4j_cypher_shell.txt)
+Phiên kiểm chứng dùng Neo4j Community 5.26.35, Corretto JDK 21.0.13 và Python 3.13.6. Docker CLI có sẵn, daemon chưa chạy. Bản ZIP chạy trong thư mục tạm riêng với data directory mặc định của bản giải nén. Cặp cổng loopback 17687/17474 dùng cho Chrome, cypher-shell và benchmark. Cặp 17688/17475 dùng cho lượt kiểm chứng database sạch. Bolt dùng xác thực trên loopback. [Bằng chứng driver và API](../../evaluation/project_completion/neo4j_evidence.json) · [Kết quả cypher-shell](../../evaluation/project_completion/neo4j_cypher_shell.txt) · [Ảnh chat Neo4j](../../evaluation/project_completion/neo4j_chat_chrome.png)
 
 1. Giải nén Neo4j Community 5.26.35 vào thư mục dành riêng cho Project. Chọn JDK 21 và đặt `JAVA_HOME` cho phiên hiện tại. Chỉnh các mục tương ứng trong `conf/neo4j.conf`.
 
@@ -25,3 +25,5 @@ Phiên kiểm chứng dùng Neo4j Community 5.26.35, Corretto JDK 21.0.13 và Py
    ```
 
 4. Chạy `bin\cypher-shell.bat -a bolt://127.0.0.1:17687 -u neo4j -d neo4j`. Dùng truy vấn gạo lứt trong tài liệu ví dụ. `/api/health` của phiên Neo4j báo `kg_backend: neo4j`. Runner cũng kiểm phiên NetworkX chủ động, fallback startup khi Bolt không có listener và lỗi thiếu mật khẩu. [Ví dụ Cypher](CYPHER_EXAMPLES.md) · [Cài đặt Neo4j trên Windows](https://neo4j.com/docs/operations-manual/current/installation/windows/)
+
+Sau khi khởi động lại instance sạch, probe read-only vẫn tìm được 265 node, 619 cạnh và cùng đường gạo lứt trước khi chạy lại sync. Phần thực hành Patient/Disease dùng transaction rollback và có 0 node mẫu tồn tại sau khi kết thúc. [Bằng chứng restart và transaction](../../evaluation/project_completion/neo4j_evidence.json)

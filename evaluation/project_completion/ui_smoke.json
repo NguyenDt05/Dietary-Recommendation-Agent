@@ -1,0 +1,23 @@
+{
+  "chrome": "160.0.8195.19",
+  "health_backend": "neo4j",
+  "profile": 200,
+  "recommendation": "OK",
+  "block": "BLOCKED",
+  "graph_path": {
+    "nodes": [
+      "Cơm gạo lứt",
+      "Ngũ cốc nguyên hạt",
+      "Giàu chất xơ",
+      "Làm chậm hấp thu tinh bột",
+      "Đường huyết sau ăn tăng ít"
+    ],
+    "sources": [
+      "note_whole_grains",
+      "note_fiber"
+    ],
+    "polarity": "good"
+  },
+  "rag_citation": "note_plate_method#1",
+  "missing": "no_evidence"
+}

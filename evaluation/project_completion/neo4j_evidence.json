@@ -1,5 +1,5 @@
 {
-  "uri": "bolt://127.0.0.1:17687",
+  "uri": "bolt://127.0.0.1:17688",
   "database": "neo4j",
   "server": [
     {
@@ -12,7 +12,7 @@
   ],
   "driver": "6.4.1",
   "return_1": 1,
-  "first_sync_started_empty": false,
+  "first_sync_started_empty": true,
   "sync_passes": 2,
   "diff": [],
   "stats": {
@@ -84,6 +84,15 @@
       "polarity": "good"
     }
   ],
+  "classroom_transaction": {
+    "result": {
+      "patient": "Demo patient",
+      "disease": "Type 2 diabetes",
+      "provenance": "classroom_example"
+    },
+    "persisted_demo_nodes": 0,
+    "rolled_back": true
+  },
   "profiles": {
     "neo4j": {
       "health": {
@@ -320,5 +329,12 @@
       ]
     }
   },
-  "missing_password": "rejected"
+  "missing_password": "rejected",
+  "after_server_restart": {
+    "checked_at_utc": "2026-12-17T03:53:13.317529+00:00",
+    "writes": 0,
+    "nodes": 265,
+    "edges": 619,
+    "same_paths": true
+  }
 }

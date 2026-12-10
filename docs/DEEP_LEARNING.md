@@ -1,6 +1,6 @@
 # M1: dự báo glucose sau ăn 120 phút
 
-M1 là mô hình nghiên cứu PyTorch dự báo glucose Libre GL (mg/dL) tại thời điểm bắt đầu bữa ăn +120 phút. Mô hình chưa được kiểm chứng lâm sàng và không thay thế tư vấn y tế. M0 và API/Coordinator hiện có vẫn hoạt động như trước; M1 hiện có module inference độc lập.
+M1 là mô hình nghiên cứu PyTorch dự báo glucose Libre GL (mg/dL) tại thời điểm bắt đầu bữa ăn +120 phút. Mô hình chưa được kiểm chứng lâm sàng và không thay thế tư vấn y tế. M0 là mặc định. Khi đặt `PREDICTION_MODEL=mlp`, Glucose Predictor Agent nạp checkpoint ở startup và điều phối qua API gợi ý hiện hành. M1 trả dự báo điểm với `interval_80` và `g_post_sd` là null, có fallback M0 được audit. [Runbook](project_completion/DEFENSE_RUNBOOK.md)
 
 ## Kiến trúc và đầu vào
 

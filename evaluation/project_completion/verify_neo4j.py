@@ -40,6 +40,27 @@ def snapshot(session):
     return node_map, edge_map, len(nodes), len(edges)
 
 
+def verify_classroom_example(session):
+    tx = session.begin_transaction()
+    try:
+        tx.run("CREATE (:Patient {id: 'DEMO_P01', display_name: 'Demo patient'})").consume()
+        tx.run("MERGE (d:Disease {id: 'DEMO_D01'}) ON CREATE SET d.name = 'Type 2 diabetes'").consume()
+        tx.run(
+            "MATCH (p:Patient {id: 'DEMO_P01'}), (d:Disease {id: 'DEMO_D01'}) "
+            "MERGE (p)-[r:HAS_DEMO_DIAGNOSIS]->(d) SET r.source = 'classroom_example'"
+        ).consume()
+        record = tx.run(
+            "MATCH (p:Patient)-[r:HAS_DEMO_DIAGNOSIS]->(d:Disease) WHERE p.id = 'DEMO_P01' "
+            "RETURN p.display_name AS patient, d.name AS disease, r.source AS provenance"
+        ).single(strict=True).data()
+    finally:
+        tx.rollback()
+    assert record == {"patient": "Demo patient", "disease": "Type 2 diabetes", "provenance": "classroom_example"}
+    remaining = session.run("MATCH (n) WHERE n:Patient OR n:Disease RETURN count(n) AS n").single(strict=True)["n"]
+    assert remaining == 0
+    return {"result": record, "persisted_demo_nodes": remaining, "rolled_back": True}
+
+
 def api_probe(settings, expected):
     with TemporaryDirectory(prefix="dietary-neo4j-") as directory:
         services = build_services(replace(settings, db_path=str(Path(directory) / "demo.db")))
@@ -110,6 +131,8 @@ def verify(settings, uri, database):
             constraints = session.run("SHOW CONSTRAINTS YIELD name, type, labelsOrTypes, properties RETURN *").data()
             assert any(row["labelsOrTypes"] == ["KGNode"] and row["properties"] == ["id"]
                        and row["type"] == "UNIQUENESS" for row in constraints)
+            classroom = verify_classroom_example(session)
+            assert snapshot(session) == expected, "Classroom query changed the business graph"
     profiles = {"neo4j": api_probe(settings, "neo4j"),
                 "networkx": api_probe(replace(settings, kg_backend="networkx"), "networkx")}
     with socket.socket() as unavailable:
@@ -128,6 +151,7 @@ def verify(settings, uri, database):
             "stats": source.stats(), "node_types": dict(sorted(Counter(p["type"] for p in source.g.nodes.values()).items())),
             "edge_types": dict(sorted(Counter(key[1] for key in edges).items())),
             "constraints": constraints, "ranked_path_cases": len(cases), "raw_brown_rice_paths": paths,
+            "classroom_transaction": classroom,
             "profiles": profiles, "missing_password": "rejected"}
 
 

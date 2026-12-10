@@ -40,6 +40,8 @@ Hồ sơ có từ trước khi thêm xác thực cần người quản trị có
 
 Mô hình dự báo mặc định vẫn là hồi quy Bayes M0; phần mở rộng chat không thay đổi baseline này.
 
+Profile thử nghiệm dùng `RAG_GENERATION_ENABLED=true` cho hỏi đáp tri thức. `RAG_RETRIEVAL_MODE` nhận `bm25`, `vector`, `hybrid` hoặc `kg_hybrid`. Bật thêm `RAG_DEEPSEEK_ENABLED=true` và dùng `LLM_MODEL=deepseek-flash` trên dữ liệu demo cô lập để thử sinh câu từ các đoạn nguồn đã kiểm. Cách cài E5, bật Neo4j, chạy smoke và rollback nằm trong [runbook bảo vệ](docs/project_completion/DEFENSE_RUNBOOK.md).
+
 ### Bật LLM (DeepSeek)
 
 Không có API key, hệ thống **vẫn chạy đầy đủ**: hiểu câu hỏi bằng luật, viết báo cáo bằng mẫu câu. Để bật LLM:
@@ -178,8 +180,8 @@ Chạy với 20 người dùng ảo típ 2, mỗi người 60 bữa (20 ngày ×
 |---|---|---|---|
 | Luật S5 | Loại mâm có cận trên khoảng 80% > T_high | Ba mức: (1) xác suất vượt ngưỡng ≤ 20%; (2) nếu không có, chỉ cần trung bình ≤ T_high, kèm thông báo; (3) nếu vẫn không có, 5 mâm dự báo thấp nhất, kèm cảnh báo, tắt khám phá | Người dùng mới, mô hình còn bất định nên luật gốc gần như loại hết mọi mâm |
 | Khám phá bandit | Thompson Sampling | Thompson Sampling với hệ số thu hẹp 0,5 | Giảm cái giá của việc khám phá ở giai đoạn đầu (đo trên mô phỏng) |
-| Mô hình dự báo | M0 → M1 → M2 | Mới có **M0** (hồi quy Bayes cá nhân) | M1 (LightGBM) và M2 (chuỗi CGM) cần dữ liệu CGM thật; là phần mở rộng |
-| RAG | Embedding đa ngôn ngữ + vector store | BM25 tự cài, tách theo âm tiết | Không cần tải mô hình, chạy offline, đủ cho kho nhỏ |
+| Mô hình dự báo | M0 → M1 → M2 | **M0** Bayesian mặc định, **M1** PyTorch MLP tùy chọn bằng `PREDICTION_MODEL=mlp` | M1 dùng checkpoint CGMacros hiện có và fallback về M0 khi inference lỗi |
+| RAG | Embedding đa ngôn ngữ + vector store | BM25 mặc định, E5/Hybrid/KG-enhanced Hybrid tùy chọn cho chat tri thức | E5 chạy CPU với FAISS hoặc NumPy Exact Search. DeepSeek generation bật riêng |
 | KG | NetworkX hoặc Neo4j | NetworkX mặc định, Neo4j tùy chọn | Có thể truy vấn Cypher qua Neo4j khi cấu hình |
 | CGM | Adapter | Adapter giả lập (`MockCGMAdapter`) | Thiết bị thật nằm ngoài phạm vi |
 | Thông báo nhắc nhập Gpost | Scheduler + push | Danh sách "chờ phản hồi" trên giao diện | Đơn giản hoá cho bản demo |
