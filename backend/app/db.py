@@ -8,7 +8,9 @@ import secrets
 import sqlite3
 import threading
 from datetime import datetime
-from typing import Any
+from typing import Any, Callable
+
+from .telemetry import call_id, parent_call_id, request_id
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -107,9 +109,11 @@ def now_iso(now: datetime | None = None) -> str:
 class Database:
     """Kết nối SQLite dùng chung, có khoá để an toàn khi nhiều luồng truy cập."""
 
-    def __init__(self, path: str = ":memory:", audit: bool = True):
+    def __init__(self, path: str = ":memory:", audit: bool = True,
+                 observer: Callable[[dict], None] | None = None):
         self.path = path
         self.audit_enabled = audit
+        self.observer = observer
         self._lock = threading.RLock()
         self._conn = sqlite3.connect(path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
@@ -396,6 +400,11 @@ class Database:
         )
 
     # ------------------------------------------------------------ audit
+    def observe(self, category: str, **fields) -> None:
+        if self.observer is not None:
+            self.observer({"category": category, "request_id": request_id.get(),
+                           "call_id": call_id.get(), "parent_call_id": parent_call_id.get(), **fields})
+
     def audit(
         self,
         task_id: str,
@@ -421,6 +430,8 @@ class Database:
                 json.dumps(detail, ensure_ascii=False) if detail is not None else None,
             ),
         )
+        self.observe("audit", task_id=task_id, sender=sender, receiver=receiver, type=msg_type, ok=ok,
+                     latency_ms=round(latency_ms, 2), detail=detail)
 
     def audit_for_task(self, task_id: str) -> list[dict]:
         return [dict(r) for r in self._all("SELECT * FROM audit_log WHERE task_id = ? ORDER BY id", (task_id,))]

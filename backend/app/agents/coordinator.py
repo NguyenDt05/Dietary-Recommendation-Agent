@@ -9,6 +9,7 @@ import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
+from contextvars import copy_context
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -19,6 +20,7 @@ from ..ml.features import predictor_x
 from ..ml.reward import reward as compute_reward
 from ..ml.reward import satisfaction_from_feedback
 from ..nutrition import item_nutrition, plan_totals, to_mgdl, verified_gi, walking_minutes_for
+from ..telemetry import call_id, parent_call_id
 from ..schemas import (
     AdviceItem,
     CalorieStatus,
@@ -81,9 +83,22 @@ class Coordinator:
             task_id=task_id,
             timeout_ms=int(self.timeout_s * 1000),
         )
+        if self.db.observer is None:
+            return self._dispatch(agent, msg)
+        parent = parent_call_id.set(call_id.get())
+        current = call_id.set(msg.message_id)
+        try:
+            self.db.observe("agent_start", task_id=task_id, receiver=agent_name, type=msg_type)
+            return self._dispatch(agent, msg)
+        finally:
+            call_id.reset(current)
+            parent_call_id.reset(parent)
+
+    def _dispatch(self, agent: Agent, msg: Message) -> dict:
+        agent_name, msg_type, task_id = msg.receiver, msg.type, msg.task_id
         start = time.perf_counter()
         try:
-            future = self._executor.submit(agent.handle, msg)
+            future = self._executor.submit(copy_context().run, agent.handle, msg)
             response = future.result(timeout=self.timeout_s)
             if response.type != f"{msg_type}_RESULT" or response.sender != agent_name:
                 raise AgentCallError("INVALID_RESPONSE", f"{agent_name} trả về {response.type}")
@@ -136,8 +151,10 @@ class Coordinator:
                 res = self.call("intent", "PARSE_INTENT", {"question": req.question, "use_llm": cfg.use_llm}, task_id)
                 intent = res["intent"]
                 if res.get("llm_error"):
+                    self.db.observe("fallback", task_id=task_id, reason="intent_rule")
                     notes.append("Không dùng được LLM để hiểu câu hỏi, đã chuyển sang phân tích bằng luật.")
             except AgentError:
+                self.db.observe("fallback", task_id=task_id, reason="intent_error")
                 notes.append("Không phân tích được câu hỏi; gợi ý dựa trên bữa ăn đã chọn.")
             if intent.meal_type and intent.meal_type != req.meal_type:
                 notes.append(
@@ -218,6 +235,7 @@ class Coordinator:
         try:
             pred = self.call("glucose_predictor", "PREDICT", pred_payload, task_id)
         except AgentError:
+            self.db.observe("fallback", task_id=task_id, reason="predictor_population")
             notes.append("Mô hình cá nhân gặp lỗi; dùng mô hình quần thể ban đầu (độ tin cậy thấp).")
             pred = self.call("glucose_predictor", "PREDICT", {**pred_payload, "learning": False}, task_id)
             for p in pred["predictions"].values():
@@ -268,6 +286,7 @@ class Coordinator:
             )
             ranked_list, rec_version = ranked["ranked"], ranked["model_version"]
         except AgentError:
+            self.db.observe("fallback", task_id=task_id, reason="rank_rule")
             notes.append("Bộ gợi ý gặp lỗi; xếp hạng theo luật (GL thấp, hợp khẩu vị).")
             fallback = sorted(safe, key=lambda c: (c.totals.gl - 5 * c.prior_taste))[:3]
             labels = ["Đề xuất chính", "Lựa chọn quen thuộc", "Lựa chọn khác để đổi vị"]
@@ -295,6 +314,7 @@ class Coordinator:
                 for o in options:
                     o.explanation = exp["explanations"].get(o.candidate.candidate_id, Explanation())
             except AgentError:
+                self.db.observe("fallback", task_id=task_id, reason="knowledge_unavailable")
                 notes.append("Không lấy được giải thích từ đồ thị tri thức / tài liệu.")
 
         status = "WARNING" if any(n.level in ("warning", "danger") for n in notices) else "OK"
@@ -366,8 +386,10 @@ class Coordinator:
             )
             report.narrative, report.narrative_source = comp["narrative"], comp["source"]
             if comp.get("llm_error") and self.config.use_llm:
+                self.db.observe("fallback", task_id=task_id, reason="composer_template")
                 report.notes.append("Lời văn dùng mẫu câu có sẵn (LLM không khả dụng hoặc bản viết lại bị loại).")
         except AgentError:
+            self.db.observe("fallback", task_id=task_id, reason="composer_error")
             report.narrative = "Đã có gợi ý, xem chi tiết bên dưới."
         if save:
             stored_options = [

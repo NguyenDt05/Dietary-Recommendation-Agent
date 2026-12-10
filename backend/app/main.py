@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import re
+import uuid
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -27,6 +28,7 @@ from .schemas import (
     UserCreate,
 )
 from .services import Services, build_services
+from .telemetry import request_id
 
 _ERROR_STATUS = {
     "NOT_FOUND": 404,
@@ -79,6 +81,20 @@ def create_app(services: Services | None = None) -> FastAPI:
             if meal and meal["user_id"] != user_id:
                 return JSONResponse(status_code=403, content={"detail": "Không có quyền truy cập bữa ăn này"})
         return await call_next(request)
+
+    async def correlate(request: Request, call_next):
+        identifier = uuid.uuid4().hex
+        token = request_id.set(identifier)
+        try:
+            response = await call_next(request)
+            response.headers["X-Dietary-Experiment-Request"] = identifier
+            svc().db.observe("http_result", http_status=response.status_code, method=request.method)
+            return response
+        finally:
+            request_id.reset(token)
+
+    if services is not None and services.db.observer is not None:
+        app.middleware("http")(correlate)
 
     @app.exception_handler(AgentError)
     async def agent_error_handler(_: Request, exc: AgentError):
@@ -255,6 +271,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         profile = svc().db.get_profile(user_id)
         if not profile:
             raise HTTPException(409, "Người dùng chưa hoàn tất hồ sơ")
+        svc().db.observe("direct", receiver="profile", type="CALORIE_LEDGER")
         return svc().coordinator.agents["profile"].calorie_ledger(
             {"user_id": user_id, "now": datetime.now().astimezone(), "cmax": profile["cmax_kcal"]}
         )
