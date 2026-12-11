@@ -3,3 +3,15 @@
 *.png binary
 *.jpeg binary
 *.pt binary
+*.npz binary
+/evaluation/chatbot/final_*.json text eol=lf
+/evaluation/chatbot/ablation_*.json text eol=lf
+/evaluation/chatbot/deployment_*.json text eol=lf
+/evaluation/chatbot/historical_*.json text eol=lf
+/evaluation/chatbot/supplemental_*.json text eol=lf
+/evaluation/project_completion/rag_questions.jsonl text eol=lf
+/RAG_50_questions_draft.jsonl text eol=lf
+/models/chatbot/**/*.json text eol=lf
+/scripts/chatbot_dataset.py text eol=lf
+/scripts/chatbot_sources.json text eol=lf
+/scripts/chatbot_scenarios.json text eol=lf
