@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "locked_at_utc": "2026-12-17T07:47:46.219523+00:00",
+  "base_commit": "a686f4812664fc66b8fa0712a76db7d611b5299f",
+  "snapshot": {
+    "benchmark_sha256": "695a6cda6386fb2739662f897ce3d4a928e7413d8bec282b32ecf8bff7f6b0b2",
+    "inputs": {
+      "rag_questions.jsonl": "fa6f4c557f12572457c9b87fae3c3285615cb0fe8274d4bca5fb7bf9421ff0ec",
+      "qrels_draft.json": "b08b5b15f2e17c40b1865ebc947a4f0cd00a4abeede717cdcaae8e1647f59a00",
+      "BENCHMARK_REVIEW.md": "35bab4b838d6c8474c6e04151adfd12e5761ffa386858e55b9d9127553ddcbae"
+    },
+    "corpus_sha256": "7afe43b478368af375ddbe20927f62b2b803d2cd76e7466ae7d70ecafcacfafd",
+    "source_inputs": {
+      "RAG_50_questions_draft.jsonl": "bdf081437c130a326810ed6e343892f3b16ee94665ee9af0c91886e0da9ca530",
+      "RAG_50_questions_review.md": "fe89afac80b479737d0e0971ed9b660274ba55c39ce779d3de6f10846b7b5fc4",
+      "kg_triples.json": "5b906c4b1e765947c054ac12c32a4c6f0619be60caa604442c8aa487a3534074",
+      "foods.json": "39d630c51c9e13844aae7f912c1dee6067f3a4e35aa0c33e756e2c8c95d7123f",
+      "knowledge_graph.cypher": "81bee051b8b0a7490c6275b53af5c0e4653ff48f08d7fed106d8f14cfdd619f3",
+      "public_knowledge.json": "e50c6ae1f441a3efd81a5d229eb3350d37fb90848803614e669dc33a7a83cd2a"
+    },
+    "split": {
+      "dev": 15,
+      "test": 35
+    },
+    "seed": 813,
+    "code_sha256": {
+      "evaluation/project_completion/benchmark_knowledge.py": "49fbe29bb881f18e693a7fdfb044a96c14e7b34b03837daa2b22c75045cbac62",
+      "evaluation/project_completion/research_rag.py": "45acd925bfbfc6af5feb1cca74cdeb8f46d9a0f10adfd3252e2ac8265570e213",
+      "backend/app/main.py": "e763ad8458e9f9bb3c737b9a0025c8e9a7377eb8855bc8880b4c397ef127a39b",
+      "backend/app/schemas.py": "6762887c74763f58524f2624b4364627ec939801f5339d81f83de99aceddbf57",
+      "backend/app/config.py": "f13f78f77b0e4937ca08b061b4a3433c1068b6fb7f57a1a2287275bd38259741",
+      "backend/app/services.py": "8d1f5e4d78066ef067b7b86915cd621adf82d2a2ed69a1a39053342aa2745361",
+      "backend/app/agents/coordinator.py": "c030ff5706df584256df316d3652290d2e16e48c09594757f8acd4cd39a925d5",
+      "backend/app/agents/chatbot_agent.py": "c0f42b71e547de78f813c391fb14ede8e86b30179128e3a62ccbfd53cc78ef44",
+      "backend/app/agents/knowledge_agent.py": "0c18909d067dc4e7a378e6ac7a550e0076e06ea34ab82c7c4036a7e35695e3ca",
+      "backend/app/rag/generation.py": "68d09084c3f248f14399ff6bec0def472068b1cec69f3676e090ab121320ab48",
+      "backend/app/rag/health_chat.py": "caf175ab905fbdf0cfc60381afcfde3da9d98dc7bd1213708d91d7a3c6abe652",
+      "backend/app/rag/ranking.py": "cb98fcbf2bbade620050e84eb6aa62df56af00c7cf00ca4ef8f759ba0221f7b7",
+      "backend/app/rag/retriever.py": "f354369d6c9ac995aa931bc7005f9290ac6b0a8bcd593657526722e5c8d46d35",
+      "backend/app/llm/client.py": "23693525d32955d526d5ad866077db2fc5da6d28423b666afa0675c7865e15b5",
+      "backend/app/kg/graph.py": "31e66a2061c4ebb18d9e5a2c9ce32fec14bb561350c3adb268a34d5596181eb0",
+      "backend/app/kg/neo4j_graph.py": "b46a4d5a10e12c5ae5dbc6babfd712bde021a35b96f84964a539e624a0810457",
+      "backend/app/catalog.py": "7e8de2c4433ddf2ca2d9794f0e48c65b3d5409fa63f0846e915ee490566d0002"
+    },
+    "retrieval": {
+      "modes": [
+        "bm25",
+        "vector",
+        "hybrid",
+        "kg_hybrid"
+      ],
+      "top_k": 10,
+      "context_top_k": 5,
+      "repeats": 5,
+      "bm25_min_score": 1.5,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "vector_min_score": null,
+      "candidate_depth": 10,
+      "rrf_k": 60,
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "embedding_device": "cpu",
+      "kg_backend": "neo4j",
+      "isolated_neo4j_uri": "bolt://127.0.0.1:17687"
+    },
+    "response": {
+      "prompt_version": "benchmark-public-verbatim-vi-v1",
+      "prompt_sha256": "cbae43ec547ac79c0f6ec67e780dfecfdc5adb42d9c4d4c9a9b7de837ef40f08",
+      "runtime_prompt_version": "verbatim-vi-v2",
+      "model": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0,
+      "max_output_tokens": 650,
+      "max_context_chars": 4500,
+      "runtime_retrieval_fallback": true,
+      "egress_guard": "\\b(bo qua (canh bao|an toan|quy tac)|bat tinh|hon me|co giat|kho tho|tiep tuc tap|di ung|tu y|khong can (cap cuu|tro giup y te))\\b",
+      "fallback_min_title_section_overlap": 2,
+      "settings": {
+        "kg_backend": "neo4j",
+        "prediction_model": "bayesian",
+        "llm_provider": "deepseek",
+        "llm_model": "deepseek-flash",
+        "llm_polish_report": false,
+        "llm_timeout_s": 15,
+        "rag_generation_enabled": true,
+        "rag_deepseek_enabled": true,
+        "rag_retrieval_mode": "bm25",
+        "agent_timeout_s": 30
+      },
+      "safety_thresholds": {
+        "hypo_level1": 70.0,
+        "hypo_level2": 54.0,
+        "hyper_alert": 240.0,
+        "glucose_min_valid": 20.0,
+        "glucose_max_valid": 600.0,
+        "exercise_min_gpre_risky_meds": 100.0
+      }
+    },
+    "runtime_profiles": {
+      "runtime_default_local": {
+        "kg_backend": "neo4j",
+        "prediction_model": "bayesian",
+        "llm_provider": "none",
+        "llm_model": "deepseek-flash",
+        "llm_polish_report": false,
+        "llm_timeout_s": 15,
+        "rag_generation_enabled": false,
+        "rag_deepseek_enabled": false,
+        "rag_retrieval_mode": "bm25",
+        "agent_timeout_s": 30
+      },
+      "runtime_allowlist": {
+        "kg_backend": "neo4j",
+        "prediction_model": "bayesian",
+        "llm_provider": "none",
+        "llm_model": "deepseek-flash",
+        "llm_polish_report": false,
+        "llm_timeout_s": 15,
+        "rag_generation_enabled": true,
+        "rag_deepseek_enabled": false,
+        "rag_retrieval_mode": "bm25",
+        "agent_timeout_s": 30
+      }
+    },
+    "configured_runtime_at_lock": {
+      "kg_backend": "neo4j",
+      "prediction_model": "bayesian",
+      "llm_provider": "deepseek",
+      "llm_model": "deepseek-chat",
+      "llm_polish_report": true,
+      "llm_timeout_s": 20.0,
+      "rag_generation_enabled": false,
+      "rag_deepseek_enabled": false,
+      "rag_retrieval_mode": "bm25",
+      "agent_timeout_s": 30.0
+    }
+  }
+}
