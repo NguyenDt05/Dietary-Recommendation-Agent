@@ -1,0 +1,75 @@
+{
+  "stage": "runtime",
+  "run_at_utc": "2026-12-17T07:57:02.600285+00:00",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.6",
+  "benchmark_sha256": "695a6cda6386fb2739662f897ce3d4a928e7413d8bec282b32ecf8bff7f6b0b2",
+  "lock_sha256": "b38937ce65dbd195dab0eb0471fe09e683187ae569546630d88f633066be24b0",
+  "raw_sha256": "985ca108af8fa86bc58279ead904f32660b799c685ed46cfbb577dd28cc9f59b",
+  "rows": 100,
+  "details": {},
+  "summary": {
+    "runtime_allowlist/bm25": {
+      "n": 50,
+      "origins": {
+        "allowlist_block": 47,
+        "safety_refusal": 2,
+        "template_or_legacy": 1
+      },
+      "statuses": {
+        "no_evidence": 47,
+        "safety": 2,
+        "answered": 1
+      },
+      "allowed_rag": 0,
+      "fallback_reasons": {},
+      "rag_reasons": {
+        "question_out_of_scope": 47
+      },
+      "provider_calls": 0,
+      "provider_errors": 0,
+      "provider_error_rate": null,
+      "generation_rate": 0.0,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.0,
+      "answer_coverage": 0.02,
+      "abstention_accuracy": 0.18,
+      "provider_usage_observed": null,
+      "responses_with_usage": 0,
+      "provider_reported_models": [],
+      "mean_ms": 16.565,
+      "p50_ms": 9.336,
+      "p95_ms": 14.528
+    },
+    "runtime_default_local/bm25": {
+      "n": 50,
+      "origins": {
+        "no_evidence": 4,
+        "template_or_legacy": 44,
+        "safety_refusal": 2
+      },
+      "statuses": {
+        "no_evidence": 4,
+        "answered": 44,
+        "safety": 2
+      },
+      "allowed_rag": 0,
+      "fallback_reasons": {},
+      "rag_reasons": {},
+      "provider_calls": 0,
+      "provider_errors": 0,
+      "provider_error_rate": null,
+      "generation_rate": 0.0,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.0,
+      "answer_coverage": 0.88,
+      "abstention_accuracy": 0.72,
+      "provider_usage_observed": null,
+      "responses_with_usage": 0,
+      "provider_reported_models": [],
+      "mean_ms": 29.105,
+      "p50_ms": 19.503,
+      "p95_ms": 48.996
+    }
+  }
+}

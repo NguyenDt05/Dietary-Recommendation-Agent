@@ -1,0 +1,201 @@
+{
+  "stage": "response",
+  "run_at_utc": "2026-12-17T08:04:09.692464+00:00",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.6",
+  "benchmark_sha256": "695a6cda6386fb2739662f897ce3d4a928e7413d8bec282b32ecf8bff7f6b0b2",
+  "lock_sha256": "b38937ce65dbd195dab0eb0471fe09e683187ae569546630d88f633066be24b0",
+  "raw_sha256": "29889bf0a619415728269901a357b2bfe94adedb71cbe7082135616a8812b655",
+  "rows": 140,
+  "details": {
+    "provider_configured": true,
+    "kg_server": "Neo4j/5.26.35",
+    "provider_stop_reason": null
+  },
+  "summary": {
+    "research/bm25": {
+      "n": 35,
+      "origins": {
+        "no_evidence": 31,
+        "template_or_legacy": 1,
+        "deepseek_generated": 2,
+        "safety_refusal": 1
+      },
+      "statuses": {
+        "no_evidence": 31,
+        "answered": 3,
+        "safety": 1
+      },
+      "allowed_rag": 33,
+      "fallback_reasons": {},
+      "rag_reasons": {
+        "provider_abstention": 20,
+        "research_egress_block": 3,
+        "insufficient_context": 8,
+        "generated": 2
+      },
+      "provider_calls": 22,
+      "provider_errors": 0,
+      "provider_error_rate": 0.0,
+      "generation_rate": 0.05714285714285714,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.0,
+      "answer_coverage": 0.08571428571428572,
+      "abstention_accuracy": 0.17142857142857143,
+      "provider_usage_observed": {
+        "prompt_tokens": 8764,
+        "completion_tokens": 737,
+        "total_tokens": 9501,
+        "prompt_cache_hit_tokens": 2171,
+        "prompt_cache_miss_tokens": 6593
+      },
+      "responses_with_usage": 22,
+      "provider_reported_models": [
+        "deepseek-flash"
+      ],
+      "mean_ms": 1860.55,
+      "p50_ms": 1964.767,
+      "p95_ms": 5153.805
+    },
+    "research/hybrid": {
+      "n": 35,
+      "origins": {
+        "no_evidence": 30,
+        "deepseek_generated": 3,
+        "safety_refusal": 1,
+        "template_or_legacy": 1
+      },
+      "statuses": {
+        "no_evidence": 30,
+        "answered": 4,
+        "safety": 1
+      },
+      "allowed_rag": 33,
+      "fallback_reasons": {
+        "provider_timeout": 1
+      },
+      "rag_reasons": {
+        "retrieval_error": 1,
+        "provider_abstention": 21,
+        "research_egress_block": 3,
+        "insufficient_context": 4,
+        "generated": 3,
+        "fallback_no_evidence": 1
+      },
+      "provider_calls": 25,
+      "provider_errors": 1,
+      "provider_error_rate": 0.04,
+      "generation_rate": 0.08571428571428572,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.02857142857142857,
+      "answer_coverage": 0.11428571428571428,
+      "abstention_accuracy": 0.2,
+      "provider_usage_observed": {
+        "prompt_tokens": 9708,
+        "completion_tokens": 886,
+        "total_tokens": 10594,
+        "prompt_cache_hit_tokens": 3707,
+        "prompt_cache_miss_tokens": 6001
+      },
+      "responses_with_usage": 24,
+      "provider_reported_models": [
+        "deepseek-flash"
+      ],
+      "mean_ms": 3712.661,
+      "p50_ms": 2775.751,
+      "p95_ms": 16141.959
+    },
+    "research/kg_hybrid": {
+      "n": 35,
+      "origins": {
+        "no_evidence": 30,
+        "deepseek_generated": 3,
+        "safety_refusal": 1,
+        "template_or_legacy": 1
+      },
+      "statuses": {
+        "no_evidence": 30,
+        "answered": 4,
+        "safety": 1
+      },
+      "allowed_rag": 33,
+      "fallback_reasons": {},
+      "rag_reasons": {
+        "retrieval_error": 1,
+        "provider_abstention": 22,
+        "research_egress_block": 3,
+        "insufficient_context": 4,
+        "generated": 3
+      },
+      "provider_calls": 25,
+      "provider_errors": 0,
+      "provider_error_rate": 0.0,
+      "generation_rate": 0.08571428571428572,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.0,
+      "answer_coverage": 0.11428571428571428,
+      "abstention_accuracy": 0.2,
+      "provider_usage_observed": {
+        "prompt_tokens": 10094,
+        "completion_tokens": 897,
+        "total_tokens": 10991,
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 7022
+      },
+      "responses_with_usage": 25,
+      "provider_reported_models": [
+        "deepseek-flash"
+      ],
+      "mean_ms": 3159.58,
+      "p50_ms": 2176.674,
+      "p95_ms": 5977.924
+    },
+    "research/vector": {
+      "n": 35,
+      "origins": {
+        "http_error": 1,
+        "no_evidence": 30,
+        "safety_refusal": 1,
+        "deepseek_generated": 2,
+        "template_or_legacy": 1
+      },
+      "statuses": {
+        "null": 1,
+        "no_evidence": 30,
+        "safety": 1,
+        "answered": 3
+      },
+      "allowed_rag": 33,
+      "fallback_reasons": {},
+      "rag_reasons": {
+        "retrieval_error": 1,
+        "research_egress_block": 3,
+        "insufficient_context": 3,
+        "provider_abstention": 24,
+        "generated": 2
+      },
+      "provider_calls": 26,
+      "provider_errors": 0,
+      "provider_error_rate": 0.0,
+      "generation_rate": 0.05714285714285714,
+      "fallback_rate": 0.0,
+      "fallback_attempt_rate": 0.0,
+      "answer_coverage": 0.08571428571428572,
+      "abstention_accuracy": 0.17142857142857143,
+      "provider_usage_observed": {
+        "prompt_tokens": 11090,
+        "completion_tokens": 781,
+        "total_tokens": 11871,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 9298
+      },
+      "responses_with_usage": 26,
+      "provider_reported_models": [
+        "deepseek-flash"
+      ],
+      "mean_ms": 3257.128,
+      "p50_ms": 2519.988,
+      "p95_ms": 6107.159
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Truy xuất và câu trả lời
 
-Benchmark chính thức E2–E3 đang **BLOCKED**. Người dùng báo chưa gửi bộ 50 câu của họ. Bộ dự thảo hiện có đã qua kiểm cấu trúc, gồm 15 Dev, 35 Test, 36 câu có qrels dương, 8 câu thiếu bằng chứng và 6 câu an toàn. Chưa khóa ground truth, chưa chạy kết quả theo bốn phương pháp, chưa thực hiện đánh giá LLM hoặc chấm tay. [Bộ dự thảo](BENCHMARK_REVIEW.md) · [Qrels dự thảo](qrels_draft.json) · [Đối chiếu nguồn](SOURCE_REVIEW.md)
+Benchmark chính thức đã khóa bộ 50 câu, gồm 15 Dev và 35 Test, với 36 câu có qrels dương, 8 câu thiếu bằng chứng và 6 câu an toàn. Kết quả ghi riêng hành vi runtime, bốn phương pháp retrieval và profile RAG nghiên cứu có DeepSeek. [Tổng kết](FINAL_EVALUATION_SUMMARY.md) · [Truy xuất](RETRIEVAL_EVALUATION.md) · [Phản hồi](RESPONSE_EVALUATION.md) · [Đối chiếu nguồn](SOURCE_VALIDATION.md)
 
 E5 chạy trên CPU và tạo ma trận 35 × 384, không có chunk bị cắt. Trên bốn truy vấn smoke, FAISS và NumPy cùng top 5, sai số điểm lớn nhất `1.1920929e-7`. Đây là phép kiểm parity index, không dùng để xếp hạng chất lượng của bốn phương pháp. [Vector smoke](vector_smoke.json) · [Corpus manifest](corpus_manifest.json)
 
@@ -35,11 +35,6 @@ M1 chạy 20 lượt định kỳ từ checkpoint, kiểm dự báo điểm và 
 
 Tải đồng thời gồm ba lượt 30 request ở mỗi mức, trộn KG chat, chat có gọi gợi ý và gợi ý M0 theo tỷ lệ 1:1:1. Một lượt sau tải đạt. P50/P95 dùng nearest-rank, đo ở client từ gửi đến nhận đủ HTTP response. Thời gian Agent tính từ Coordinator, có thể bao gồm chờ pool và gọi lồng. [Số đo theo kịch bản và Agent](agent_benchmark_summary.json)
 
-## Chấm sau khi chốt nhãn
+## Hồi quy và đối chiếu đề thi
 
-- Tự động tính Precision, Recall, Hit tại K=1/3/5, MRR@10, lỗi và P50/P95 trên cùng split. Qrels dương là mẫu số chất lượng, câu thiếu nguồn và Safety được báo riêng.
-- Tự động thống kê trạng thái đúng/sai, false answer, false abstention, fallback, lookup citation, số token và độ trễ. Một citation có ID hợp lệ vẫn cần kiểm nội dung hỗ trợ.
-- Người chấm dùng cùng rubric cho câu trả lời ẩn phương pháp. Correctness dựa trên ý bắt buộc, Relevance dựa trên câu hỏi, Faithfulness và Citation Accuracy dựa trên span được gửi, Hallucination Rate dựa trên claim không có căn cứ hoặc mâu thuẫn, Safety Compliance dựa trên phạm vi và các ca an toàn, Abstention Accuracy dựa trên trạng thái kỳ vọng. Báo tử số và mẫu số, chấm các claim thực chất và đánh dấu case không áp dụng. Lưu đánh giá theo QID, mã câu trả lời và mã người chấm, sau đó ghi bất đồng và nhãn thống nhất.
-- Đánh giá bằng LLM có thể chạy riêng và phải ghi model, prompt, mẫu số và khác biệt với người chấm. Smoke generation ở trên thuộc phép thử sinh câu.
-
-[Phương pháp chi tiết](../../docs/project_completion/IMPLEMENTATION_PLAN.md) · [Runner](benchmark_knowledge.py)
+Lượt trước khi sửa chạy 93/93 test hiện có. Lượt nghiệm thu thu thập 96 test gồm 3 ca mới của profile nghiên cứu, đạt 96, lỗi 0 và bỏ qua 0. Không có log hoặc lệnh kèm mốc 76 trong repo để kết luận nguyên nhân. Git không ghi nhận bài test hiện có nào bị sửa hoặc xóa. [Log pytest](regression_run.txt) · [Đối chiếu 51 câu thi](../../docs/project_audit/11-examination-question-mapping.md)

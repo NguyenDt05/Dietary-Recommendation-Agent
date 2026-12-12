@@ -1,0 +1,105 @@
+﻿Command: .venv\Scripts\python.exe -m pytest --collect-only -q
+tests/test_api.py::test_api_end_to_end
+tests/test_benchmark_research.py::test_research_uses_only_locked_queries_and_retrieved_public_chunks
+tests/test_benchmark_research.py::test_research_generation_rejects_unsent_citations_and_keeps_fallback
+tests/test_benchmark_research.py::test_research_egress_block_holds_even_for_public_fixture
+tests/test_cgmacros_preprocess.py::test_participant_disjoint_fit_and_no_future_feature
+tests/test_cgmacros_preprocess.py::test_meal_overlap_missing_sensor_and_outliers_are_counted
+tests/test_cgmacros_preprocess.py::test_premeal_glucose_never_uses_postmeal_reading
+tests/test_cgmacros_preprocess.py::test_target_matches_nearest_valid_reading_within_five_minutes
+tests/test_cgmacros_preprocess.py::test_transform_uses_training_parameters_only
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Knowledge Graph x\xe2y d\u1ef1ng d\u1ef1a tr\xean c\xe1i g\xec?-kg_triples.json-docs/KNOWLEDGE_GRAPH.md]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[File Cypher \u1edf \u0111\xe2u?-backend/data/knowledge_graph.cypher-docs/KNOWLEDGE_GRAPH.md]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Deep Learning x\xe2y d\u1ef1ng d\u1ef1a tr\xean c\xe1i g\xec?-CGMacros v1.0.0-evaluation/MODEL_REPORT.md]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Deep Learning s\u1eed d\u1ee5ng bao nhi\xeau dataset?-1 dataset-evaluation/MODEL_REPORT.md]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Link dataset v\xe0 PDF \u1edf \u0111\xe2u?-https://www.nature.com/articles/s41597-025-05851-7.pdf-backend/data/datasets/manifest.json]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Ki\u1ebfn tr\xfac MLP g\u1ed3m nh\u1eefng g\xec?-3.137-backend/app/deep_learning/mlp.py]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Agent g\u1ecdi Deep Learning nh\u01b0 th\u1ebf n\xe0o?-deep_predictor.predict()-backend/app/agents/predictor.py]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Show code Agent k\u1ebft n\u1ed1i Deep Learning.-mean = self.deep_predictor.predict(-backend/app/agents/predictor.py]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[Agent k\u1ebft n\u1ed1i Neo4j nh\u01b0 th\u1ebf n\xe0o?-Neo4jKnowledgeGraph-backend/app/kg/neo4j_graph.py]
+tests/test_chatbot_agent.py::test_defense_questions_use_verified_project_evidence_without_llm[K\u1ebft qu\u1ea3 v\xe0 gi\u1edbi h\u1ea1n c\u1ee7a m\xf4 h\xecnh l\xe0 g\xec?-20.31-evaluation/mlp_cgmacros.json]
+tests/test_chatbot_agent.py::test_combined_defense_question_answers_every_intent_without_llm
+tests/test_chatbot_agent.py::test_combined_intents_in_one_clause_are_not_lost
+tests/test_chatbot_agent.py::test_health_search_uses_bm25_and_never_predicts
+tests/test_chatbot_agent.py::test_unrelated_technical_questions_stay_out_of_scope[Vi\u1ebft code Python s\u1eafp x\u1ebfp danh s\xe1ch]
+tests/test_chatbot_agent.py::test_unrelated_technical_questions_stay_out_of_scope[API d\u1ef1 b\xe1o th\u1eddi ti\u1ebft \u1edf H\xe0 N\u1ed9i d\xf9ng th\u1ebf n\xe0o?]
+tests/test_chatbot_agent.py::test_deepseek_failure_falls_back_and_injection_cannot_read_secrets
+tests/test_chatbot_agent.py::test_project_lookup_returns_actual_file_function_and_code
+tests/test_chatbot_agent.py::test_knowledge_graph_tool_returns_paths_with_source_ids
+tests/test_chatbot_agent.py::test_chat_api_prediction_and_context_gate
+tests/test_flows.py::test_recommendation_happy_path
+tests/test_flows.py::test_snack_recommendation
+tests/test_flows.py::test_legacy_gi_does_not_generate_high_gi_advice
+tests/test_flows.py::test_allergic_food_requested_is_never_served
+tests/test_flows.py::test_missing_profile_raises
+tests/test_flows.py::test_s1_hypoglycemia_blocks_meal_suggestions
+tests/test_flows.py::test_s2_hyperglycemia_warns_and_limits_carbs
+tests/test_flows.py::test_s10_unusual_value_needs_confirmation
+tests/test_flows.py::test_s7_medication_question_is_redirected
+tests/test_flows.py::test_s9_no_activity_advice_when_risky
+tests/test_flows.py::test_s4_calorie_cap_respected
+tests/test_flows.py::test_feedback_updates_models
+tests/test_flows.py::test_nausea_triggers_safety_and_skips_learning
+tests/test_flows.py::test_other_meal_updates_predictor_only
+tests/test_flows.py::test_meal_log_validation
+tests/test_flows.py::test_llm_failure_falls_back_to_rules_and_template
+tests/test_flows.py::test_llm_intent_json_is_mapped_to_catalog
+tests/test_flows.py::test_llm_narrowing_is_widened_to_user_words
+tests/test_flows.py::test_llm_polish_rejected_when_numbers_change
+tests/test_flows.py::test_llm_polish_accepted_when_faithful
+tests/test_flows.py::test_predictor_and_recommender_failures_use_fallbacks
+tests/test_flows.py::test_agent_timeout_is_reported
+tests/test_flows.py::test_safety_failure_is_fail_closed
+tests/test_flows.py::test_unsupported_message_type
+tests/test_health_chat.py::test_health_chat_covers_main_topics[Tri\u1ec7u ch\u1ee9ng s\u1edbm c\u1ee7a ti\u1ec3u \u0111\u01b0\u1eddng l\xe0 g\xec?-Tri\u1ec7u ch\u1ee9ng]
+tests/test_health_chat.py::test_health_chat_covers_main_topics[C\u1ea7n l\xe0m x\xe9t nghi\u1ec7m g\xec \u0111\u1ec3 \u0111\xe1nh gi\xe1 ti\u1ec3u \u0111\u01b0\u1eddng?-X\xe9t nghi\u1ec7m]
+tests/test_health_chat.py::test_health_chat_covers_main_topics[H\u1ea1 \u0111\u01b0\u1eddng huy\u1ebft c\xf3 d\u1ea5u hi\u1ec7u g\xec?-H\u1ea1 \u0111\u01b0\u1eddng huy\u1ebft]
+tests/test_health_chat.py::test_health_chat_covers_main_topics[\u0110\u01b0\u1eddng huy\u1ebft cao th\xec sao?-T\u0103ng \u0111\u01b0\u1eddng huy\u1ebft]
+tests/test_health_chat.py::test_health_chat_covers_main_topics[Ch\u0103m s\xf3c b\xe0n ch\xe2n ra sao?-Ch\u0103m s\xf3c b\xe0n ch\xe2n]
+tests/test_health_chat.py::test_health_chat_covers_main_topics[Ng\u01b0\u1eddi ti\u1ec3u \u0111\u01b0\u1eddng n\xean \u0103n g\xec?-Dinh d\u01b0\u1ee1ng]
+tests/test_health_chat.py::test_health_chat_api_returns_verified_source_and_declines_unknown_topic
+tests/test_health_chat.py::test_health_chat_does_not_assign_doses_or_diagnose
+tests/test_knowledge_graph.py::test_food_references_and_graph_values
+tests/test_knowledge_graph.py::test_no_unsupported_gi_or_medical_food_links
+tests/test_knowledge_graph.py::test_catalog_rejects_missing_provenance
+tests/test_knowledge_graph.py::test_cypher_export_is_current_and_idempotent_shape
+tests/test_knowledge_graph.py::test_neo4j_sync_uses_same_properties_and_merge
+tests/test_m1_integration.py::test_m1_loaded_once_and_used_by_coordinator
+tests/test_m1_integration.py::test_missing_m1_uses_audited_m0_fallback
+tests/test_m1_integration.py::test_m1_invalid_input_falls_back_and_audits
+tests/test_mlp.py::test_mlp_architecture_and_shape
+tests/test_mlp.py::test_trained_artifact_matches_training_preprocessing_and_splits
+tests/test_mlp.py::test_inference_reuses_training_scaler_and_missing_flags
+tests/test_mlp.py::test_load_splits_rejects_participant_leakage
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[None-generated]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[forged-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[not_sent-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[irrelevant-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[unsupported-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[omitted_condition-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[error-extractive_fallback]
+tests/test_rag_generation.py::test_generation_validates_claim_content_and_citations[abstain-provider_abstention]
+tests/test_rag_generation.py::test_sensitive_metadata_and_non_public_input_stay_local
+tests/test_retrieval_ranking.py::test_rrf_ties_and_empty_branches
+tests/test_retrieval_ranking.py::test_ranking_bm25_parity_kg_trace_and_empty_path
+tests/test_retrieval_ranking.py::test_vector_unavailable_separates_strict_and_runtime
+tests/test_security_integration.py::test_personal_data_requires_owner_token
+tests/test_security_integration.py::test_existing_user_can_rotate_token_without_exposing_hash
+tests/test_security_integration.py::test_neo4j_connectivity_failure_uses_networkx
+tests/test_security_integration.py::test_deepseek_timeout_does_not_expose_api_key
+tests/test_units.py::test_nutrition_basics
+tests/test_units.py::test_bayes_update_moves_toward_observation
+tests/test_units.py::test_reward_and_satisfaction
+tests/test_units.py::test_kg_paths_and_sources
+tests/test_units.py::test_rag_retrieves_relevant_note
+tests/test_units.py::test_intent_rules_want_bun
+tests/test_units.py::test_intent_rules_negation_and_accentless
+tests/test_units.py::test_intent_detects_medication_questions
+
+96 tests collected in 12.44s
+Command: .venv\Scripts\python.exe -m pytest -q -ra
+........................................................................ [ 75%]
+........................                                                 [100%]
+96 passed in 27.46s
+Command: .venv\Scripts\python.exe backend/export_kg_cypher.py --check
+Cypher is current: {'nodes': 265, 'edges': 619}
