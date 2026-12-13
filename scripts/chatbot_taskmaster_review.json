@@ -1,0 +1,13 @@
+{
+  "dlg-03084b5a-1cf3-40d2-a2f6-4d3d1488532f:7": {"translation":"Vâng, đúng vậy.","reviewer":"single_ai_assisted_review"},
+  "dlg-0419f6a2-94d8-43d0-8182-4ea7802de061:8": {"translation":"Chính xác.","reviewer":"single_ai_assisted_review"},
+  "dlg-06af4900-e9c9-4526-9621-7f4c102cf662:7": {"translation":"Vâng, đúng vậy.","reviewer":"single_ai_assisted_review"},
+  "dlg-09a7ebae-784c-4da8-840f-272d9af53b1c:6": {"translation":"Đúng vậy.","reviewer":"single_ai_assisted_review"},
+  "dlg-1693e916-e6f9-4956-80da-b5ebc257dc03:5": {"translation":"Đúng vậy.","reviewer":"single_ai_assisted_review"},
+  "dlg-6fb0039c-923b-4794-b30e-f6a8f754a533:7": {"translation":"Phải, đúng vậy.","reviewer":"single_ai_assisted_review"},
+  "dlg-550a70bf-c19e-47ca-9b6e-f5ad24a00c62:7": {"translation":"Tôi muốn thêm two iced teas để thứ tự, làm ơn.","text_vi":"Tôi muốn thêm hai ly trà đá vào phần này.","reviewer":"single_ai_assisted_review"},
+  "dlg-66fd0adf-c772-42b2-baaf-d66d6693d7c3:10": {"translation":"Tôi muốn thêm a brownie để thứ tự, làm ơn.","text_vi":"Cho tôi thêm một chiếc bánh brownie vào phần đó nhé.","reviewer":"single_ai_assisted_review"},
+  "dlg-c056ab8e-d82e-4989-b09f-7257eacdab0c:5": {"translation":"Thêm two ice teas để yêu cầu đó.","text_vi":"Thêm hai ly trà đá vào phần đó.","reviewer":"single_ai_assisted_review"},
+  "dlg-f4d92121-7274-4341-9240-8bc8d42b31bc:4": {"translation":"Tôi có thể thêm one brownie để đó, xin vui lòng.","text_vi":"Tôi có thể gọi thêm một chiếc bánh brownie cho phần đó không?","reviewer":"single_ai_assisted_review"},
+  "dlg-9d57fac8-d59c-4d7a-bbc9-1f0e877711e8:8": {"translation":"Anh có ý kiến gì về vấn đề này?","text_vi":"Bạn gợi ý món ăn kèm nào?","reviewer":"single_ai_assisted_review"}
+}

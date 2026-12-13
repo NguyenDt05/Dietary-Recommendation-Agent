@@ -1,0 +1,27 @@
+{
+  "massive": {
+    "author_type": "human",
+    "credit": "Amazon Alexa AI, FitzGerald et al., MASSIVE and upstream SLURP authors",
+    "file": "amazon-massive-dataset-1.1.tar.gz",
+    "from_cache": false,
+    "license": "CC-BY-4.0",
+    "member": "1.1/data/vi-VN.jsonl",
+    "revision": "1.1",
+    "sha256": "4cba5faa11c71437928e17cb1b9b3d8b8e727e7ea363a3a9a8045e19c0491577",
+    "size": 40251390,
+    "status": "verified",
+    "url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz"
+  },
+  "taskmaster": {
+    "author_type": "human",
+    "credit": "Google LLC, Byrne et al., Taskmaster-2",
+    "file": "food-ordering.json",
+    "from_cache": false,
+    "license": "CC-BY-4.0",
+    "revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+    "sha256": "0a042e566a816a5d0abebe6f7e8cfd6abaa89729ffc42f433d327df7342b12f8",
+    "size": 5376675,
+    "status": "verified",
+    "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/food-ordering.json"
+  }
+}
