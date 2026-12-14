@@ -1,0 +1,35 @@
+{
+  "architecture": {
+    "embedding": 100,
+    "hidden": 64,
+    "length": 48,
+    "lr": 0.002,
+    "vocab_size": 891
+  },
+  "files": {
+    "vocab.json": "1706ae88a457213b18d595604b5835f7cbc53cd4a6e9ce0b2fa1b2dd65e3e9be",
+    "weights.pt": "83f8be73d0da1bfc197fc0157a39fd5ba0058e2951c8ee498de7ea146eabf74c"
+  },
+  "kind": "bilstm",
+  "labels": [
+    "MEAL_RECOMMENDATION",
+    "FOOD_SUBSTITUTION",
+    "FOOD_ADDITION",
+    "FOOD_REMOVAL",
+    "PORTION_INCREASE",
+    "PORTION_DECREASE",
+    "PORTION_CHANGE",
+    "FOOD_COMPARISON",
+    "EXPLAIN_RECOMMENDATION",
+    "GLUCOSE_PREDICTION",
+    "NUTRITION_QUERY",
+    "CONFIRM_MEAL",
+    "HEALTH_KNOWLEDGE",
+    "GREETING",
+    "OUT_OF_SCOPE"
+  ],
+  "seed": 815,
+  "threshold": 0.8,
+  "tokenizer": "nfc-lower-word-punctuation-v1",
+  "version": 1
+}

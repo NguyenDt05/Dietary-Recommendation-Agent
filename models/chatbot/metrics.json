@@ -1,0 +1,2636 @@
+{
+  "dataset_manifest_sha256": "6a12d4d2a47734b4d1eff0e83a0501b6765c53704f1598c5118383a5df06faab",
+  "deployed": "bilstm",
+  "labels": [
+    "MEAL_RECOMMENDATION",
+    "FOOD_SUBSTITUTION",
+    "FOOD_ADDITION",
+    "FOOD_REMOVAL",
+    "PORTION_INCREASE",
+    "PORTION_DECREASE",
+    "PORTION_CHANGE",
+    "FOOD_COMPARISON",
+    "EXPLAIN_RECOMMENDATION",
+    "GLUCOSE_PREDICTION",
+    "NUTRITION_QUERY",
+    "CONFIRM_MEAL",
+    "HEALTH_KNOWLEDGE",
+    "GREETING",
+    "OUT_OF_SCOPE"
+  ],
+  "libraries": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "models": {
+    "bilstm": {
+      "architecture": {
+        "embedding": 100,
+        "hidden": 64,
+        "length": 48,
+        "lr": 0.002,
+        "vocab_size": 891
+      },
+      "bytes": 722099,
+      "p50_ms": 0.5108,
+      "p95_ms": 1.739125,
+      "seed": 815,
+      "test": {
+        "accuracy": 0.39705882352941174,
+        "confusion_matrix": [
+          [
+            4,
+            1,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            22,
+            4,
+            0,
+            1,
+            1,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            10,
+            1,
+            1,
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            12,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            5,
+            2
+          ],
+          [
+            0,
+            0,
+            11,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            1,
+            2,
+            12,
+            4,
+            5,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            8,
+            5,
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            6,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            8,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            63
+          ]
+        ],
+        "edit_recall": 0.27818627450980393,
+        "f1_macro": 0.2799294494014624,
+        "loss": 2.709437370300293,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.35714285714285715,
+            "n": 6,
+            "precision": 0.22727272727272727,
+            "recall": 0.8333333333333334
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.22988505747126436,
+            "n": 34,
+            "precision": 0.18867924528301888,
+            "recall": 0.29411764705882354
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.2,
+            "n": 4,
+            "precision": 0.16666666666666666,
+            "recall": 0.25
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.15384615384615385,
+            "n": 32,
+            "precision": 0.42857142857142855,
+            "recall": 0.09375
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.6470588235294118,
+            "n": 32,
+            "precision": 0.6111111111111112,
+            "recall": 0.6875
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.19047619047619047,
+            "n": 18,
+            "precision": 0.6666666666666666,
+            "recall": 0.1111111111111111
+          },
+          "GREETING": {
+            "f1": 0.625,
+            "n": 6,
+            "precision": 0.5,
+            "recall": 0.8333333333333334
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.13333333333333333,
+            "n": 4,
+            "precision": 0.09090909090909091,
+            "recall": 0.25
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.27586206896551724,
+            "n": 18,
+            "precision": 0.36363636363636365,
+            "recall": 0.2222222222222222
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.8344370860927153,
+            "n": 68,
+            "precision": 0.7590361445783133,
+            "recall": 0.9264705882352942
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.36585365853658536,
+            "n": 32,
+            "precision": 0.3,
+            "recall": 0.46875
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.18604651162790697,
+            "n": 32,
+            "precision": 0.36363636363636365,
+            "recall": 0.125
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "precision_macro": 0.3110790538887833,
+        "recall_macro": 0.3397058823529412
+      },
+      "test_coverage": 0.4411764705882353,
+      "test_slices": {
+        "accent_variants": {
+          "accuracy": 0.4117647058823529,
+          "macro_f1_supported": 0.31428681938966446,
+          "n": 170
+        },
+        "accented_or_original": {
+          "accuracy": 0.38235294117647056,
+          "macro_f1_supported": 0.24045480644158262,
+          "n": 170
+        },
+        "amount": {
+          "accuracy": 0.1951219512195122,
+          "macro_f1_supported": 0.0962962962962963,
+          "n": 82
+        },
+        "public": {
+          "accuracy": 0.9714285714285714,
+          "macro_f1_supported": 0.8646981627296588,
+          "n": 70
+        },
+        "synthetic": {
+          "accuracy": 0.24814814814814815,
+          "macro_f1_supported": 0.21485570157786635,
+          "n": 270
+        }
+      },
+      "threshold": {
+        "correct_and_accepted": 0.3191489361702128,
+        "coverage": 0.5035460992907801,
+        "edit_correct_and_accepted": 0.0975609756097561,
+        "threshold": 0.8,
+        "trials": [
+          {
+            "correct_and_accepted": 0.475177304964539,
+            "coverage": 0.9893617021276596,
+            "edit_correct_and_accepted": 0.2073170731707317,
+            "threshold": 0.2,
+            "utility": -0.2782304099636741,
+            "wrong_edit_intents": 115
+          },
+          {
+            "correct_and_accepted": 0.475177304964539,
+            "coverage": 0.975177304964539,
+            "edit_correct_and_accepted": 0.2073170731707317,
+            "threshold": 0.25,
+            "utility": -0.2569538142189933,
+            "wrong_edit_intents": 112
+          },
+          {
+            "correct_and_accepted": 0.46808510638297873,
+            "coverage": 0.9361702127659575,
+            "edit_correct_and_accepted": 0.20121951219512196,
+            "threshold": 0.3,
+            "utility": -0.2162298910223145,
+            "wrong_edit_intents": 105
+          },
+          {
+            "correct_and_accepted": 0.4574468085106383,
+            "coverage": 0.8900709219858156,
+            "edit_correct_and_accepted": 0.20121951219512196,
+            "threshold": 0.35,
+            "utility": -0.18431499740529322,
+            "wrong_edit_intents": 99
+          },
+          {
+            "correct_and_accepted": 0.4432624113475177,
+            "coverage": 0.8475177304964538,
+            "edit_correct_and_accepted": 0.18292682926829268,
+            "threshold": 0.4,
+            "utility": -0.16143400795710083,
+            "wrong_edit_intents": 93
+          },
+          {
+            "correct_and_accepted": 0.4326241134751773,
+            "coverage": 0.8049645390070922,
+            "edit_correct_and_accepted": 0.17682926829268292,
+            "threshold": 0.45,
+            "utility": -0.1242561840512022,
+            "wrong_edit_intents": 86
+          },
+          {
+            "correct_and_accepted": 0.4078014184397163,
+            "coverage": 0.7553191489361702,
+            "edit_correct_and_accepted": 0.14634146341463414,
+            "threshold": 0.5,
+            "utility": -0.11567202906071622,
+            "wrong_edit_intents": 80
+          },
+          {
+            "correct_and_accepted": 0.3971631205673759,
+            "coverage": 0.723404255319149,
+            "edit_correct_and_accepted": 0.1402439024390244,
+            "threshold": 0.55,
+            "utility": -0.09977080089949836,
+            "wrong_edit_intents": 76
+          },
+          {
+            "correct_and_accepted": 0.3829787234042553,
+            "coverage": 0.6773049645390071,
+            "edit_correct_and_accepted": 0.13414634146341464,
+            "threshold": 0.6,
+            "utility": -0.06613907628437987,
+            "wrong_edit_intents": 69
+          },
+          {
+            "correct_and_accepted": 0.3723404255319149,
+            "coverage": 0.6418439716312057,
+            "edit_correct_and_accepted": 0.12804878048780488,
+            "threshold": 0.65,
+            "utility": -0.04314564954160183,
+            "wrong_edit_intents": 64
+          },
+          {
+            "correct_and_accepted": 0.36524822695035464,
+            "coverage": 0.6134751773049646,
+            "edit_correct_and_accepted": 0.12804878048780488,
+            "threshold": 0.7,
+            "utility": -0.0076846566338003575,
+            "wrong_edit_intents": 58
+          },
+          {
+            "correct_and_accepted": 0.33687943262411346,
+            "coverage": 0.549645390070922,
+            "edit_correct_and_accepted": 0.10975609756097561,
+            "threshold": 0.75,
+            "utility": 0.015196332814391977,
+            "wrong_edit_intents": 50
+          },
+          {
+            "correct_and_accepted": 0.3191489361702128,
+            "coverage": 0.5035460992907801,
+            "edit_correct_and_accepted": 0.0975609756097561,
+            "threshold": 0.8,
+            "utility": 0.03636049126448715,
+            "wrong_edit_intents": 44
+          }
+        ],
+        "utility": 0.03636049126448715,
+        "wrong_edit_intents": 44
+      },
+      "validation": {
+        "accuracy": 0.4787234042553192,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            8,
+            5,
+            0,
+            0,
+            14,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            8,
+            16,
+            3,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            8,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            10,
+            4,
+            1,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            10,
+            9,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            59
+          ]
+        ],
+        "edit_recall": 0.1971813725490196,
+        "f1_macro": 0.49709486759902094,
+        "loss": 2.1785337924957275,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.6666666666666666,
+            "n": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.972972972972973,
+            "n": 18,
+            "precision": 0.9473684210526315,
+            "recall": 1.0
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.4050632911392405,
+            "n": 34,
+            "precision": 0.35555555555555557,
+            "recall": 0.47058823529411764
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.4444444444444444,
+            "n": 4,
+            "precision": 0.4,
+            "recall": 0.5
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.21621621621621623,
+            "n": 18,
+            "precision": 0.21052631578947367,
+            "recall": 0.2222222222222222
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.09302325581395349,
+            "n": 30,
+            "precision": 0.15384615384615385,
+            "recall": 0.06666666666666667
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.75,
+            "n": 4,
+            "precision": 0.75,
+            "recall": 0.75
+          },
+          "GREETING": {
+            "f1": 0.5454545454545454,
+            "n": 8,
+            "precision": 0.42857142857142855,
+            "recall": 0.75
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 1.0,
+            "n": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.2857142857142857,
+            "n": 4,
+            "precision": 0.3333333333333333,
+            "recall": 0.25
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.8,
+            "n": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.855072463768116,
+            "n": 66,
+            "precision": 0.8194444444444444,
+            "recall": 0.8939393939393939
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.25,
+            "n": 32,
+            "precision": 0.225,
+            "recall": 0.28125
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.13333333333333333,
+            "n": 18,
+            "precision": 0.16666666666666666,
+            "recall": 0.1111111111111111
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.038461538461538464,
+            "n": 32,
+            "precision": 0.05,
+            "recall": 0.03125
+          }
+        },
+        "precision_macro": 0.47824304350620145,
+        "recall_macro": 0.532912953060012
+      }
+    },
+    "logreg": {
+      "architecture": {
+        "C": 1.0
+      },
+      "bytes": 1071932,
+      "p50_ms": 0.95145,
+      "p95_ms": 1.9711500000000002,
+      "seed": 813,
+      "test": {
+        "accuracy": 0.6676470588235294,
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            1,
+            2,
+            0,
+            10,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            32,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            11,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            66
+          ]
+        ],
+        "edit_recall": 0.4745710784313726,
+        "f1_macro": 0.5860858694958541,
+        "loss": 1.6151573379140833,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.45454545454545453,
+            "n": 6,
+            "precision": 0.3125,
+            "recall": 0.8333333333333334
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.9473684210526315,
+            "n": 18,
+            "precision": 0.9,
+            "recall": 1.0
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.7441860465116279,
+            "n": 34,
+            "precision": 0.6153846153846154,
+            "recall": 0.9411764705882353
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.16666666666666666,
+            "n": 4,
+            "precision": 0.125,
+            "recall": 0.25
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.46808510638297873,
+            "n": 32,
+            "precision": 0.7333333333333333,
+            "recall": 0.34375
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.6923076923076923,
+            "n": 32,
+            "precision": 0.9,
+            "recall": 0.5625
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 1.0,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "GREETING": {
+            "f1": 0.8,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.6666666666666666
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.6666666666666666,
+            "n": 4,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 1.0,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.2,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.1111111111111111
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.9777777777777777,
+            "n": 68,
+            "precision": 0.9850746268656716,
+            "recall": 0.9705882352941176
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.6736842105263158,
+            "n": 32,
+            "precision": 0.5079365079365079,
+            "recall": 1.0
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.0,
+            "n": 32,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "precision_macro": 0.6719486055680086,
+        "recall_macro": 0.6119417211328976
+      },
+      "test_coverage": 0.37941176470588234,
+      "test_slices": {
+        "accent_variants": {
+          "accuracy": 0.6529411764705882,
+          "macro_f1_supported": 0.584816940936344,
+          "n": 170
+        },
+        "accented_or_original": {
+          "accuracy": 0.6823529411764706,
+          "macro_f1_supported": 0.5895313327103064,
+          "n": 170
+        },
+        "amount": {
+          "accuracy": 0.573170731707317,
+          "macro_f1_supported": 0.32828522920203734,
+          "n": 82
+        },
+        "public": {
+          "accuracy": 0.9714285714285714,
+          "macro_f1_supported": 0.7,
+          "n": 70
+        },
+        "synthetic": {
+          "accuracy": 0.5888888888888889,
+          "macro_f1_supported": 0.5656286992805845,
+          "n": 270
+        }
+      },
+      "threshold": {
+        "correct_and_accepted": 0.26595744680851063,
+        "coverage": 0.2872340425531915,
+        "edit_correct_and_accepted": 0.07926829268292683,
+        "threshold": 0.3,
+        "trials": [
+          {
+            "correct_and_accepted": 0.3617021276595745,
+            "coverage": 0.6276595744680851,
+            "edit_correct_and_accepted": 0.18292682926829268,
+            "threshold": 0.2,
+            "utility": -0.04441273136135615,
+            "wrong_edit_intents": 65
+          },
+          {
+            "correct_and_accepted": 0.3262411347517731,
+            "coverage": 0.45390070921985815,
+            "edit_correct_and_accepted": 0.14634146341463414,
+            "threshold": 0.25,
+            "utility": 0.13610102058467394,
+            "wrong_edit_intents": 33
+          },
+          {
+            "correct_and_accepted": 0.26595744680851063,
+            "coverage": 0.2872340425531915,
+            "edit_correct_and_accepted": 0.07926829268292683,
+            "threshold": 0.3,
+            "utility": 0.2542769417055873,
+            "wrong_edit_intents": 5
+          },
+          {
+            "correct_and_accepted": 0.2375886524822695,
+            "coverage": 0.2375886524822695,
+            "edit_correct_and_accepted": 0.036585365853658534,
+            "threshold": 0.35,
+            "utility": 0.24856426223836708,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.2127659574468085,
+            "coverage": 0.2127659574468085,
+            "edit_correct_and_accepted": 0.006097560975609756,
+            "threshold": 0.4,
+            "utility": 0.21459522573949144,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.20567375886524822,
+            "coverage": 0.20567375886524822,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.45,
+            "utility": 0.20567375886524822,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.19148936170212766,
+            "coverage": 0.19148936170212766,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.5,
+            "utility": 0.19148936170212766,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.18085106382978725,
+            "coverage": 0.18085106382978725,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.55,
+            "utility": 0.18085106382978725,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.16666666666666666,
+            "coverage": 0.16666666666666666,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.6,
+            "utility": 0.16666666666666666,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.1453900709219858,
+            "coverage": 0.1453900709219858,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.65,
+            "utility": 0.1453900709219858,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.12056737588652482,
+            "coverage": 0.12056737588652482,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.7,
+            "utility": 0.12056737588652482,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.1099290780141844,
+            "coverage": 0.1099290780141844,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.75,
+            "utility": 0.1099290780141844,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.08156028368794327,
+            "coverage": 0.08156028368794327,
+            "edit_correct_and_accepted": 0.0,
+            "threshold": 0.8,
+            "utility": 0.08156028368794327,
+            "wrong_edit_intents": 0
+          }
+        ],
+        "utility": 0.2542769417055873,
+        "wrong_edit_intents": 5
+      },
+      "validation": {
+        "accuracy": 0.5035460992907801,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            7,
+            7,
+            0,
+            0,
+            0,
+            13,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            13,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            13,
+            1,
+            0,
+            3,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            13,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            58
+          ]
+        ],
+        "edit_recall": 0.26407271241830066,
+        "f1_macro": 0.4323785041443647,
+        "loss": 1.7643562794459673,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.5,
+            "n": 6,
+            "precision": 0.35714285714285715,
+            "recall": 0.8333333333333334
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.8387096774193549,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.7222222222222222
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.3132530120481928,
+            "n": 34,
+            "precision": 0.2653061224489796,
+            "recall": 0.38235294117647056
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.0,
+            "n": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.18181818181818182,
+            "n": 30,
+            "precision": 0.14893617021276595,
+            "recall": 0.23333333333333334
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.6666666666666666,
+            "n": 4,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "GREETING": {
+            "f1": 0.5555555555555556,
+            "n": 8,
+            "precision": 0.5,
+            "recall": 0.625
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.8,
+            "n": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.0,
+            "n": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.6666666666666666,
+            "n": 4,
+            "precision": 0.5,
+            "recall": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.9206349206349206,
+            "n": 66,
+            "precision": 0.9666666666666667,
+            "recall": 0.8787878787878788
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.5,
+            "n": 32,
+            "precision": 0.5357142857142857,
+            "recall": 0.46875
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.5423728813559322,
+            "n": 32,
+            "precision": 0.5925925925925926,
+            "recall": 0.5
+          }
+        },
+        "precision_macro": 0.43553502409632094,
+        "recall_macro": 0.4762519805902159
+      }
+    },
+    "mlp": {
+      "architecture": {
+        "hidden": 256,
+        "input_size": 8000,
+        "lr": 0.001
+      },
+      "bytes": 8581935,
+      "p50_ms": 1.2218499999999999,
+      "p95_ms": 1.92295,
+      "seed": 813,
+      "test": {
+        "accuracy": 0.6264705882352941,
+        "confusion_matrix": [
+          [
+            16,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            2,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            27,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            9,
+            0,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            66
+          ]
+        ],
+        "edit_recall": 0.42922794117647056,
+        "f1_macro": 0.5713464485291111,
+        "loss": 1.522012710571289,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.8,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.6666666666666666
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.9230769230769231,
+            "n": 18,
+            "precision": 0.8571428571428571,
+            "recall": 1.0
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.5684210526315789,
+            "n": 34,
+            "precision": 0.4426229508196721,
+            "recall": 0.7941176470588235
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.25,
+            "n": 4,
+            "precision": 0.25,
+            "recall": 0.25
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.4,
+            "n": 32,
+            "precision": 0.6923076923076923,
+            "recall": 0.28125
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.6666666666666666,
+            "n": 32,
+            "precision": 0.8181818181818182,
+            "recall": 0.5625
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.9411764705882353,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.8888888888888888
+          },
+          "GREETING": {
+            "f1": 0.9090909090909091,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.4,
+            "n": 4,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.9411764705882353,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.8888888888888888
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.2,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.1111111111111111
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.9705882352941176,
+            "n": 68,
+            "precision": 0.9705882352941176,
+            "recall": 0.9705882352941176
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.6,
+            "n": 32,
+            "precision": 0.4411764705882353,
+            "recall": 0.9375
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.0,
+            "n": 32,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "precision_macro": 0.6981346682889595,
+        "recall_macro": 0.5623229847494553
+      },
+      "test_coverage": 0.21764705882352942,
+      "test_slices": {
+        "accent_variants": {
+          "accuracy": 0.6,
+          "macro_f1_supported": 0.5780927883680609,
+          "n": 170
+        },
+        "accented_or_original": {
+          "accuracy": 0.6529411764705882,
+          "macro_f1_supported": 0.5354040590595213,
+          "n": 170
+        },
+        "amount": {
+          "accuracy": 0.47560975609756095,
+          "macro_f1_supported": 0.2664489795918367,
+          "n": 82
+        },
+        "public": {
+          "accuracy": 0.9714285714285714,
+          "macro_f1_supported": 0.8333333333333333,
+          "n": 70
+        },
+        "synthetic": {
+          "accuracy": 0.5370370370370371,
+          "macro_f1_supported": 0.5498219439950849,
+          "n": 270
+        }
+      },
+      "threshold": {
+        "correct_and_accepted": 0.2198581560283688,
+        "coverage": 0.22695035460992907,
+        "edit_correct_and_accepted": 0.036585365853658534,
+        "threshold": 0.65,
+        "trials": [
+          {
+            "correct_and_accepted": 0.38652482269503546,
+            "coverage": 0.7446808510638298,
+            "edit_correct_and_accepted": 0.23170731707317074,
+            "threshold": 0.2,
+            "utility": -0.20353745026811965,
+            "wrong_edit_intents": 93
+          },
+          {
+            "correct_and_accepted": 0.3475177304964539,
+            "coverage": 0.6560283687943262,
+            "edit_correct_and_accepted": 0.2073170731707317,
+            "threshold": 0.25,
+            "utility": -0.1789396298218301,
+            "wrong_edit_intents": 83
+          },
+          {
+            "correct_and_accepted": 0.32978723404255317,
+            "coverage": 0.5815602836879432,
+            "edit_correct_and_accepted": 0.1951219512195122,
+            "threshold": 0.3,
+            "utility": -0.11522227988237327,
+            "wrong_edit_intents": 71
+          },
+          {
+            "correct_and_accepted": 0.3120567375886525,
+            "coverage": 0.5141843971631206,
+            "edit_correct_and_accepted": 0.17073170731707318,
+            "threshold": 0.35,
+            "utility": -0.04097906936516171,
+            "wrong_edit_intents": 57
+          },
+          {
+            "correct_and_accepted": 0.29432624113475175,
+            "coverage": 0.4397163120567376,
+            "edit_correct_and_accepted": 0.1524390243902439,
+            "threshold": 0.4,
+            "utility": 0.0492778066078533,
+            "wrong_edit_intents": 41
+          },
+          {
+            "correct_and_accepted": 0.2872340425531915,
+            "coverage": 0.37943262411347517,
+            "edit_correct_and_accepted": 0.1402439024390244,
+            "threshold": 0.45,
+            "utility": 0.14491005016433145,
+            "wrong_edit_intents": 26
+          },
+          {
+            "correct_and_accepted": 0.2553191489361702,
+            "coverage": 0.3262411347517731,
+            "edit_correct_and_accepted": 0.0975609756097561,
+            "threshold": 0.5,
+            "utility": 0.1427434699878913,
+            "wrong_edit_intents": 20
+          },
+          {
+            "correct_and_accepted": 0.24468085106382978,
+            "coverage": 0.2801418439716312,
+            "edit_correct_and_accepted": 0.07926829268292683,
+            "threshold": 0.55,
+            "utility": 0.197539353053105,
+            "wrong_edit_intents": 10
+          },
+          {
+            "correct_and_accepted": 0.22340425531914893,
+            "coverage": 0.23404255319148937,
+            "edit_correct_and_accepted": 0.042682926829268296,
+            "threshold": 0.6,
+            "utility": 0.21493253762324857,
+            "wrong_edit_intents": 3
+          },
+          {
+            "correct_and_accepted": 0.2198581560283688,
+            "coverage": 0.22695035460992907,
+            "edit_correct_and_accepted": 0.036585365853658534,
+            "threshold": 0.65,
+            "utility": 0.21664936862134582,
+            "wrong_edit_intents": 2
+          },
+          {
+            "correct_and_accepted": 0.20921985815602837,
+            "coverage": 0.20921985815602837,
+            "edit_correct_and_accepted": 0.018292682926829267,
+            "threshold": 0.7,
+            "utility": 0.21470766303407715,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.19858156028368795,
+            "coverage": 0.19858156028368795,
+            "edit_correct_and_accepted": 0.012195121951219513,
+            "threshold": 0.75,
+            "utility": 0.2022400968690538,
+            "wrong_edit_intents": 0
+          },
+          {
+            "correct_and_accepted": 0.19148936170212766,
+            "coverage": 0.19148936170212766,
+            "edit_correct_and_accepted": 0.006097560975609756,
+            "threshold": 0.8,
+            "utility": 0.1933186299948106,
+            "wrong_edit_intents": 0
+          }
+        ],
+        "utility": 0.21664936862134582,
+        "wrong_edit_intents": 2
+      },
+      "validation": {
+        "accuracy": 0.4645390070921986,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            8,
+            6,
+            0,
+            0,
+            0,
+            13,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            21,
+            4,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            14,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            5,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            16,
+            1,
+            0,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            8,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            57
+          ]
+        ],
+        "edit_recall": 0.2891680283224401,
+        "f1_macro": 0.41556214597070346,
+        "loss": 1.70662522315979,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.38095238095238093,
+            "n": 6,
+            "precision": 0.26666666666666666,
+            "recall": 0.6666666666666666
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.6153846153846154,
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.4444444444444444
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.10256410256410256,
+            "n": 34,
+            "precision": 0.09090909090909091,
+            "recall": 0.11764705882352941
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.0,
+            "n": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.0,
+            "n": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.20512820512820512,
+            "n": 30,
+            "precision": 0.16666666666666666,
+            "recall": 0.26666666666666666
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.5714285714285714,
+            "n": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "GREETING": {
+            "f1": 0.42857142857142855,
+            "n": 8,
+            "precision": 0.5,
+            "recall": 0.375
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.7272727272727273,
+            "n": 4,
+            "precision": 0.5714285714285714,
+            "recall": 1.0
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.0,
+            "n": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.8,
+            "n": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.8976377952755905,
+            "n": 66,
+            "precision": 0.9344262295081968,
+            "recall": 0.8636363636363636
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.47619047619047616,
+            "n": 32,
+            "precision": 0.4838709677419355,
+            "recall": 0.46875
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.5,
+            "n": 18,
+            "precision": 0.5714285714285714,
+            "recall": 0.4444444444444444
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.5283018867924528,
+            "n": 32,
+            "precision": 0.6666666666666666,
+            "recall": 0.4375
+          }
+        },
+        "precision_macro": 0.43902645095664655,
+        "recall_macro": 0.43898370964547434
+      }
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seeds": [
+    813,
+    814,
+    815
+  ],
+  "threads": 2
+}

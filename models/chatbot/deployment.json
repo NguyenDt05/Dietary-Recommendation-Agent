@@ -1,0 +1,7 @@
+{
+  "config_sha256": "ac46ed45f1ecd67aac845d7247d13c9ae4cc79e6239828a875e1f1035cde7b93",
+  "dataset_manifest_sha256": "6a12d4d2a47734b4d1eff0e83a0501b6765c53704f1598c5118383a5df06faab",
+  "model": "logreg",
+  "selection": "Locked dialogue validation: safety/catalog/log gates, then dialogue/turn/context success, then historical validation NLU utility and log loss",
+  "selection_evidence_sha256": "e219d92d524479b69bcdb0a7a4a6f479fb7301a037ffb0b6649154e682b2a665"
+}

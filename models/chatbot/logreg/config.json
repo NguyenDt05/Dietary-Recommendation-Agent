@@ -1,0 +1,31 @@
+{
+  "architecture": {
+    "C": 1.0
+  },
+  "files": {
+    "tfidf.json": "5bea0da7bef20700a1e387341bd1fd8c749bfa857f02fefdb56a68864dfbea4e",
+    "weights.npz": "3d60c6b19f644d3d79620029a30cd799425eb589f1fce4be45b0fd17ccdf6eb9"
+  },
+  "kind": "logreg",
+  "labels": [
+    "MEAL_RECOMMENDATION",
+    "FOOD_SUBSTITUTION",
+    "FOOD_ADDITION",
+    "FOOD_REMOVAL",
+    "PORTION_INCREASE",
+    "PORTION_DECREASE",
+    "PORTION_CHANGE",
+    "FOOD_COMPARISON",
+    "EXPLAIN_RECOMMENDATION",
+    "GLUCOSE_PREDICTION",
+    "NUTRITION_QUERY",
+    "CONFIRM_MEAL",
+    "HEALTH_KNOWLEDGE",
+    "GREETING",
+    "OUT_OF_SCOPE"
+  ],
+  "seed": 813,
+  "threshold": 0.3,
+  "tokenizer": "tfidf-word-char-v1",
+  "version": 1
+}
