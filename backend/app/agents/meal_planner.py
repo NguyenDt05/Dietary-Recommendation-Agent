@@ -23,7 +23,7 @@ class MealPlannerAgent(Agent):
         self.catalog = catalog
         self.top_k = top_k or {"carb": 6, "protein": 6, "veg": 5, "fruit": 5, "snack": 3}
         self.max_candidates = max_candidates
-        self.handlers = {"GENERATE": self.generate}
+        self.handlers = {"GENERATE": self.generate, "BUILD_DRAFT": self.build_draft}
 
     # ------------------------------------------------------------ điểm khẩu vị sơ bộ
     @staticmethod
@@ -111,6 +111,9 @@ class MealPlannerAgent(Agent):
             candidates = self._build(self._main_combos(selected, small_protein=True), prefs, recent, cap, meal_budget)
             if candidates:
                 diagnostics["notes"].append("Đã giảm khẩu phần để vừa lượng calo còn lại.")
+        if payload.get("require_requested"):
+            required = [set(group) for group in intent.must_include]
+            candidates = [c for c in candidates if all(group & {i.food_id for i in c.items} for group in required)]
         if not candidates:
             diagnostics["notes"].append("Không có tổ hợp nào vừa với lượng calo còn lại.")
 
@@ -123,6 +126,29 @@ class MealPlannerAgent(Agent):
             "meal_budget": round(meal_budget),
             "cap": round(cap),
         }
+
+    def build_draft(self, payload: dict) -> dict:
+        pairs = []
+        ids = set()
+        meal_type = payload["meal_type"]
+        roles = SNACK_ROLES if meal_type == "snack" else (*MAIN_ROLES, "fruit")
+        for food_id, grams in payload["items"]:
+            food = self.catalog.get(food_id)
+            if food is None or food["group"] not in roles or grams not in food["portions"] or food_id in ids:
+                return {"candidate": None, "reason": "Món, vai trò hoặc khẩu phần chưa được catalog hỗ trợ."}
+            ids.add(food_id)
+            pairs.append((food, grams))
+        if not pairs or len(pairs) > 10:
+            return {"candidate": None, "reason": "Mâm cần từ 1 đến 10 món."}
+        prefs = payload["preferences"]
+        excluded = set(prefs.excluded_foods) | set(payload.get("avoid", []))
+        if any(f["id"] in excluded or self.catalog.has_allergen(f, set(prefs.allergens)) for f, _ in pairs):
+            return {"candidate": None, "reason": "Mâm có món nằm trong danh sách dị ứng hoặc cần tránh."}
+        budget = MEAL_SHARES[meal_type] * payload["profile"].cmax_kcal
+        cap = min(payload["remaining_kcal"], 1.3 * budget)
+        candidates = self._build([pairs], prefs, set(payload["recent_foods"]), cap, budget)
+        return {"candidate": candidates[0] if candidates else None, "cap": cap, "meal_budget": budget,
+                "reason": "Mâm vượt giới hạn calo của bữa hoặc lượng calo còn lại."}
 
     # ------------------------------------------------------------ tổ hợp
     @staticmethod

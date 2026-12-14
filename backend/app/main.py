@@ -143,12 +143,14 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.get("/api/meta")
     def meta():
-        c = svc().catalog
+        s = svc()
+        c = s.catalog
         return {
             "allergens": c.meta.get("allergen_codes", {}),
             "cooking": c.meta.get("cooking_codes", {}),
             "tags": c.meta.get("tag_codes", {}),
             "data_quality": c.meta.get("data_quality"),
+            "chatbot_offline": s.coordinator.agents["chatbot"].dialogue is not None,
         }
 
     @app.get("/api/foods")

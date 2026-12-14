@@ -71,6 +71,7 @@ class Coordinator:
         self.config = config or CoordinatorConfig()
         self.timeout_s = settings.agent_timeout_s
         self._executor = ThreadPoolExecutor(max_workers=8, thread_name_prefix="agent")
+        self._chat_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="chat")
 
     # ------------------------------------------------------------ gọi agent
     def call(self, agent_name: str, msg_type: str, payload: dict, task_id: str) -> dict:
@@ -98,7 +99,8 @@ class Coordinator:
         agent_name, msg_type, task_id = msg.receiver, msg.type, msg.task_id
         start = time.perf_counter()
         try:
-            future = self._executor.submit(copy_context().run, agent.handle, msg)
+            executor = self._chat_executor if agent_name == "chatbot" else self._executor
+            future = executor.submit(copy_context().run, agent.handle, msg)
             response = future.result(timeout=self.timeout_s)
             if response.type != f"{msg_type}_RESULT" or response.sender != agent_name:
                 raise AgentCallError("INVALID_RESPONSE", f"{agent_name} trả về {response.type}")
@@ -117,17 +119,21 @@ class Coordinator:
         return response.payload
 
     def shutdown(self) -> None:
+        self._chat_executor.shutdown(wait=False, cancel_futures=True)
         self._executor.shutdown(wait=False, cancel_futures=True)
 
     def chat(self, request) -> dict:
         task_id = "chat-" + uuid.uuid4().hex[:10]
         payload = request.model_dump()
         payload["task_id"] = task_id
+        payload["_deadline"] = time.monotonic() + self.timeout_s
         return self.call("chatbot", "REPLY", payload, task_id)
 
     # ------------------------------------------------------------ luồng gợi ý trước bữa ăn
     def recommend(self, user_id: int, req: RecommendationRequest, now: datetime | None = None,
-                  persist: bool = True, polish_report: bool | None = None) -> Report:
+                  persist: bool = True, polish_report: bool | None = None, offline: bool = False) -> Report:
+        if offline:
+            polish_report = False
         now = now or datetime.now().astimezone()
         task_id = "rec-" + uuid.uuid4().hex[:10]
         cfg = self.config
@@ -148,7 +154,8 @@ class Coordinator:
         intent = MealIntent(source="none")
         if req.question:
             try:
-                res = self.call("intent", "PARSE_INTENT", {"question": req.question, "use_llm": cfg.use_llm}, task_id)
+                res = self.call("intent", "PARSE_INTENT",
+                                {"question": req.question, "use_llm": cfg.use_llm and not offline}, task_id)
                 intent = res["intent"]
                 if res.get("llm_error"):
                     self.db.observe("fallback", task_id=task_id, reason="intent_rule")
@@ -184,7 +191,7 @@ class Coordinator:
             return self._finish(report, profile, ledger, [], {}, task_id, now, save=False,
                                 polish=polish_report, insulin_units=req.insulin_units)
 
-        if persist:
+        if persist and not offline:
             self.db.add_glucose(user_id, gctx.g_pre, gctx.source, "pre", now)
 
         if pre["action"] == "BLOCK":
@@ -204,6 +211,7 @@ class Coordinator:
                 "remaining_kcal": ledger["remaining"],
                 "recent_foods": info["recent_foods"],
                 "low_carb_mode": pre["low_carb_mode"],
+                "require_requested": offline,
             },
             task_id,
         )
@@ -251,7 +259,7 @@ class Coordinator:
                 "profile": profile,
                 "preferences": prefs,
                 "cap": cap,
-                "enable_s5": cfg.enable_s5,
+                "enable_s5": offline or cfg.enable_s5,
                 "low_carb_mode": pre["low_carb_mode"],
                 "avoid": intent.avoid,
             },
@@ -351,6 +359,67 @@ class Coordinator:
             polish=polish_report,
             insulin_units=req.insulin_units,
         )
+
+    def revise_chat_plan(self, source: Report, items: list[tuple[str, float]], task_id: str,
+                         g_pre: float | None = None) -> tuple[Report | None, str | None]:
+        """Re-evaluate a chat draft against the current profile and calorie ledger."""
+        now = datetime.now().astimezone()
+        info = self.call("profile", "GET_PROFILE", {"user_id": source.user_id, "now": now}, task_id)
+        profile, prefs, ledger = info["profile"], info["preferences"], info["ledger"]
+        if source.glucose is None:
+            return None, "Cần chỉ số đường huyết trước ăn để kiểm tra lại mâm."
+        recent = self.db.recent_glucose(source.user_id, limit=1)
+        if g_pre is None and recent:
+            age = (now - datetime.fromisoformat(recent[0]["ts"])).total_seconds()
+            if 0 <= age <= 7200:
+                g_pre = recent[0]["value_mgdl"]
+        context = self.call("glucose_context", "BUILD_CONTEXT",
+                            {"user_id": source.user_id, "now": now,
+                             "g_pre": g_pre if g_pre is not None else source.glucose.g_pre}, task_id)["context"]
+        intent = source.intent or MealIntent()
+        pre = self.call("safety", "PRE_CHECK", {"context": context, "profile": profile, "intent": intent}, task_id)
+        if pre["action"] in {"BLOCK", "NEED_CONFIRMATION"}:
+            return None, " ".join(n.message for n in pre["notices"])
+        draft = self.call("meal_planner", "BUILD_DRAFT",
+                          {"items": items, "meal_type": source.meal_type, "profile": profile, "preferences": prefs,
+                           "remaining_kcal": ledger["remaining"], "recent_foods": info["recent_foods"],
+                           "avoid": intent.avoid}, task_id)
+        candidate = draft["candidate"]
+        if candidate is None:
+            return None, draft["reason"]
+        if pre["low_carb_mode"] and candidate.totals.avail_carb_g > source.options[0].candidate.totals.avail_carb_g:
+            return None, "Đường huyết hiện đang cao. Phương án này làm tăng tinh bột khả dụng nên không được áp dụng."
+        rec = self.db.get_recommendation(source.report_id)
+        prediction = self.call("glucose_predictor", "PREDICT",
+                               {"user_id": source.user_id, "profile": profile, "candidates": [candidate],
+                                "g_pre": context.g_pre, "meal_type": source.meal_type, "scope": self.config.scope,
+                                "insulin_units": rec["context"].get("insulin_units") if rec else None,
+                                "learning": self.config.learning, "task_id": task_id}, task_id)["predictions"]
+        filtered = self.call("safety", "FILTER",
+                             {"candidates": [candidate], "predictions": prediction, "profile": profile,
+                              "preferences": prefs, "cap": draft["cap"], "enable_s5": True,
+                              "low_carb_mode": pre["low_carb_mode"], "avoid": intent.avoid}, task_id)
+        if not filtered["safe"] or filtered["level"] == "fallback":
+            messages = [n.message for n in filtered["notices"]]
+            if messages and filtered["level"] == "fallback":
+                return None, "Dự báo trung bình nằm ngoài ngưỡng đường huyết đã đặt. Hãy chọn khẩu phần khác."
+            return None, " ".join(messages) or "Mâm không vượt qua kiểm tra an toàn."
+        explanation = self.call("knowledge", "EXPLAIN", {"candidates": [candidate]}, task_id)["explanations"]
+        notices = [*pre["notices"], *filtered["notices"]]
+        option = MealOption(label="Mâm đang xem", candidate=candidate, prediction=prediction[candidate.candidate_id],
+                            explanation=explanation.get(candidate.candidate_id, Explanation()),
+                            satisfaction_estimate=0.5, score=0.0)
+        report = Report(report_id=source.report_id, user_id=source.user_id, meal_type=source.meal_type,
+                        created_at=now.isoformat(timespec="seconds"), glucose=context, intent=source.intent,
+                        status="WARNING" if pre["action"] == "WARN" else "OK", disclaimer=DISCLAIMER,
+                        options=[option], safety_notices=notices)
+        report = self.call("safety", "POST_CHECK",
+                           {"report": report, "profile": profile, "preferences": prefs, "cap": draft["cap"],
+                            "g_pre": context.g_pre, "avoid": intent.avoid}, task_id)["report"]
+        if not report.options:
+            return None, " ".join(n.message for n in report.safety_notices)
+        return self._finish(report, profile, ledger, report.options, {}, task_id, now,
+                            meal_budget=draft["meal_budget"], save=False, polish=False), None
 
     # ------------------------------------------------------------ hoàn tất báo cáo
     def _finish(
@@ -531,7 +600,8 @@ class Coordinator:
         return next((f for f in fruits if f["id"] == "F_DUA_HAU"), fruits[0])
 
     # ------------------------------------------------------------ ghi nhận bữa ăn thực tế
-    def log_meal(self, rec_id: str, log: MealLogIn, now: datetime | None = None) -> dict:
+    def log_meal(self, rec_id: str, log: MealLogIn, now: datetime | None = None,
+                 chat_version: tuple[str, int] | None = None) -> dict:
         now = now or datetime.now().astimezone()
         rec = self.db.get_recommendation(rec_id)
         if rec is None:
@@ -579,7 +649,12 @@ class Coordinator:
             predicted,
             ctx.get("insulin_units"),
             now,
+            chat_version=chat_version,
         )
+        if not meal_log_id:
+            if self.db.meal_log_exists_for_rec(rec_id):
+                raise AgentError("ALREADY_LOGGED", "Bữa ăn của gợi ý này đã được ghi nhận")
+            raise AgentError("STALE_PLAN", "Mâm đã thay đổi, hãy kiểm tra lại lựa chọn")
         profile = ProfileIn(**self.db.get_profile(rec["user_id"]))
         ledger = self.call(
             "profile", "CALORIE_LEDGER", {"user_id": rec["user_id"], "now": now, "cmax": profile.cmax_kcal}, rec_id

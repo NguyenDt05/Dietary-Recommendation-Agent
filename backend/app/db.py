@@ -51,6 +51,14 @@ CREATE TABLE IF NOT EXISTS recommendations (
     options TEXT NOT NULL,
     model_versions TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS chat_conversations (
+    id TEXT PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL,
+    expires_unix INTEGER NOT NULL,
+    state TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chat_expiration ON chat_conversations(expires_unix);
 CREATE TABLE IF NOT EXISTS meal_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -244,6 +252,27 @@ class Database:
             d[k] = json.loads(d[k])
         return d
 
+    def create_chat(self, user_id: int | None, now: int, ttl: int) -> tuple[str, int, dict]:
+        conversation_id = secrets.token_hex(16)
+        self._exec("DELETE FROM chat_conversations WHERE expires_unix <= ?", (now,))
+        self._exec("INSERT INTO chat_conversations VALUES (?, ?, 0, ?, '{}')",
+                   (conversation_id, user_id, now + ttl))
+        return conversation_id, 0, {}
+
+    def read_chat(self, conversation_id: str, user_id: int | None, now: int) -> tuple[str, int, dict] | None:
+        row = self._one("SELECT revision, state FROM chat_conversations "
+                        "WHERE id = ? AND user_id IS ? AND expires_unix > ?",
+                        (conversation_id, user_id, now))
+        return (conversation_id, row["revision"], json.loads(row["state"])) if row else None
+
+    def save_chat(self, conversation_id: str, user_id: int | None, revision: int, state: dict,
+                  now: int, ttl: int) -> bool:
+        return self._exec(
+            "UPDATE chat_conversations SET revision = revision + 1, expires_unix = ?, state = ? "
+            "WHERE id = ? AND user_id IS ? AND revision = ? AND expires_unix > ?",
+            (now + ttl, json.dumps(state, ensure_ascii=False), conversation_id, user_id, revision, now),
+        ).rowcount == 1
+
     # ------------------------------------------------------------ bữa ăn và phản hồi
     def add_meal_log(
         self,
@@ -258,25 +287,25 @@ class Database:
         predicted_mean: float | None,
         insulin_units: float | None,
         now: datetime | None = None,
+        chat_version: tuple[str, int] | None = None,
     ) -> int:
+        params = (
+            user_id, rec_id, now_iso(now), meal_type, adherence, option_index,
+            json.dumps(items, ensure_ascii=False), json.dumps(totals, ensure_ascii=False),
+            g_pre, predicted_mean, insulin_units,
+        )
+        state_check = ""
+        if chat_version is not None:
+            state_check = (" AND EXISTS (SELECT 1 FROM chat_conversations "
+                           "WHERE id = ? AND revision = ? AND user_id = ? AND expires_unix > unixepoch())")
+            params += (*chat_version, user_id)
         cur = self._exec(
             "INSERT INTO meal_logs(user_id, rec_id, eaten_at, meal_type, adherence, option_index, items, totals, "
-            "g_pre, predicted_mean, insulin_units) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (
-                user_id,
-                rec_id,
-                now_iso(now),
-                meal_type,
-                adherence,
-                option_index,
-                json.dumps(items, ensure_ascii=False),
-                json.dumps(totals, ensure_ascii=False),
-                g_pre,
-                predicted_mean,
-                insulin_units,
-            ),
+            "g_pre, predicted_mean, insulin_units) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? "
+            "WHERE NOT EXISTS (SELECT 1 FROM meal_logs WHERE rec_id = ?)" + state_check,
+            (*params[:11], rec_id, *params[11:]),
         )
-        return int(cur.lastrowid)
+        return int(cur.lastrowid) if cur.rowcount else 0
 
     def meal_log_exists_for_rec(self, rec_id: str) -> bool:
         return self._one("SELECT 1 FROM meal_logs WHERE rec_id = ?", (rec_id,)) is not None

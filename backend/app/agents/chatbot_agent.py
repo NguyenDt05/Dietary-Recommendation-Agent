@@ -1,4 +1,4 @@
-"""DeepSeek chatbot with bounded, Coordinator-routed tools and deterministic fallback."""
+"""Chat routing through the Coordinator for local and historical research profiles."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import re
 import json
 
 from ..catalog import FoodCatalog
+from ..chat_language import NUMBER
 from ..config import PROJECT_DIR
 from ..llm.client import BaseLLM, LLMError
 from ..rag.generation import NO_EVIDENCE, TOP_K, RagGeneration
@@ -56,10 +57,11 @@ class ChatbotAgent(Agent):
     name = "chatbot"
 
     def __init__(self, llm: BaseLLM, health_chat: HealthChat, catalog: FoodCatalog, coordinator,
-                 rag: RagGeneration | None = None):
+                 rag: RagGeneration | None = None, dialogue=None):
         super().__init__()
         self.llm, self.health_chat, self.catalog, self.coordinator = llm, health_chat, catalog, coordinator
         self.rag = rag
+        self.dialogue = dialogue
         self.handlers = {"REPLY": self.reply}
 
     @staticmethod
@@ -70,6 +72,7 @@ class ChatbotAgent(Agent):
     @staticmethod
     def _technical(query: str) -> bool:
         q = plain(query)
+        q = re.sub(rf"\b(?:{NUMBER})\s*kg\b", " ", q)
         technical = any(re.search(r"\b" + re.escape(term.strip()) + r"\b", q) for term in TECH_TERMS)
         project_context = any(re.search(r"\b" + re.escape(term) + r"\b", q)
                               for term in PROJECT_CONTEXT_TERMS)
@@ -344,6 +347,13 @@ class ChatbotAgent(Agent):
         return None
 
     def reply(self, payload: dict) -> dict:
+        if self.dialogue is not None:
+            if any(term in plain(payload["message"]) for term in SECRET_TERMS):
+                return self._result("safety", "Mình không thể đọc hoặc hiển thị file chứa bí mật.")
+            return self.dialogue.reply(payload, self)
+        return self._legacy_reply(payload)
+
+    def _legacy_reply(self, payload: dict) -> dict:
         query = payload["message"].strip()
         history = payload.get("history") or []
         q = plain(query)

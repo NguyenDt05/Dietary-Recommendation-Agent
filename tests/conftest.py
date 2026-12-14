@@ -43,6 +43,7 @@ def make_services(llm=None, **settings_overrides):
     settings = Settings()
     settings.random_seed = 123
     settings.kg_backend = "networkx"  # unit tests must not require a running Neo4j server
+    settings.chatbot_offline = False  # offline tests opt in through settings_overrides
     for k, v in settings_overrides.items():
         setattr(settings, k, v)
     return build_services(settings, db=Database(":memory:"), llm=llm or NullLLM("test"))

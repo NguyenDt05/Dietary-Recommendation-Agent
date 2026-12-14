@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from urllib.parse import urlparse
 
 from neo4j.exceptions import Neo4jError, ServiceUnavailable
 
@@ -50,12 +51,16 @@ def build_services(
     audit: bool = True,
 ) -> Services:
     settings = settings or Settings()
+    offline = settings.chatbot_offline or (settings.llm_provider == "none" and llm is None
+                                           and not settings.rag_generation_enabled)
     if settings.rag_generation_enabled and settings.rag_retrieval_mode not in MODES:
         raise ValueError(f"Unsupported RAG_RETRIEVAL_MODE: {settings.rag_retrieval_mode}")
     db = db or Database(settings.db_path, audit=audit)
     catalog = FoodCatalog(settings.data_dir / "foods.json")
     source_kg = KnowledgeGraph(catalog, settings.data_dir / "kg_triples.json")
     if settings.kg_backend == "neo4j":
+        if offline and urlparse(settings.neo4j_uri).hostname not in {"127.0.0.1", "::1", "localhost"}:
+            raise ValueError("Offline chatbot requires a loopback Neo4j URI")
         if not settings.neo4j_password:
             raise ValueError("NEO4J_PASSWORD is required when KG_BACKEND=neo4j")
         try:
@@ -75,7 +80,7 @@ def build_services(
     llm = llm or build_llm(settings)
     route_llm = llm
     rag = None
-    if settings.rag_generation_enabled:
+    if settings.rag_generation_enabled and not offline:
         route_llm = NullLLM("Ra quyết định cục bộ trong profile RAG")
         generator = (llm if settings.rag_deepseek_enabled and llm.name == "deepseek"
                      and settings.llm_base_url.rstrip("/") == "https://api.deepseek.com" else route_llm)
@@ -106,5 +111,17 @@ def build_services(
         "report_composer": ReportComposer(route_llm),
     }
     coordinator = Coordinator(db, catalog, agents, settings, config)
-    agents["chatbot"] = ChatbotAgent(route_llm, health_chat, catalog, coordinator, rag)
+    dialogue = None
+    if offline:
+        from .chat_dialogue import DialogueManager
+        from .chat_nlu import LocalNLU
+
+        classifier = None
+        try:
+            classifier = LocalNLU(settings.chatbot_model_dir)
+        except (ImportError, OSError, RuntimeError, TypeError, ValueError, KeyError) as exc:
+            db.audit("startup", "services", "chatbot", "LOAD_LOCAL_NLU", False, 0, type(exc).__name__)
+        dialogue = DialogueManager(coordinator, classifier)
+    chat_llm = NullLLM("Chatbot ngoại tuyến") if offline else route_llm
+    agents["chatbot"] = ChatbotAgent(chat_llm, health_chat, catalog, coordinator, rag, dialogue)
     return Services(settings, db, catalog, kg, retriever, llm, coordinator, health_chat)

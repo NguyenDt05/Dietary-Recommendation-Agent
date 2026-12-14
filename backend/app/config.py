@@ -81,6 +81,10 @@ class Settings:
     neo4j_password: str = field(default_factory=lambda: os.getenv("NEO4J_PASSWORD", ""))
     neo4j_database: str = field(default_factory=lambda: os.getenv("NEO4J_DATABASE", "neo4j"))
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "deepseek").strip().lower())
+    chatbot_offline: bool = field(default_factory=lambda: _env_bool(
+        "CHATBOT_OFFLINE", os.getenv("LLM_PROVIDER", "deepseek").strip().lower() == "none"))
+    chatbot_model_dir: Path = field(default_factory=lambda: Path(
+        os.getenv("CHATBOT_MODEL_DIR", str(PROJECT_DIR / "models" / "chatbot"))))
     llm_api_key: str = field(
         default_factory=lambda: os.getenv("LLM_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or ""
     )

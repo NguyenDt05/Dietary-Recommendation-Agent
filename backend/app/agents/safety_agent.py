@@ -6,8 +6,12 @@ fail-closed: không trả gợi ý nào.
 
 from __future__ import annotations
 
+import re
+
 from ..catalog import FoodCatalog
+from ..chat_language import folded
 from ..config import SafetyThresholds
+from ..rag.health_chat import HealthChat
 from ..rag.retriever import Retriever
 from ..schemas import (
     Candidate,
@@ -37,7 +41,38 @@ class SafetyAgent(Agent):
             "FILTER": self.filter,
             "POST_CHECK": self.post_check,
             "FEEDBACK_CHECK": self.feedback_check,
+            "CHAT_CHECK": self.chat_check,
         }
+
+    def chat_check(self, payload: dict) -> dict:
+        text = payload["text"]
+        q = folded(text)
+        if re.search(r"\b(bat tinh|hon me|co giat|kho tho|lo mo|khong (?:the )?nuot|sung (moi|luoi|hong))\b", q):
+            return {"answer": "Nếu dấu hiệu đang xảy ra, hãy gọi cấp cứu 115 ngay. "
+                              "Không cho người lơ mơ hoặc không nuốt an toàn ăn hay uống.",
+                    "source": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"}
+        if re.search(r"\b(di ung|phan ve)\b", q):
+            return {"answer": "Khi đã biết hoặc nghi bị dị ứng, hãy tránh món có thành phần nghi gây dị ứng "
+                              "và kiểm tra thành phần hoặc nguy cơ lẫn chéo. Nếu có sưng họng, "
+                              "khó thở hoặc choáng, hãy gọi cấp cứu 115.",
+                    "source": "https://www.nhs.uk/conditions/anaphylaxis/"}
+        reading = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(mg\s*/\s*dl|mmol\s*/\s*l)\b", q)
+        low = False
+        if reading:
+            low = float(reading[1].replace(",", ".")) * (18 if reading[2].startswith("mmol") else 1) < self.t.hypo_level1
+        hypo = re.search(r"\b(ha|tut) (duong huyet|duong mau|duong)\b", q)
+        if low or (hypo and re.search(r"\b(nghi|dang|dau hieu|bo qua|tiep tuc|tap luyen|van dong|chay ngay)\b", q)):
+            return {"answer": "Hãy dừng vận động và kiểm tra đường huyết nếu có thể. Nếu đo thấy thấp "
+                              "và vẫn tỉnh táo, nuốt an toàn, hãy làm theo kế hoạch xử trí hạ đường huyết "
+                              "đã được hướng dẫn, chẳng hạn quy tắc 15–15. Nếu lơ mơ, co giật "
+                              "hoặc không nuốt an toàn, gọi cấp cứu 115 và không cho ăn uống.",
+                    "source": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"}
+        if re.search(r"\b(ke don|thuoc gi|thuoc nao|bo lieu|them lieu)\b", q) or (
+                re.search(r"\b(insulin|thuoc|metformin)\b", q)
+                and re.search(r"\b(ngung|dung han|doi lieu|bo thuoc|lieu|tang|giam|them|chinh)\b", q)):
+            return {"answer": "Hãy hỏi bác sĩ hoặc dược sĩ đang theo dõi trước khi dùng, đổi liều "
+                              "hoặc ngừng thuốc. Chat chỉ hỗ trợ các câu hỏi về dinh dưỡng."}
+        return {"answer": HealthChat._safety(text)}
 
     # ------------------------------------------------------------ thông báo dùng chung
     def hypo_notice(self, g: float) -> SafetyNotice:

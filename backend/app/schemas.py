@@ -30,6 +30,10 @@ class ChatRequest(BaseModel):
     user_id: int | None = Field(default=None, gt=0)
     meal_type: MealType | None = None
     g_pre: float | None = Field(default=None, ge=20, le=600)
+    conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    report_id: str | None = Field(default=None, min_length=1, max_length=60)
+    option_index: int | None = Field(default=None, ge=0, le=2)
+    plan_version: int | None = Field(default=None, ge=0)
 
 
 class ProfileIn(BaseModel):
