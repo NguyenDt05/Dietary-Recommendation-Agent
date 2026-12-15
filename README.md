@@ -13,12 +13,12 @@ Thiết kế chi tiết: [DESIGN.md](DESIGN.md). README này mô tả phần đ�
 Yêu cầu: Python 3.10 trở lên.
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-chatbot.txt
 python run_server.py
 ```
 
 Mở trình duyệt tại **http://127.0.0.1:8000**:
-1. Vào tab **Hỏi đáp sức khỏe** để tra cứu triệu chứng, yếu tố nguy cơ, xét nghiệm, biến chứng và chăm sóc hằng ngày kèm URL nguồn.
+1. Vào tab **Hỏi đáp sức khỏe** để tra cứu bằng nguồn cục bộ. Chọn loại bữa và nhập đường huyết trước ăn khi muốn gợi ý, hoặc mở mâm từ báo cáo đã có để đổi món và khẩu phần qua nhiều lượt.
 2. Vào tab **Hồ sơ**: nhập chỉ số cơ thể, ngưỡng calo, dị ứng, khẩu vị.
 3. Vào tab **Gợi ý bữa ăn**: nhập đường huyết, chọn bữa hoặc đặt câu hỏi. Sau bữa ăn có thể nhập phản hồi.
 
@@ -32,7 +32,9 @@ Hồ sơ có từ trước khi thêm xác thực cần người quản trị có
 
 ### Hỏi đáp sức khỏe và nguồn dữ liệu
 
-`POST /api/chat` nhận `message`, tối đa 8 lượt `history` và tùy chọn `user_id`, `meal_type`, `g_pre` khi yêu cầu dự báo hoặc gợi ý cá nhân. Chatbot Agent đi qua Coordinator hiện tại; DeepSeek chọn công cụ hợp lệ với tối đa 80 token cho bước chọn công cụ và có fallback theo luật khi lỗi. Công cụ gồm `search_health_knowledge` (BM25), `query_knowledge_graph`, `predict_glucose`, `recommend_meal`, `get_project_information`. Câu hỏi kiến thức thông thường không gọi mô hình dự báo. Tra cứu kỹ thuật chỉ đọc các file tài liệu và mã nguồn trong allowlist, không đọc `.env` hoặc file bí mật. Khi bật DeepSeek, nội dung câu hỏi được gửi tới API DeepSeek để chọn công cụ; bước này không gửi hồ sơ hoặc nội dung file. Chat không lưu câu hỏi vào SQLite.
+`python run_server.py` khởi động chatbot tiếng Việt ngoại tuyến mặc định. Mô hình phân loại 15 intent được huấn luyện cục bộ và nạp từ `models/chatbot`. Coordinator dùng catalog và các agent hiện có để tính lại dinh dưỡng, dự báo và kiểm tra an toàn khi chỉnh mâm.
+
+`POST /api/chat` giữ các trường `message`, `history`, `user_id`, `meal_type`, `g_pre`. Gửi lại `conversation_id` và `plan_version` từ phản hồi để tiếp tục hoặc xác nhận mâm. Có thể truyền `report_id` và `option_index` để mở phương án đã có thuộc đúng hồ sơ. SQLite lưu trạng thái mâm theo phiên. Client gửi lịch sử để tương thích với API cũ. Xem [kiến trúc chatbot](docs/chatbot/CHATBOT_ARCHITECTURE.md) và [kịch bản demo](docs/chatbot/DEFENSE_RUNBOOK.md).
 
 `GET /api/knowledge/sources` trả danh mục nguồn. Có 10 mục tóm tắt từ 9 URL Vinmec và Nhà thuốc FPT Long Châu trong [`backend/data/health_sources.json`](backend/data/health_sources.json), được biên soạn và kiểm tra ngày 27/11/2026. Câu trả lời sức khỏe dựa trên nguồn đã duyệt hoặc ghi chú BM25 có tên tài liệu và trạng thái cần đối chiếu; khi thiếu bằng chứng, chatbot nói rõ chưa có dữ liệu. Nội dung chỉ phục vụ nghiên cứu, chưa được kiểm chứng lâm sàng; không chẩn đoán hoặc kê đơn.
 
@@ -40,21 +42,11 @@ Hồ sơ có từ trước khi thêm xác thực cần người quản trị có
 
 Mô hình dự báo mặc định vẫn là hồi quy Bayes M0; phần mở rộng chat không thay đổi baseline này.
 
-Profile thử nghiệm dùng `RAG_GENERATION_ENABLED=true` cho hỏi đáp tri thức. `RAG_RETRIEVAL_MODE` nhận `bm25`, `vector`, `hybrid` hoặc `kg_hybrid`. Bật thêm `RAG_DEEPSEEK_ENABLED=true` và dùng `LLM_MODEL=deepseek-flash` trên dữ liệu demo cô lập để thử sinh câu từ các đoạn nguồn đã kiểm. Cách cài E5, bật Neo4j, chạy smoke và rollback nằm trong [runbook bảo vệ](docs/project_completion/DEFENSE_RUNBOOK.md).
+Benchmark RAG trước đây là thực nghiệm lịch sử. Cấu hình E5, Neo4j và các profile truy xuất được ghi trong [runbook thực nghiệm RAG](docs/project_completion/DEFENSE_RUNBOOK.md).
 
-### Bật LLM (DeepSeek)
+### Chạy lại profile DeepSeek lịch sử
 
-Không có API key, hệ thống **vẫn chạy đầy đủ**: hiểu câu hỏi bằng luật, viết báo cáo bằng mẫu câu. Để bật LLM:
-
-```bash
-cp .env.example .env        # Windows: copy .env.example .env
-# mở .env, điền: DEEPSEEK_API_KEY=sk-...
-python run_server.py
-```
-
-Góc trên bên phải giao diện sẽ đổi thành "LLM: deepseek". File `.env` đã nằm trong `.gitignore`, không đưa lên git.
-
-Dùng nhà cung cấp khác tương thích chuẩn OpenAI: đổi `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL` và `LLM_MODEL` trong `.env`.
+Chỉ dùng profile này khi cần tái lập thực nghiệm RAG. Đặt `CHATBOT_OFFLINE=false`, `LLM_PROVIDER=deepseek` và cấu hình khóa riêng trong `.env`. Các tùy chọn sinh câu và truy xuất thuộc runbook thực nghiệm RAG.
 
 ### Chạy test và đánh giá
 

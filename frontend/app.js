@@ -127,6 +127,8 @@ function rememberAccount(user) {
 // ------------------------------------------------------------------ Trợ lý AI
 let chatRequest = null;
 let chatGeneration = 0;
+let chatSession = null;
+let chatPlanVersion = null;
 
 function chatInline(text, parent) {
   String(text).split(/(`[^`\n]+`)/g).forEach((part) => {
@@ -210,7 +212,7 @@ function appendChatMessage(role, answer, sources = [], references = []) {
   return item;
 }
 
-async function sendChat(message, retryItem = null) {
+async function sendChat(message, retryItem = null, reportId = null) {
   if (chatRequest) return;
   const input = $("#chatInput");
   const history = state.chatHistory.slice(-8);
@@ -224,11 +226,29 @@ async function sendChat(message, retryItem = null) {
   chatRequest = controller;
   const generation = chatGeneration;
   try {
-    const result = await api("/api/chat", { method: "POST", body: { message, history }, signal: controller.signal });
+    const body = { message, history };
+    if (state.meta?.chatbot_offline) {
+      const reading = $("#chatGlucose").value;
+      Object.assign(body, {
+        user_id: state.userId, conversation_id: chatSession, plan_version: chatPlanVersion,
+        meal_type: $("#chatMealType").value, report_id: reportId,
+      });
+      if (reading !== "") body.g_pre = Number(reading);
+    }
+    const result = await api("/api/chat", { method: "POST", body, signal: controller.signal });
     if (generation !== chatGeneration) return;
     if (typeof result?.answer !== "string") throw new Error("Invalid chat response");
     loading.remove();
     appendChatMessage("assistant", result.answer, result.sources, result.references || []);
+    if (body.g_pre != null && $("#chatGlucose").value === String(body.g_pre)) $("#chatGlucose").value = "";
+    if (state.meta?.chatbot_offline) {
+      chatSession = result.conversation_id || chatSession;
+      chatPlanVersion = result.plan_version ?? chatPlanVersion;
+      if (result.status === "conversation_unavailable") {
+        chatSession = null;
+        chatPlanVersion = null;
+      }
+    }
     state.chatHistory.push({ role: "user", content: message }, { role: "assistant", content: result.answer });
     state.chatHistory = state.chatHistory.slice(-8);
   } catch (err) {
@@ -240,7 +260,7 @@ async function sendChat(message, retryItem = null) {
     retry.type = "button";
     retry.className = "btn outline small-btn chat-retry";
     retry.textContent = "Gửi lại";
-    retry.addEventListener("click", () => sendChat(message, failed));
+    retry.addEventListener("click", () => sendChat(message, failed, reportId));
     failed.append(retry);
   } finally {
     if (generation === chatGeneration) {
@@ -260,16 +280,19 @@ function submitChat(e) {
   sendChat(message);
 }
 
-function newChat() {
+function newChat(focus = true) {
   chatGeneration += 1;
   chatRequest?.abort();
   chatRequest = null;
   state.chatHistory = [];
+  chatSession = null;
+  chatPlanVersion = null;
+  $("#chatGlucose").value = "";
   $("#chatMessages").replaceChildren();
   $("#chatWelcome").hidden = false;
   $("#chatInput").value = "";
   $('#chatForm button[type="submit"]').disabled = false;
-  $("#chatInput").focus();
+  if (focus) $("#chatInput").focus();
 }
 
 // ------------------------------------------------------------------ người dùng
@@ -295,6 +318,9 @@ async function loadUsers(selectId) {
 }
 
 async function loadUser() {
+  newChat(false);
+  state.report = null;
+  $("#chatUseReport").disabled = true;
   store("userId", String(state.userId));
   state.user = await api(`/api/users/${state.userId}`);
   fillProfileForm();
@@ -318,6 +344,7 @@ function renderStaticChips() {
   $("#excludedSelect").innerHTML = state.foods
     .map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join("");
   $("#disclaimerToday").textContent = m.data_quality || "";
+  $("#chatMealContext").hidden = !m.chatbot_offline;
 }
 
 function fillProfileForm() {
@@ -515,6 +542,7 @@ function reportHead(r) {
 }
 
 function renderReport(r) {
+  $("#chatUseReport").disabled = !r.options?.length;
   const area = $("#reportArea");
   let html = `<div class="card">${reportHead(r)}${noticesHtml(r.safety_notices)}`;
   if (r.status === "NEED_CONFIRMATION") {
@@ -703,7 +731,10 @@ async function init() {
   hydrateIcons();
   $$(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
   $("#chatForm").addEventListener("submit", submitChat);
-  $("#newChatBtn").addEventListener("click", newChat);
+  $("#newChatBtn").addEventListener("click", () => newChat());
+  $("#chatUseReport").addEventListener("click", () => {
+    if (state.report?.options?.length) sendChat("Mở mâm từ báo cáo", null, state.report.report_id);
+  });
   $("#chatInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       e.preventDefault();

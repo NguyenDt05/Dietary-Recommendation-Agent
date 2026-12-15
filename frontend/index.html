@@ -118,6 +118,20 @@
           </div>
           <div id="chatMessages" class="chat-messages" role="log" aria-label="Cuộc trò chuyện" aria-live="polite"></div>
           <form id="chatForm" class="chat-form">
+            <div id="chatMealContext" class="form-grid" hidden>
+              <label>Loại bữa
+                <select id="chatMealType">
+                  <option value="breakfast">Sáng</option>
+                  <option value="lunch" selected>Trưa</option>
+                  <option value="dinner">Tối</option>
+                  <option value="snack">Phụ</option>
+                </select>
+              </label>
+              <label>Đường huyết trước ăn (mg/dL)
+                <input id="chatGlucose" type="number" min="20" max="600" step="0.1" placeholder="Chỉ nhập khi cần dự báo">
+              </label>
+              <button id="chatUseReport" class="btn outline small-btn" type="button" disabled>Mở mâm từ báo cáo</button>
+            </div>
             <div class="chat-compose">
               <label class="sr-only" for="chatInput">Câu hỏi của bạn</label>
               <textarea id="chatInput" name="message" rows="2" minlength="2" maxlength="500" required placeholder="Nhắn cho Trợ lý AI…"></textarea>
