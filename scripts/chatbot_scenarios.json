@@ -1,0 +1,47 @@
+{
+  "MEAL_RECOMMENDATION": [
+    "Bữa trưa nay mình nên ăn gì có {food}?", "Bạn lên giúp mình mâm chiều có {food}", "Mình đang tìm một thực đơn nhẹ cho buổi sáng", "Có món nào dễ chuẩn bị cho tối nay bạn đề xuất không?", "Sắp tới giờ ăn, tư vấn vài lựa chọn vừa sức cho mình", "Hãy lên một bữa phụ với {food}", "Cho mình một thực đơn có món {food} nhé", "Gợi ý món phù hợp với lượng calo còn lại", "Có thể xây cho tôi một mâm từ {food} không?", "Chưa biết hôm nay dùng món nào, bạn chọn giúp", "Bữa ăn sau tập nên có những món nào?", "Tư vấn đồ ăn cho một bữa xế", "Đề xuất một bữa tối tránh {food}", "Mình cần phương án ăn sáng dễ làm tại nhà"
+  ],
+  "FOOD_SUBSTITUTION": [
+    "Thay {food} bằng {other} cho phần của tôi", "Món {food} hết rồi, lấy {other} bù vào nhé", "Mình muốn hoán đổi chỗ của {food} trong thực đơn với {other}", "Dùng {other} để thế chỗ món vừa nói", "Đừng dùng {food} nữa, chuyển sang {other}", "Có gì phù hợp để thay món đang chọn không?", "Để {other} vào vị trí của {food} nhé", "Dùng {other} thay cho món trong mâm vừa lên được không?", "Bếp chỉ còn {other}, đổi món đang chọn giúp tôi", "Món chính có thể chuyển từ {food} qua {other} được chứ?", "Tôi thích {other} hơn, cho món đó vào chỗ {food}", "Muốn ăn {other} nhưng vẫn giữ số món của mâm", "Đổi món này lấy {other} với khẩu phần {other_g} g", "Giữ phần còn lại, riêng {food} chuyển qua {other}"
+  ],
+  "FOOD_ADDITION": [
+    "Cho thêm {food} vào suất này nhé", "Bổ sung một phần {food} chung với mâm", "Mâm này chưa có {food}, tôi muốn ăn kèm món ấy", "Giữ đủ các món hiện có rồi dọn kèm {food}", "Tôi muốn có thêm {g} g {food}", "Dọn mâm thêm một đĩa {food} được không?", "{food} cũng cho vào phần của tôi với", "Bên cạnh mấy món đó cho mình dùng {food} nữa", "Phần phụ tôi muốn thêm gì đó, bạn hỏi tôi nhé", "Mình chọn thêm một món ăn kèm là {food}", "Kèm theo mâm đang xem một suất {food} nhé", "Đưa {food} thành món mới trong mâm", "Tôi vẫn còn đói, cho dùng kèm {food}", "Các món cũ giữ nguyên, cộng {g} g {food} vào mâm"
+  ],
+  "FOOD_REMOVAL": [
+    "Bỏ {food} khỏi mâm giúp tôi", "Dọn mâm này nhưng thôi không lấy {food} nữa", "Xin gạch {food} khỏi danh sách đang chọn", "Món vừa nói tôi xin trả lại", "Cho {food} ra ngoài, giữ nguyên các món khác", "Mâm này không cần {food} đâu", "Để phần này thiếu món {food} cũng được", "Mình không muốn dùng món trong khay vừa nhắc nữa", "Cất {food} đi, còn lại dùng như cũ", "Xóa mục {food} khỏi thực đơn đã lên", "Có thể bớt hẳn một món khỏi suất này không?", "Tôi đổi ý, đừng dọn {food} trong mâm hiện tại", "Hãy lấy riêng {food} ra khỏi khay", "Loại món đó khỏi bản đang xem, các mục khác giữ nguyên"
+  ],
+  "PORTION_INCREASE": [
+    "Tăng khẩu phần {food} lên một mức", "Cho mình nhiều {food} hơn lần trước", "Phần {food} này hơi ít, lấy suất lớn hơn nhé", "Điều chỉnh lượng của món đang nói theo chiều tăng", "Từ {lo} g tăng lên {hi} g {flex}", "Dùng phần {flex} lớn hơn một nấc cho tôi", "Món đó tôi muốn ăn nhỉnh hơn một chút", "Nới thêm lượng {flex} so với mâm đang xem", "Tăng {flex} thêm {delta} g nữa", "Muốn đủ {hi} g {flex}, nâng phần hiện giờ lên nhé", "Múc đầy hơn cho món {flex}", "Suất nhỏ không đủ, chọn mức kế tiếp cho {flex}", "Nâng khẩu phần của mục vừa được nhắc lên", "Tôi muốn phần {flex} dày hơn, từ {lo} g lên {hi} g"
+  ],
+  "PORTION_DECREASE": [
+    "Giảm khẩu phần {food} xuống một mức", "Mình ăn ít {food} hơn suất cũ thôi", "Từ {hi} g hạ còn {lo} g {flex}", "Món vừa nhắc xin lấy suất nhỏ hơn", "Chừa lại một nửa phần đang chọn", "Khẩu phần {flex} lớn quá, bớt {delta} g", "Cắt bớt lượng {flex} chứ vẫn giữ món", "Cho ít {food} thôi, nhiều thế ăn không hết", "Thu nhỏ phần {flex} một nấc giúp tôi", "So với mức hiện tại tôi chỉ muốn nửa khẩu phần", "Chỉ lấy {lo} g {flex}, giảm xuống mức đó", "Nhẹ tay khi múc {flex}, dùng phần bé hơn nhé", "Chỉ dùng phần nhỏ của món đang nhắc", "Khối lượng {flex} nên thấp hơn hiện tại"
+  ],
+  "PORTION_CHANGE": [
+    "Đặt phần {food} đúng {g} g", "Cân lại {food} ở mức {g} gam nhé", "Sửa định lượng món đang nhắc thành {g} gram", "Đổi khối lượng {food} sang {kg} kg", "Ghi khẩu phần {food} là {g} g", "Tôi muốn dùng đúng mức {g} g cho {food}", "Canh cho {food} vừa đủ {g} g", "Suất hiện tại cân lại theo khẩu phần tôi nói", "Mức tôi chọn cho {food} là {g} gram", "Món này định lượng lại ở {g} g được chứ?", "Nhập giúp mức {kg} kg cho phần {food}", "Cân suất {food} theo số gam vừa cho", "Chỉnh khẩu phần {food} thành {g} g, các món khác giữ nguyên", "Cho {food} đúng khối lượng đã chọn"
+  ],
+  "FOOD_COMPARISON": [
+    "So sánh {food} với {other} về lượng tinh bột", "Hai món {food} và {other} khác nhau gì về calo?", "Mâm trước có nhiều đạm hơn phần này không?", "Đặt hai phương án ban đầu và hiện tại cạnh nhau", "{food} hay {other} nhiều xơ hơn trong 100 g?", "Cho tôi xem chênh lệch giữa mâm cũ và mâm này", "So với {other} thì {food} có béo hơn không?", "Đối chiếu hai mâm theo tổng carb", "Quay về bản mâm liền trước giúp tôi", "Lấy lại phương án trước khi tôi sửa món", "Calo thay đổi bao nhiêu qua hai bản?", "Tôi muốn biết món nào nhẹ năng lượng hơn giữa {food} và {other}", "So phần đang chọn với phiên bản thứ nhất", "Hoàn tác thay đổi mâm vừa rồi"
+  ],
+  "EXPLAIN_RECOMMENDATION": [
+    "Vì sao hệ thống chọn {food} cho mình?", "Giải thích lý do đưa mâm này lên đầu", "Món này có điểm gì khiến bạn đề xuất?", "Bạn dựa vào tiêu chí nào khi lên suất này?", "Tôi chưa rõ tại sao {food} có trong gợi ý", "Căn cứ của phương án hiện tại là gì?", "Lý do bạn nghiêng về lựa chọn đang xem?", "Bạn đã xét gì khi đưa món {food} vào mâm?", "Giúp tôi hiểu quyết định gợi ý thực đơn này", "Món được chọn vì khẩu vị hay dinh dưỡng?", "Mình muốn xem bằng chứng cho gợi ý vừa rồi", "Tại sao đề xuất {food} thay vì món khác?", "Mâm được xếp hạng dựa trên những gì?", "Vì sao phần ăn được đề xuất có mức đó?"
+  ],
+  "GLUCOSE_PREDICTION": [
+    "Dự báo đường huyết sau ăn mâm này", "Cho mình con số glucose ước tính sau bữa", "Đường huyết của tôi có thể lên mức nào nếu dùng suất này?", "Sau hai tiếng ăn {food} thì máy tính dự kiến đường huyết thế nào?", "Ước lượng chỉ số sau khi ăn phần đã chỉnh", "Bạn chạy dự báo cho đúng mâm tôi vừa chọn", "Kết quả dự đoán glucose của bản nháp hiện tại là gì?", "Muốn xem chỉ số mg/dL sau ăn dự kiến", "Nếu ăn cả mâm này, đường huyết sau đó bao nhiêu?", "Tính thử dự báo sau bữa của mình chứ chưa chốt mâm", "Dự đoán đường huyết của phương án đầu tiên", "Chạy dự báo đường huyết lần nữa với khẩu phần đang xem", "Cho xem mức tăng glucose dự báo từ mâm này", "Mức đường máu của tôi sau bữa dự kiến ra sao?"
+  ],
+  "NUTRITION_QUERY": [
+    "{food} có bao nhiêu kcal trên 100 g?", "Cho tôi lượng đạm của {food}", "Hàm lượng chất xơ của món trong mâm là bao nhiêu?", "Bảng dinh dưỡng của phần tôi đang xem", "Tổng lượng chất béo trong suất này?", "Đọc hộ chỉ số GI của {food}", "Trong {g} g {food} có mấy gam carbohydrate?", "Giá trị dinh dưỡng của món {food} thế nào?", "Phần ăn hiện tại tổng cộng bao nhiêu calo?", "Cho mình thành phần tinh bột của {food}", "Tra giúp kcal và lượng đạm cho phần đang chọn", "Có số liệu về hàm lượng xơ của {food} không?", "Tôi muốn xem dinh dưỡng theo khối lượng {g} g {food}", "Suất này cung cấp bao nhiêu chất béo?"
+  ],
+  "CONFIRM_MEAL": [
+    "Tôi xác nhận mâm đang xem", "Chốt phần gợi ý này đi", "Dùng bản vừa duyệt làm phương án đã chọn", "Mâm này hợp ý, mình quyết định chọn", "Mình đồng ý với thực đơn hiện tại", "Giữ phương án đang hiển thị làm lựa chọn của tôi", "Chọn luôn thực đơn mới nhất nhé", "Tôi đã quyết định theo mâm đề xuất", "Xác nhận lựa chọn cho phiên bản đang hiển thị", "Phần này được, mình chốt nhé", "Tôi lấy mâm đang chọn", "Phương án bữa này là cái tôi muốn", "Không cần chỉnh nữa, chọn bản hiện tại", "Đồng ý chọn suất vừa được tính lại"
+  ],
+  "HEALTH_KNOWLEDGE": [
+    "Tại sao chất xơ hòa tan có tác dụng khác chất xơ không hòa tan?", "Đái tháo đường thai kỳ là gì?", "Vì sao nên khám mắt định kỳ khi mắc đái tháo đường?", "Bệnh thần kinh ngoại biên thường ảnh hưởng bộ phận nào?", "Lượng tinh bột và đường tự nhiên có khác nhau không?", "Thực phẩm nguyên hạt nghĩa là gì?", "Tôi muốn hiểu chỉ số A1C dùng để theo dõi điều gì", "Giáo dục bệnh nhân về việc chăm sóc da bàn chân", "Vì sao mất nước ảnh hưởng tới việc theo dõi sức khỏe?", "Vai trò của vận động đều đặn đối với sức khỏe là gì?", "Hiện tượng đề kháng insulin nghĩa là gì?", "Thuật ngữ tiền đái tháo đường chỉ điều gì?", "Điều gì xảy ra trong quá trình cơ thể tiêu hóa tinh bột?", "Có những loại dụng cụ đo đường máu nào?"
+  ],
+  "GREETING": [
+    "Chào bạn", "Xin chào, rất vui gặp bạn", "Chúc bạn ngày tốt lành", "A lô, chào trợ lý", "Buổi sáng vui nhé", "Gửi lời chào cả nhà", "Hello bạn ơi", "Hân hạnh được làm quen", "Xin gửi lời chào đến bạn", "Chào buổi tối nha", "Chào cả nhóm", "Chào trợ lý, mình mới đến", "Cho mình gửi lời chào", "Chào đằng ấy"
+  ],
+  "OUT_OF_SCOPE": [
+    "Đặt đồ ăn giao tới địa chỉ này được không?", "Bao giờ tài xế mang đồ đến?", "Tôi cần hóa đơn cho đơn hàng nhà hàng", "Hôm nay đội nào sẽ thắng bóng đá?", "Lập lịch họp cho chiều mai", "Mở nhạc không lời giúp tôi", "Bàn số mấy còn trống tại quán?", "Hủy đơn mang đi ở cửa hàng", "Có mã miễn phí vận chuyển món ăn không?", "Tìm giùm đường ra bến xe", "Cho hỏi giá vé xem phim", "Chuyển khoản thanh toán cho người giao hàng", "Gọi xe cho tôi đến quán này", "Lấy cho tôi số điện thoại đặt chỗ"
+  ]
+}

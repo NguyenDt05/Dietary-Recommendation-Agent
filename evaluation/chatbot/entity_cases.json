@@ -1,0 +1,12 @@
+[
+  {"text": "Tôi muốn đổi cơm trắng sang khoai lang luộc", "entities": [["cơm trắng", "F_COM_TRANG"], ["khoai lang luộc", "F_KHOAI_LANG"]]},
+  {"text": "Gửi tôi lượng đạm trong cá và rau", "entities": []},
+  {"text": "Thêm một quả trứng gà luộc", "entities": [["trứng gà luộc", "F_TRUNG_LUOC"]], "food_id": "F_TRUNG_LUOC", "intent": "FOOD_ADDITION", "grams": 50},
+  {"text": "Cho thanh long còn 1/2 quả", "entities": [["thanh long", "F_THANH_LONG"]], "food_id": "F_THANH_LONG", "intent": "PORTION_DECREASE", "current": 150, "grams": 150},
+  {"text": "Chỉnh ổi đến 0,15 kg", "entities": [["ổi", "F_OI"]], "food_id": "F_OI", "intent": "PORTION_CHANGE", "current": 100, "grams": 150},
+  {"text": "Them nuoc cam ep khong duong", "entities": []},
+  {"text": "Chuyển chuối xuống nửa quả", "entities": [["chuối", "F_CHUOI"]], "food_id": "F_CHUOI", "intent": "PORTION_DECREASE", "current": 100, "grams": null},
+  {"text": "Thêm một cốc sữa đậu nành không đường", "entities": [["sữa đậu nành không đường", "F_SUA_DAU_NANH_KD"]], "food_id": "F_SUA_DAU_NANH_KD", "intent": "FOOD_ADDITION", "grams": null},
+  {"text": "Dat 100 g com trang", "entities": [["com trang", "F_COM_TRANG"]], "food_id": "F_COM_TRANG", "intent": "PORTION_CHANGE", "current": 150, "grams": 100},
+  {"text": "Hạ trứng gà luộc đi 50 g", "entities": [["trứng gà luộc", "F_TRUNG_LUOC"]], "food_id": "F_TRUNG_LUOC", "intent": "PORTION_DECREASE", "current": 100, "grams": 50}
+]
