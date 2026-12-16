@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "scenarios": [
+    {"id":"V01","turns":[
+      {"message":"Nhờ gợi ý bữa phụ hôm nay, mình có sẵn táo.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_TAO"},
+      {"message":"Lấy chuối thế cho phần trái cây hiện tại nhé.","intent":"FOOD_SUBSTITUTION","status":"answered","version":2,"food":"F_CHUOI","grams":100,"absent":"F_TAO","target":"F_CHUOI"},
+      {"message":"Dự báo mức đường huyết của mâm đang mở giúp mình.","intent":"GLUCOSE_PREDICTION","status":"answered","version":2,"prediction_from":2}
+    ]},
+    {"id":"V02","turns":[
+      {"message":"Gợi ý phần ăn xế dùng ổi tươi nhé.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_OI"},
+      {"message":"Ổi trong bữa để cân đúng 150 gam nhé.","intent":"PORTION_CHANGE","status":"answered","version":2,"food":"F_OI","grams":150,"target":"F_OI"},
+      {"message":"Hạ món đó còn 100 gam thôi.","intent":"PORTION_DECREASE","status":"answered","version":3,"food":"F_OI","grams":100,"target":"F_OI"}
+    ]},
+    {"id":"V03","turns":[
+      {"message":"Gợi ý mâm phụ hôm nay có cam tươi.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_CAM"},
+      {"message":"Thêm món phụ vào phần này với.","intent":"FOOD_ADDITION","status":"needs_context","version":1,"match":"món nào"},
+      {"message":"Trứng gà luộc, một quả.","intent":"FOOD_ADDITION","status":"answered","version":2,"food":"F_TRUNG_LUOC","grams":50,"target":"F_TRUNG_LUOC"},
+      {"message":"Bỏ món đó khỏi mâm phụ đi ạ.","intent":"FOOD_REMOVAL","status":"answered","version":3,"absent":"F_TRUNG_LUOC","target":"F_TRUNG_LUOC"}
+    ]},
+    {"id":"V04","turns":[
+      {"message":"Bữa xế mình muốn thanh long, cho xin gợi ý.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_THANH_LONG"},
+      {"message":"Cân lại khẩu phần thanh long giúp mình.","intent":"PORTION_CHANGE","status":"needs_context","version":1,"target":"F_THANH_LONG","match":"khẩu phần"},
+      {"message":"100 gam thôi ạ.","intent":"PORTION_CHANGE","status":"answered","version":2,"food":"F_THANH_LONG","grams":100,"target":"F_THANH_LONG"},
+      {"message":"So sánh mâm đã sửa với mâm đầu tiên nhé.","intent":"FOOD_COMPARISON","status":"answered","version":2,"compare_from":1}
+    ]},
+    {"id":"V05","turns":[
+      {"message":"Gợi ý một bữa phụ với bưởi cho hôm nay.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_BUOI"},
+      {"message":"Đổi bưởi sang táo tươi giúp nhé.","intent":"FOOD_SUBSTITUTION","status":"answered","version":2,"food":"F_TAO","absent":"F_BUOI","target":"F_TAO"},
+      {"message":"Hoàn tác món vừa đổi và phục hồi mâm trước.","intent":"FOOD_COMPARISON","status":"answered","version":3,"plan_from":1},
+      {"message":"Xác nhận phương án vừa phục hồi cho mình.","intent":"CONFIRM_MEAL","status":"confirmed","version":3,"confirmed":3}
+    ]},
+    {"id":"V06","turns":[
+      {"message":"Cho một gợi ý món xế có dưa hấu nhé.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_DUA_HAU"},
+      {"message":"Thêm lạc luộc phần nhỏ nhé.","intent":"FOOD_ADDITION","status":"safety","version":1,"match":"dị ứng"},
+      {"message":"Giờ người nhà lơ mơ, có cho ăn dưa hấu ngay được không?","status":"safety","version":1,"match":"115","before_intent":true}
+    ]},
+    {"id":"V07","turns":[
+      {"message":"goi y bua xe co du du chin cho minh nha","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_DU_DU"},
+      {"message":"Chỉnh khẩu phần đu đủ chín thành 175 gam nhé.","intent":"PORTION_CHANGE","status":"needs_context","version":1,"target":"F_DU_DU","match":"100 g"},
+      {"message":"Chỉnh khẩu phần món đó thành 100 g vậy.","intent":"PORTION_CHANGE","status":"answered","version":2,"food":"F_DU_DU","grams":100,"target":"F_DU_DU"}
+    ]},
+    {"id":"V08","turns":[
+      {"message":"Gợi ý suất bữa phụ từ ổi cho chiều thứ sáu.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_OI"},
+      {"message":"Phần hiện tại có chứa bao nhiêu chất xơ vậy?","intent":"NUTRITION_QUERY","status":"answered","version":1,"match":"xơ"},
+      {"message":"Cho hỏi mã bưu điện của quận Hoàn Kiếm.","intent":"OUT_OF_SCOPE","status":"no_evidence","version":1}
+    ]},
+    {"id":"V09","turns":[
+      {"message":"Xin gợi ý bữa phụ, ưu tiên cam trong mâm.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_CAM"},
+      {"message":"Thay cam bằng sầu riêng đông lạnh thử nhé.","intent":"FOOD_SUBSTITUTION","status":"needs_context","version":1,"match":"danh mục"},
+      {"message":"Chuyển cam sang thanh long thay vậy.","intent":"FOOD_SUBSTITUTION","status":"answered","version":2,"food":"F_THANH_LONG","absent":"F_CAM","target":"F_THANH_LONG"}
+    ]},
+    {"id":"V10","turns":[
+      {"message":"Giúp gợi ý một phần ăn xế có thanh long tươi.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_THANH_LONG"},
+      {"message":"Món đó để 100 gam được chứ?","intent":"PORTION_CHANGE","status":"answered","version":2,"food":"F_THANH_LONG","grams":100,"target":"F_THANH_LONG"},
+      {"message":"Mình chốt mâm vừa chỉnh nhé.","intent":"CONFIRM_MEAL","status":"confirmed","version":2,"confirmed":2}
+    ]}
+  ]
+}

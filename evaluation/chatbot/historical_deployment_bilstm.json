@@ -1,0 +1,6 @@
+{
+  "config_sha256": "00f937d568789db392531c9b4bc1a29b13314d75d3e6125d888a40e46061bb9c",
+  "dataset_manifest_sha256": "6a12d4d2a47734b4d1eff0e83a0501b6765c53704f1598c5118383a5df06faab",
+  "model": "bilstm",
+  "selection": "0.70 validation macro F1 + 0.30 validation macro recall on edits; tie: validation log loss"
+}

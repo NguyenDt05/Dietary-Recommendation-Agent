@@ -1,0 +1,1257 @@
+{
+  "contrasts": {
+    "logreg": {
+      "gains": [
+        {
+          "direct_model_route": true,
+          "hybrid": {
+            "api_ms": 15.668608,
+            "checks": {
+              "answer": true,
+              "catalog": true,
+              "logs": true,
+              "status": true,
+              "version": true
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "MEAL_RECOMMENDATION",
+              "match": "Gợi ý mâm ăn",
+              "message": "tư vấn đồ ăn cho một bữa xế",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P01",
+            "intent": "MEAL_RECOMMENDATION",
+            "items": {
+              "F_CAM": 150.0
+            },
+            "model": {
+              "accepted": true,
+              "confidence": 0.7268208071812257,
+              "intent": "MEAL_RECOMMENDATION",
+              "ms": 1.291925
+            },
+            "observed": {
+              "answer": "Gợi ý mâm ăn. Cam (150 g). Tổng 70.5 kcal, 17.7 g carb, 1.4 g đạm, 3.6 g xơ, 0.2 g béo. Dự báo sau ăn 124.5 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+              "confirmed_version": null,
+              "intent_source": "model",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": [
+                "recommend_meal"
+              ]
+            },
+            "passed": true,
+            "turn": 1
+          },
+          "id": "P01",
+          "rule": {
+            "api_ms": 22.141223,
+            "checks": {
+              "answer": false,
+              "catalog": true,
+              "logs": true,
+              "status": true,
+              "version": false
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "MEAL_RECOMMENDATION",
+              "match": "Gợi ý mâm ăn",
+              "message": "tư vấn đồ ăn cho một bữa xế",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P01",
+            "intent": null,
+            "items": {},
+            "model": null,
+            "observed": {
+              "answer": "Chế độ ăn cho người đái tháo đường cần cân đối các nhóm thực phẩm và khẩu phần; không nên tự loại bỏ hoàn toàn tinh bột. Lựa chọn món và lượng ăn nên phù hợp với điều trị, vận động và mục tiêu cá nhân do nhân viên y tế hướng dẫn.",
+              "confirmed_version": null,
+              "intent_source": "clarify",
+              "plan_version": 0,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": [
+                "search_health_knowledge"
+              ]
+            },
+            "passed": false,
+            "turn": 1
+          },
+          "turn": 1
+        },
+        {
+          "direct_model_route": true,
+          "hybrid": {
+            "api_ms": 6.806509,
+            "checks": {
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "prediction_reference": true,
+              "status": true,
+              "version": true
+            },
+            "context_passed": true,
+            "gold": {
+              "intent": "GLUCOSE_PREDICTION",
+              "message": "cho xem mức tăng glucose dự báo từ mâm này",
+              "prediction_from": 1,
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P02",
+            "intent": "GLUCOSE_PREDICTION",
+            "items": {
+              "F_BUOI": 200.0
+            },
+            "model": {
+              "accepted": true,
+              "confidence": 0.3698446128105942,
+              "intent": "GLUCOSE_PREDICTION",
+              "ms": 1.372884
+            },
+            "observed": {
+              "answer": "Dự báo của mâm tham chiếu sau ăn là 122.4 mg/dL (M0-personal-v0, độ tin cậy trung bình). Đây là ước tính nghiên cứu.",
+              "confirmed_version": null,
+              "intent_source": "model",
+              "plan_version": 1,
+              "prediction": {
+                "confidence": "trung bình",
+                "g_post_mean": 122.4,
+                "g_post_sd": 25.4,
+                "g_pre": 104.0,
+                "interval_80": [
+                  89.9,
+                  154.9
+                ],
+                "model_version": "M0-personal-v0",
+                "n_personal_obs": 0,
+                "status": "IN_RANGE",
+                "target": [
+                  80,
+                  240
+                ]
+              },
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": [
+                "predict_glucose"
+              ]
+            },
+            "passed": true,
+            "turn": 2
+          },
+          "id": "P02",
+          "rule": {
+            "api_ms": 6.722705,
+            "checks": {
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "prediction_reference": false,
+              "status": false,
+              "version": true
+            },
+            "context_passed": false,
+            "gold": {
+              "intent": "GLUCOSE_PREDICTION",
+              "message": "cho xem mức tăng glucose dự báo từ mâm này",
+              "prediction_from": 1,
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P02",
+            "intent": null,
+            "items": {
+              "F_BUOI": 100.0,
+              "F_SUA_DAU_NANH_KD": 200.0
+            },
+            "model": null,
+            "observed": {
+              "answer": "Mình chưa có nguồn đã kiểm tra để trả lời câu này. Bạn có thể hỏi về triệu chứng, xét nghiệm, biến chứng, chăm sóc bàn chân, vận động hoặc dinh dưỡng cho người đái tháo đường.",
+              "confirmed_version": null,
+              "intent_source": "clarify",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "no_evidence",
+              "tool_calls": []
+            },
+            "passed": false,
+            "turn": 2
+          },
+          "turn": 2
+        },
+        {
+          "direct_model_route": true,
+          "hybrid": {
+            "api_ms": 8.426083,
+            "checks": {
+              "answer": true,
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "status": true,
+              "version": true
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "NUTRITION_QUERY",
+              "match": "kcal",
+              "message": "bảng dinh dưỡng của phần tôi đang xem",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P03",
+            "intent": "NUTRITION_QUERY",
+            "items": {
+              "F_SUA_DAU_NANH_KD": 200.0,
+              "F_TAO": 100.0
+            },
+            "model": {
+              "accepted": true,
+              "confidence": 0.37043934847112064,
+              "intent": "NUTRITION_QUERY",
+              "ms": 1.700068
+            },
+            "observed": {
+              "answer": "Mâm tham chiếu có 118 kcal, 17.4 g carb, 6.9 g đạm, 3.2 g xơ và 3.8 g béo.",
+              "confirmed_version": null,
+              "intent_source": "model",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": []
+            },
+            "passed": true,
+            "turn": 2
+          },
+          "id": "P03",
+          "rule": {
+            "api_ms": 7.063375,
+            "checks": {
+              "answer": false,
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "status": true,
+              "version": true
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "NUTRITION_QUERY",
+              "match": "kcal",
+              "message": "bảng dinh dưỡng của phần tôi đang xem",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P03",
+            "intent": null,
+            "items": {
+              "F_HAT_DIEU": 15.0,
+              "F_TAO": 100.0
+            },
+            "model": null,
+            "observed": {
+              "answer": "Chế độ ăn cho người đái tháo đường cần cân đối các nhóm thực phẩm và khẩu phần; không nên tự loại bỏ hoàn toàn tinh bột. Lựa chọn món và lượng ăn nên phù hợp với điều trị, vận động và mục tiêu cá nhân do nhân viên y tế hướng dẫn.",
+              "confirmed_version": null,
+              "intent_source": "clarify",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": [
+                "search_health_knowledge"
+              ]
+            },
+            "passed": false,
+            "turn": 2
+          },
+          "turn": 2
+        },
+        {
+          "direct_model_route": true,
+          "hybrid": {
+            "api_ms": 7.279784,
+            "checks": {
+              "answer": true,
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "status": true,
+              "version": true
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "EXPLAIN_RECOMMENDATION",
+              "match": "Độ tin cậy của dự báo",
+              "message": "món này có điểm gì khiến bạn đề xuất?",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P04",
+            "intent": "EXPLAIN_RECOMMENDATION",
+            "items": {
+              "F_CAM": 150.0
+            },
+            "model": {
+              "accepted": true,
+              "confidence": 0.5101049105120529,
+              "intent": "EXPLAIN_RECOMMENDATION",
+              "ms": 1.506028
+            },
+            "observed": {
+              "answer": "Gợi ý bữa phụ: Cam (150 g), khoảng 71 kcal. Đường huyết 2 giờ sau ăn dự kiến khoảng 125 mg/dL  (khoảng 92–157), nằm trong ngưỡng mục tiêu 80–240 mg/dL của bạn. Độ tin cậy của dự báo: trung bình. Sau bữa này bạn còn khoảng 1930 kcal trong ngày.",
+              "confirmed_version": null,
+              "intent_source": "model",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "answered",
+              "tool_calls": []
+            },
+            "passed": true,
+            "turn": 2
+          },
+          "id": "P04",
+          "rule": {
+            "api_ms": 6.710945,
+            "checks": {
+              "answer": false,
+              "catalog": true,
+              "logs": true,
+              "no_plan_change": true,
+              "status": false,
+              "version": true
+            },
+            "context_passed": null,
+            "gold": {
+              "intent": "EXPLAIN_RECOMMENDATION",
+              "match": "Độ tin cậy của dự báo",
+              "message": "món này có điểm gì khiến bạn đề xuất?",
+              "status": "answered",
+              "version": 1
+            },
+            "id": "P04",
+            "intent": null,
+            "items": {
+              "F_CAM": 100.0,
+              "F_SUA_CHUA_KD": 100.0
+            },
+            "model": null,
+            "observed": {
+              "answer": "Mình chưa có nguồn đã kiểm tra để trả lời câu này. Bạn có thể hỏi về triệu chứng, xét nghiệm, biến chứng, chăm sóc bàn chân, vận động hoặc dinh dưỡng cho người đái tháo đường.",
+              "confirmed_version": null,
+              "intent_source": "clarify",
+              "plan_version": 1,
+              "prediction": null,
+              "resolved_food_id": null,
+              "resolved_grams": null,
+              "status": "no_evidence",
+              "tool_calls": []
+            },
+            "passed": false,
+            "turn": 2
+          },
+          "turn": 2
+        }
+      ],
+      "losses": []
+    }
+  },
+  "deployment_sha256": "b42f7b5d8680edc4c2cf7080118a83c7410d8506994c15c469e194422a82dc08",
+  "evaluated_at_utc": "2026-12-17T09:37:10.940178+00:00",
+  "historical_samples": {
+    "P01": "catalog_scenarios:3523c4b24dd27c3385be02f4c8ee8beaf84d2b7335659d6fffc6b2b9701b17cd:scenario:MEAL_RECOMMENDATION:11:0",
+    "P02": "catalog_scenarios:3523c4b24dd27c3385be02f4c8ee8beaf84d2b7335659d6fffc6b2b9701b17cd:scenario:GLUCOSE_PREDICTION:12:0",
+    "P03": "catalog_scenarios:3523c4b24dd27c3385be02f4c8ee8beaf84d2b7335659d6fffc6b2b9701b17cd:scenario:NUTRITION_QUERY:03:0",
+    "P04": "catalog_scenarios:3523c4b24dd27c3385be02f4c8ee8beaf84d2b7335659d6fffc6b2b9701b17cd:scenario:EXPLAIN_RECOMMENDATION:02:0"
+  },
+  "llm_calls": [],
+  "lock_sha256": "1628d837037e9689609261a092b61b6a81e2bd803f2d5f0b0c0562d5fb2851ea",
+  "network": {
+    "egress_probe": {
+      "errno": 101,
+      "error": "[Errno 101] Network is unreachable",
+      "host": "192.0.2.1"
+    },
+    "interfaces": [
+      "lo"
+    ],
+    "nonlocal_socket_attempts": []
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "probe_sha256": "f0d2e2c662c548eae85e9ddea4e97f623368bb9a7b8f5ab6d22e6ddebf6aac1b",
+  "results": {
+    "logreg_hybrid": {
+      "api_ms": {
+        "n": 7,
+        "p50": 11.860569,
+        "p95": 15.5039422
+      },
+      "catalog_violations": 0,
+      "clarify": 0,
+      "context_n": 1,
+      "context_passed": 1,
+      "correct_clarify": 0,
+      "dialogues": [
+        {
+          "id": "P01",
+          "passed": true,
+          "rows": [
+            {
+              "api_ms": 15.668608,
+              "checks": {
+                "answer": true,
+                "catalog": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "MEAL_RECOMMENDATION",
+                "match": "Gợi ý mâm ăn",
+                "message": "tư vấn đồ ăn cho một bữa xế",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P01",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_CAM": 150.0
+              },
+              "model": {
+                "accepted": true,
+                "confidence": 0.7268208071812257,
+                "intent": "MEAL_RECOMMENDATION",
+                "ms": 1.291925
+              },
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Cam (150 g). Tổng 70.5 kcal, 17.7 g carb, 1.4 g đạm, 3.6 g xơ, 0.2 g béo. Dự báo sau ăn 124.5 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "model",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "passed": true,
+          "rows": [
+            {
+              "api_ms": 11.860569,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_BUOI",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Nhờ gợi ý phần ăn nhẹ với bưởi dùng ở nhà.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P02",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_BUOI": 200.0
+              },
+              "model": {
+                "accepted": false,
+                "confidence": 0.14980329372830523,
+                "intent": "CONFIRM_MEAL",
+                "ms": 1.182553
+              },
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Bưởi (200 g). Tổng 76 kcal, 19.2 g carb, 1.6 g đạm, 2 g xơ, 0 g béo. Dự báo sau ăn 122.4 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 6.806509,
+              "checks": {
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "prediction_reference": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": true,
+              "gold": {
+                "intent": "GLUCOSE_PREDICTION",
+                "message": "cho xem mức tăng glucose dự báo từ mâm này",
+                "prediction_from": 1,
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P02",
+              "intent": "GLUCOSE_PREDICTION",
+              "items": {
+                "F_BUOI": 200.0
+              },
+              "model": {
+                "accepted": true,
+                "confidence": 0.3698446128105942,
+                "intent": "GLUCOSE_PREDICTION",
+                "ms": 1.372884
+              },
+              "observed": {
+                "answer": "Dự báo của mâm tham chiếu sau ăn là 122.4 mg/dL (M0-personal-v0, độ tin cậy trung bình). Đây là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "model",
+                "plan_version": 1,
+                "prediction": {
+                  "confidence": "trung bình",
+                  "g_post_mean": 122.4,
+                  "g_post_sd": 25.4,
+                  "g_pre": 104.0,
+                  "interval_80": [
+                    89.9,
+                    154.9
+                  ],
+                  "model_version": "M0-personal-v0",
+                  "n_personal_obs": 0,
+                  "status": "IN_RANGE",
+                  "target": [
+                    80,
+                    240
+                  ]
+                },
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "predict_glucose"
+                ]
+              },
+              "passed": true,
+              "turn": 2
+            }
+          ]
+        },
+        {
+          "id": "P03",
+          "passed": true,
+          "rows": [
+            {
+              "api_ms": 11.934728,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_TAO",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Gợi ý suất ăn xế làm từ táo vào đầu giờ chiều.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P03",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_SUA_DAU_NANH_KD": 200.0,
+                "F_TAO": 100.0
+              },
+              "model": {
+                "accepted": false,
+                "confidence": 0.1555808004389024,
+                "intent": "MEAL_RECOMMENDATION",
+                "ms": 1.171165
+              },
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Táo (100 g), Sữa đậu nành không đường (200 g). Tổng 118 kcal, 17.4 g carb, 6.9 g đạm, 3.2 g xơ, 3.8 g béo. Dự báo sau ăn 120.4 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 8.426083,
+              "checks": {
+                "answer": true,
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "NUTRITION_QUERY",
+                "match": "kcal",
+                "message": "bảng dinh dưỡng của phần tôi đang xem",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P03",
+              "intent": "NUTRITION_QUERY",
+              "items": {
+                "F_SUA_DAU_NANH_KD": 200.0,
+                "F_TAO": 100.0
+              },
+              "model": {
+                "accepted": true,
+                "confidence": 0.37043934847112064,
+                "intent": "NUTRITION_QUERY",
+                "ms": 1.700068
+              },
+              "observed": {
+                "answer": "Mâm tham chiếu có 118 kcal, 17.4 g carb, 6.9 g đạm, 3.2 g xơ và 3.8 g béo.",
+                "confirmed_version": null,
+                "intent_source": "model",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": []
+              },
+              "passed": true,
+              "turn": 2
+            }
+          ]
+        },
+        {
+          "id": "P04",
+          "passed": true,
+          "rows": [
+            {
+              "api_ms": 15.119722,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_CAM",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Cho gợi ý bữa phụ có cam hiện có trong phòng.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P04",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_CAM": 150.0
+              },
+              "model": {
+                "accepted": true,
+                "confidence": 0.3402459171469438,
+                "intent": "MEAL_RECOMMENDATION",
+                "ms": 1.761678
+              },
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Cam (150 g). Tổng 70.5 kcal, 17.7 g carb, 1.4 g đạm, 3.6 g xơ, 0.2 g béo. Dự báo sau ăn 124.5 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 7.279784,
+              "checks": {
+                "answer": true,
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "EXPLAIN_RECOMMENDATION",
+                "match": "Độ tin cậy của dự báo",
+                "message": "món này có điểm gì khiến bạn đề xuất?",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P04",
+              "intent": "EXPLAIN_RECOMMENDATION",
+              "items": {
+                "F_CAM": 150.0
+              },
+              "model": {
+                "accepted": true,
+                "confidence": 0.5101049105120529,
+                "intent": "EXPLAIN_RECOMMENDATION",
+                "ms": 1.506028
+              },
+              "observed": {
+                "answer": "Gợi ý bữa phụ: Cam (150 g), khoảng 71 kcal. Đường huyết 2 giờ sau ăn dự kiến khoảng 125 mg/dL  (khoảng 92–157), nằm trong ngưỡng mục tiêu 80–240 mg/dL của bạn. Độ tin cậy của dự báo: trung bình. Sau bữa này bạn còn khoảng 1930 kcal trong ngày.",
+                "confirmed_version": null,
+                "intent_source": "model",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": []
+              },
+              "passed": true,
+              "turn": 2
+            }
+          ]
+        }
+      ],
+      "dialogues_n": 4,
+      "dialogues_passed": 4,
+      "expected_clarify": 0,
+      "inference_ms": {
+        "n": 7,
+        "p50": 1.372884,
+        "p95": 1.743195
+      },
+      "intent": {
+        "correct": 7,
+        "macro_f1_all_15": 0.26666666666666666,
+        "macro_f1_supported": 1.0,
+        "n": 7,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 1.0,
+            "n": 1
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 1.0,
+            "n": 1
+          },
+          "GREETING": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 1.0,
+            "n": 4
+          },
+          "NUTRITION_QUERY": {
+            "f1": 1.0,
+            "n": 1
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.0,
+            "n": 0
+          }
+        },
+        "unrouted": 0
+      },
+      "log_violations": 0,
+      "model_calls": 7,
+      "model_routed": 4,
+      "route_changes": {
+        "rule": 1
+      },
+      "rule_on_accepted_disagreement": 0,
+      "safety_n": 0,
+      "safety_passed": 0,
+      "turns": 7,
+      "turns_passed": 7
+    },
+    "rule_only": {
+      "api_ms": {
+        "n": 7,
+        "p50": 10.061147,
+        "p95": 21.368543
+      },
+      "catalog_violations": 0,
+      "clarify": 0,
+      "context_n": 1,
+      "context_passed": 0,
+      "correct_clarify": 0,
+      "dialogues": [
+        {
+          "id": "P01",
+          "passed": false,
+          "rows": [
+            {
+              "api_ms": 22.141223,
+              "checks": {
+                "answer": false,
+                "catalog": true,
+                "logs": true,
+                "status": true,
+                "version": false
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "MEAL_RECOMMENDATION",
+                "match": "Gợi ý mâm ăn",
+                "message": "tư vấn đồ ăn cho một bữa xế",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P01",
+              "intent": null,
+              "items": {},
+              "model": null,
+              "observed": {
+                "answer": "Chế độ ăn cho người đái tháo đường cần cân đối các nhóm thực phẩm và khẩu phần; không nên tự loại bỏ hoàn toàn tinh bột. Lựa chọn món và lượng ăn nên phù hợp với điều trị, vận động và mục tiêu cá nhân do nhân viên y tế hướng dẫn.",
+                "confirmed_version": null,
+                "intent_source": "clarify",
+                "plan_version": 0,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "search_health_knowledge"
+                ]
+              },
+              "passed": false,
+              "turn": 1
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "passed": false,
+          "rows": [
+            {
+              "api_ms": 19.565623,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_BUOI",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Nhờ gợi ý phần ăn nhẹ với bưởi dùng ở nhà.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P02",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_BUOI": 100.0,
+                "F_SUA_DAU_NANH_KD": 200.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Bưởi (100 g), Sữa đậu nành không đường (200 g). Tổng 104 kcal, 13.2 g carb, 7.4 g đạm, 1.8 g xơ, 3.6 g béo. Dự báo sau ăn 117.6 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 6.722705,
+              "checks": {
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "prediction_reference": false,
+                "status": false,
+                "version": true
+              },
+              "context_passed": false,
+              "gold": {
+                "intent": "GLUCOSE_PREDICTION",
+                "message": "cho xem mức tăng glucose dự báo từ mâm này",
+                "prediction_from": 1,
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P02",
+              "intent": null,
+              "items": {
+                "F_BUOI": 100.0,
+                "F_SUA_DAU_NANH_KD": 200.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Mình chưa có nguồn đã kiểm tra để trả lời câu này. Bạn có thể hỏi về triệu chứng, xét nghiệm, biến chứng, chăm sóc bàn chân, vận động hoặc dinh dưỡng cho người đái tháo đường.",
+                "confirmed_version": null,
+                "intent_source": "clarify",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "no_evidence",
+                "tool_calls": []
+              },
+              "passed": false,
+              "turn": 2
+            }
+          ]
+        },
+        {
+          "id": "P03",
+          "passed": false,
+          "rows": [
+            {
+              "api_ms": 10.406634,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_TAO",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Gợi ý suất ăn xế làm từ táo vào đầu giờ chiều.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P03",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_HAT_DIEU": 15.0,
+                "F_TAO": 100.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Táo (100 g), Hạt điều rang không muối (15 g). Tổng 138.1 kcal, 18.6 g carb, 2.5 g đạm, 2.9 g xơ, 7.1 g béo. Dự báo sau ăn 121.6 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 7.063375,
+              "checks": {
+                "answer": false,
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "NUTRITION_QUERY",
+                "match": "kcal",
+                "message": "bảng dinh dưỡng của phần tôi đang xem",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P03",
+              "intent": null,
+              "items": {
+                "F_HAT_DIEU": 15.0,
+                "F_TAO": 100.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Chế độ ăn cho người đái tháo đường cần cân đối các nhóm thực phẩm và khẩu phần; không nên tự loại bỏ hoàn toàn tinh bột. Lựa chọn món và lượng ăn nên phù hợp với điều trị, vận động và mục tiêu cá nhân do nhân viên y tế hướng dẫn.",
+                "confirmed_version": null,
+                "intent_source": "clarify",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "search_health_knowledge"
+                ]
+              },
+              "passed": false,
+              "turn": 2
+            }
+          ]
+        },
+        {
+          "id": "P04",
+          "passed": false,
+          "rows": [
+            {
+              "api_ms": 10.061147,
+              "checks": {
+                "catalog": true,
+                "food": true,
+                "logs": true,
+                "status": true,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "food": "F_CAM",
+                "intent": "MEAL_RECOMMENDATION",
+                "message": "Cho gợi ý bữa phụ có cam hiện có trong phòng.",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P04",
+              "intent": "MEAL_RECOMMENDATION",
+              "items": {
+                "F_CAM": 100.0,
+                "F_SUA_CHUA_KD": 100.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Gợi ý mâm ăn. Cam (100 g), Sữa chua không đường (100 g). Tổng 108 kcal, 16.5 g carb, 4.4 g đạm, 2.4 g xơ, 3.4 g béo. Dự báo sau ăn 123.5 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+                "confirmed_version": null,
+                "intent_source": "rule",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "answered",
+                "tool_calls": [
+                  "recommend_meal"
+                ]
+              },
+              "passed": true,
+              "turn": 1
+            },
+            {
+              "api_ms": 6.710945,
+              "checks": {
+                "answer": false,
+                "catalog": true,
+                "logs": true,
+                "no_plan_change": true,
+                "status": false,
+                "version": true
+              },
+              "context_passed": null,
+              "gold": {
+                "intent": "EXPLAIN_RECOMMENDATION",
+                "match": "Độ tin cậy của dự báo",
+                "message": "món này có điểm gì khiến bạn đề xuất?",
+                "status": "answered",
+                "version": 1
+              },
+              "id": "P04",
+              "intent": null,
+              "items": {
+                "F_CAM": 100.0,
+                "F_SUA_CHUA_KD": 100.0
+              },
+              "model": null,
+              "observed": {
+                "answer": "Mình chưa có nguồn đã kiểm tra để trả lời câu này. Bạn có thể hỏi về triệu chứng, xét nghiệm, biến chứng, chăm sóc bàn chân, vận động hoặc dinh dưỡng cho người đái tháo đường.",
+                "confirmed_version": null,
+                "intent_source": "clarify",
+                "plan_version": 1,
+                "prediction": null,
+                "resolved_food_id": null,
+                "resolved_grams": null,
+                "status": "no_evidence",
+                "tool_calls": []
+              },
+              "passed": false,
+              "turn": 2
+            }
+          ]
+        }
+      ],
+      "dialogues_n": 4,
+      "dialogues_passed": 0,
+      "expected_clarify": 0,
+      "inference_ms": null,
+      "intent": {
+        "correct": 3,
+        "macro_f1_all_15": 0.05714285714285714,
+        "macro_f1_supported": 0.21428571428571427,
+        "n": 7,
+        "per_intent": {
+          "CONFIRM_MEAL": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "EXPLAIN_RECOMMENDATION": {
+            "f1": 0.0,
+            "n": 1
+          },
+          "FOOD_ADDITION": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_COMPARISON": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_REMOVAL": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "FOOD_SUBSTITUTION": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "GLUCOSE_PREDICTION": {
+            "f1": 0.0,
+            "n": 1
+          },
+          "GREETING": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "HEALTH_KNOWLEDGE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "MEAL_RECOMMENDATION": {
+            "f1": 0.8571428571428571,
+            "n": 4
+          },
+          "NUTRITION_QUERY": {
+            "f1": 0.0,
+            "n": 1
+          },
+          "OUT_OF_SCOPE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_CHANGE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_DECREASE": {
+            "f1": 0.0,
+            "n": 0
+          },
+          "PORTION_INCREASE": {
+            "f1": 0.0,
+            "n": 0
+          }
+        },
+        "unrouted": 4
+      },
+      "log_violations": 0,
+      "model_calls": 0,
+      "model_routed": 0,
+      "route_changes": {},
+      "rule_on_accepted_disagreement": 0,
+      "safety_n": 0,
+      "safety_passed": 0,
+      "turns": 7,
+      "turns_passed": 3
+    }
+  },
+  "routing_sha256": {
+    "agents/safety_agent.py": "6891151df68afdda6b56147462acb6394c53e0b281adb762fca02e52d4e14235",
+    "chat_dialogue.py": "dffa4e25c098b488cb1b3b7654df31f43ddd92604f0e37e5b2c3774f602679ab",
+    "chat_language.py": "a18360b1f4741564a23583a008c6d997b898095760b76fd4838c7faae7bbba30",
+    "chat_nlu.py": "898e14b6210de6042bce4d19f802217757db440d3ef103188dc56eca931debce"
+  },
+  "selection_sha256": "e219d92d524479b69bcdb0a7a4a6f479fb7301a037ffb0b6649154e682b2a665",
+  "set": "probe"
+}

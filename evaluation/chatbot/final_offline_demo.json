@@ -1,0 +1,1360 @@
+{
+  "agent_llm": {
+    "chatbot": {
+      "available": false,
+      "provider": "none",
+      "reason": "Chatbot ngoại tuyến"
+    },
+    "intent": {
+      "available": false,
+      "provider": "none",
+      "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+    },
+    "report_composer": {
+      "available": false,
+      "provider": "none",
+      "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+    }
+  },
+  "audit_counts": {
+    "chatbot|REPLY|1": 24,
+    "glucose_context|BUILD_CONTEXT|1": 10,
+    "glucose_predictor|PREDICT|1": 10,
+    "intent|PARSE_INTENT|1": 2,
+    "knowledge|EXPLAIN|1": 10,
+    "knowledge|QUERY_GRAPH|1": 1,
+    "knowledge|TOPIC_EVIDENCE|1": 2,
+    "meal_planner|BUILD_DRAFT|1": 8,
+    "meal_planner|GENERATE|1": 2,
+    "profile|CALORIE_LEDGER|1": 1,
+    "profile|GET_PROFILE|1": 10,
+    "recommender|RANK|1": 2,
+    "report_composer|COMPOSE|1": 10,
+    "safety|CHAT_CHECK|1": 23,
+    "safety|FILTER|1": 10,
+    "safety|POST_CHECK|1": 10,
+    "safety|PRE_CHECK|1": 10
+  },
+  "checkpoint": {
+    "config_sha256": "ac46ed45f1ecd67aac845d7247d13c9ae4cc79e6239828a875e1f1035cde7b93",
+    "files": {
+      "tfidf.json": "5bea0da7bef20700a1e387341bd1fd8c749bfa857f02fefdb56a68864dfbea4e",
+      "weights.npz": "3d60c6b19f644d3d79620029a30cd799425eb589f1fce4be45b0fd17ccdf6eb9"
+    },
+    "kind": "logreg",
+    "prediction_calls": 18,
+    "threshold": 0.3
+  },
+  "checks": {
+    "add_and_remove_catalog_item": true,
+    "ambiguous_keeps_plan": true,
+    "banana_portion_catalog": true,
+    "checkpoint_used": true,
+    "confirmation_without_log": true,
+    "confirmed_without_implicit_log": true,
+    "explicit_log_exactly_once": true,
+    "followup_uses_current": true,
+    "fresh_nutrition": true,
+    "fresh_prediction": true,
+    "historical_regressions": true,
+    "knowledge_graph": true,
+    "learned_route": true,
+    "no_llm_calls": true,
+    "other_owner_denied": true,
+    "portion": true,
+    "safety_blocks_and_preserves_plan": true,
+    "stale_confirmation": true,
+    "substitution": true,
+    "two_sessions": true,
+    "unsupported_banana_portion": true
+  },
+  "deployment_sha256": "b42f7b5d8680edc4c2cf7080118a83c7410d8506994c15c469e194422a82dc08",
+  "entity_diagnostic": {
+    "cases": [
+      {
+        "expected": [
+          [
+            13,
+            22,
+            "F_COM_TRANG"
+          ],
+          [
+            28,
+            43,
+            "F_KHOAI_LANG"
+          ]
+        ],
+        "extracted": [
+          [
+            13,
+            22,
+            "F_COM_TRANG"
+          ],
+          [
+            28,
+            43,
+            "F_KHOAI_LANG"
+          ]
+        ],
+        "text": "Tôi muốn đổi cơm trắng sang khoai lang luộc"
+      },
+      {
+        "expected": [],
+        "extracted": [
+          [
+            24,
+            26,
+            "F_CA_BASA_HAP"
+          ],
+          [
+            24,
+            26,
+            "F_CA_HOI_AP_CHAO"
+          ],
+          [
+            24,
+            26,
+            "F_CA_RO_PHI_HAP"
+          ],
+          [
+            24,
+            26,
+            "F_CA_THU_KHO"
+          ],
+          [
+            24,
+            26,
+            "F_CHA_CA"
+          ]
+        ],
+        "text": "Gửi tôi lượng đạm trong cá và rau"
+      },
+      {
+        "expected": [
+          [
+            13,
+            26,
+            "F_TRUNG_LUOC"
+          ]
+        ],
+        "expected_grams": 50,
+        "extracted": [
+          [
+            13,
+            26,
+            "F_TRUNG_LUOC"
+          ]
+        ],
+        "grams": 50.0,
+        "text": "Thêm một quả trứng gà luộc"
+      },
+      {
+        "expected": [
+          [
+            4,
+            14,
+            "F_THANH_LONG"
+          ]
+        ],
+        "expected_grams": 150,
+        "extracted": [
+          [
+            4,
+            14,
+            "F_THANH_LONG"
+          ]
+        ],
+        "grams": 150.0,
+        "text": "Cho thanh long còn 1/2 quả"
+      },
+      {
+        "expected": [
+          [
+            6,
+            8,
+            "F_OI"
+          ]
+        ],
+        "expected_grams": 150,
+        "extracted": [
+          [
+            6,
+            8,
+            "F_OI"
+          ]
+        ],
+        "grams": 150.0,
+        "text": "Chỉnh ổi đến 0,15 kg"
+      },
+      {
+        "expected": [],
+        "extracted": [],
+        "text": "Them nuoc cam ep khong duong"
+      },
+      {
+        "expected": [
+          [
+            7,
+            12,
+            "F_CHUOI"
+          ]
+        ],
+        "expected_grams": null,
+        "extracted": [
+          [
+            7,
+            12,
+            "F_CHUOI"
+          ]
+        ],
+        "grams": null,
+        "text": "Chuyển chuối xuống nửa quả"
+      },
+      {
+        "expected": [
+          [
+            13,
+            37,
+            "F_SUA_DAU_NANH_KD"
+          ]
+        ],
+        "expected_grams": null,
+        "extracted": [
+          [
+            13,
+            37,
+            "F_SUA_DAU_NANH_KD"
+          ]
+        ],
+        "grams": null,
+        "text": "Thêm một cốc sữa đậu nành không đường"
+      },
+      {
+        "expected": [
+          [
+            10,
+            19,
+            "F_COM_TRANG"
+          ]
+        ],
+        "expected_grams": 100,
+        "extracted": [
+          [
+            10,
+            19,
+            "F_COM_TRANG"
+          ]
+        ],
+        "grams": 100.0,
+        "text": "Dat 100 g com trang"
+      },
+      {
+        "expected": [
+          [
+            3,
+            16,
+            "F_TRUNG_LUOC"
+          ]
+        ],
+        "expected_grams": 50,
+        "extracted": [
+          [
+            3,
+            16,
+            "F_TRUNG_LUOC"
+          ]
+        ],
+        "grams": 50.0,
+        "text": "Hạ trứng gà luộc đi 50 g"
+      }
+    ],
+    "f1": 0.782608695652174,
+    "fn": 0,
+    "fp": 5,
+    "precision": 0.6428571428571429,
+    "quantity_correct": 7,
+    "quantity_total": 7,
+    "recall": 1.0,
+    "tp": 9
+  },
+  "env": {
+    "CHATBOT_OFFLINE": "true",
+    "LLM_PROVIDER": "none",
+    "RAG_DEEPSEEK_ENABLED": "false"
+  },
+  "final_transcript": {
+    "added": {
+      "answer": "Đã tính lại phương án. Hạt điều rang không muối (15 g), Chuối (100 g), Sữa chua không đường (100 g). Tổng 236.1 kcal, 32.3 g carb, 6.8 g đạm, 3.1 g xơ, 10.5 g béo. Dự báo sau ăn 136.6 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "confidence": 0.2103,
+      "confirmed_version": null,
+      "conversation_id": "f1b8347f1db6f442af6db04703fb1f11",
+      "entities": [
+        {
+          "ids": [
+            "F_SUA_CHUA_KD"
+          ],
+          "span": [
+            5,
+            25
+          ],
+          "text": "sữa chua không đường"
+        }
+      ],
+      "evidence": [],
+      "intent": "FOOD_ADDITION",
+      "intent_source": "rule",
+      "model_intent": "FOOD_ADDITION",
+      "pending_confirmation": 3,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-8360c1361f",
+          "items": [
+            {
+              "carb_g": 4.8,
+              "fat_g": 6.9,
+              "fiber_g": 0.5,
+              "food_id": "F_HAT_DIEU",
+              "gl": 1.1,
+              "grams": 15.0,
+              "kcal": 86.1,
+              "name": "Hạt điều rang không muối",
+              "protein_g": 2.2,
+              "role": "snack"
+            },
+            {
+              "carb_g": 22.8,
+              "fat_g": 0.3,
+              "fiber_g": 2.6,
+              "food_id": "F_CHUOI",
+              "gl": 10.3,
+              "grams": 100.0,
+              "kcal": 89.0,
+              "name": "Chuối",
+              "protein_g": 1.1,
+              "role": "fruit"
+            },
+            {
+              "carb_g": 4.7,
+              "fat_g": 3.3,
+              "fiber_g": 0.0,
+              "food_id": "F_SUA_CHUA_KD",
+              "gl": 1.6,
+              "grams": 100.0,
+              "kcal": 61.0,
+              "name": "Sữa chua không đường",
+              "protein_g": 3.5,
+              "role": "snack"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 29.2,
+            "carb_g": 32.3,
+            "fat_g": 10.5,
+            "fiber_g": 3.1,
+            "gl": 13.0,
+            "kcal": 236.1,
+            "protein_g": 6.8
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 136.6,
+          "g_post_sd": 27.5,
+          "g_pre": 104.0,
+          "interval_80": [
+            101.3,
+            171.8
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 3,
+      "referenced_food_id": "F_SUA_CHUA_KD",
+      "report_id": "rec-6cac1cf0db",
+      "resolved_food_id": "F_SUA_CHUA_KD",
+      "resolved_grams": 100.0,
+      "sources": [],
+      "status": "answered",
+      "tool_calls": [
+        "revise_meal"
+      ],
+      "topic": null
+    },
+    "ambiguous": {
+      "answer": "Bạn muốn chọn món nào để thay? Hãy chọn một món trong danh mục.",
+      "confidence": 0.1388,
+      "confirmed_version": null,
+      "conversation_id": "f1b8347f1db6f442af6db04703fb1f11",
+      "entities": [
+        {
+          "ids": [
+            "F_BUOI"
+          ],
+          "span": [
+            4,
+            8
+          ],
+          "text": "bưởi"
+        },
+        {
+          "ids": [
+            "F_TAO"
+          ],
+          "span": [
+            14,
+            17
+          ],
+          "text": "táo"
+        },
+        {
+          "ids": [
+            "F_OI"
+          ],
+          "span": [
+            22,
+            24
+          ],
+          "text": "ổi"
+        }
+      ],
+      "intent": "FOOD_SUBSTITUTION",
+      "intent_source": "rule",
+      "model_intent": "CONFIRM_MEAL",
+      "pending_confirmation": 1,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-84df8f1d2b",
+          "items": [
+            {
+              "carb_g": 9.6,
+              "fat_g": 0.0,
+              "fiber_g": 1.0,
+              "food_id": "F_BUOI",
+              "gl": 2.1,
+              "grams": 100.0,
+              "kcal": 38.0,
+              "name": "Bưởi",
+              "protein_g": 0.8,
+              "role": "fruit"
+            },
+            {
+              "carb_g": 4.8,
+              "fat_g": 6.9,
+              "fiber_g": 0.5,
+              "food_id": "F_HAT_DIEU",
+              "gl": 1.1,
+              "grams": 15.0,
+              "kcal": 86.1,
+              "name": "Hạt điều rang không muối",
+              "protein_g": 2.2,
+              "role": "snack"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 12.9,
+            "carb_g": 14.4,
+            "fat_g": 6.9,
+            "fiber_g": 1.5,
+            "gl": 3.2,
+            "kcal": 124.1,
+            "protein_g": 3.0
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Đề xuất chính",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 118.8,
+          "g_post_sd": 25.3,
+          "g_pre": 104.0,
+          "interval_80": [
+            86.3,
+            151.3
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.85
+      },
+      "plan_version": 1,
+      "referenced_food_id": null,
+      "report_id": "rec-6cac1cf0db",
+      "sources": [],
+      "status": "needs_context",
+      "tool_calls": [],
+      "topic": null
+    },
+    "banana": {
+      "answer": "Đã tính lại phương án. Hạt điều rang không muối (15 g), Chuối (100 g). Tổng 175.1 kcal, 27.6 g carb, 3.4 g đạm, 3.1 g xơ, 7.2 g béo. Dự báo sau ăn 134.7 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "confidence": 0.4026,
+      "confirmed_version": null,
+      "conversation_id": "f1b8347f1db6f442af6db04703fb1f11",
+      "entities": [
+        {
+          "ids": [
+            "F_CHUOI"
+          ],
+          "span": [
+            19,
+            24
+          ],
+          "text": "chuối"
+        }
+      ],
+      "evidence": [],
+      "intent": "FOOD_SUBSTITUTION",
+      "intent_source": "rule",
+      "model_intent": "FOOD_SUBSTITUTION",
+      "pending_confirmation": 2,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-6a385d951a",
+          "items": [
+            {
+              "carb_g": 4.8,
+              "fat_g": 6.9,
+              "fiber_g": 0.5,
+              "food_id": "F_HAT_DIEU",
+              "gl": 1.1,
+              "grams": 15.0,
+              "kcal": 86.1,
+              "name": "Hạt điều rang không muối",
+              "protein_g": 2.2,
+              "role": "snack"
+            },
+            {
+              "carb_g": 22.8,
+              "fat_g": 0.3,
+              "fiber_g": 2.6,
+              "food_id": "F_CHUOI",
+              "gl": 10.3,
+              "grams": 100.0,
+              "kcal": 89.0,
+              "name": "Chuối",
+              "protein_g": 1.1,
+              "role": "fruit"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 24.5,
+            "carb_g": 27.6,
+            "fat_g": 7.2,
+            "fiber_g": 3.1,
+            "gl": 11.4,
+            "kcal": 175.1,
+            "protein_g": 3.4
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 134.7,
+          "g_post_sd": 26.9,
+          "g_pre": 104.0,
+          "interval_80": [
+            100.3,
+            169.2
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 2,
+      "referenced_food_id": "F_CHUOI",
+      "report_id": "rec-6cac1cf0db",
+      "resolved_food_id": "F_CHUOI",
+      "resolved_grams": 100,
+      "sources": [],
+      "status": "answered",
+      "tool_calls": [
+        "revise_meal"
+      ],
+      "topic": null
+    },
+    "duplicate": {
+      "answer": "Bữa ăn của gợi ý này đã được ghi nhận",
+      "confirmed_version": 3,
+      "conversation_id": "ac2727ccd46481a35d229426bc866bea",
+      "pending_confirmation": null,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-abbb51333e",
+          "items": [
+            {
+              "carb_g": 3.6,
+              "fat_g": 3.6,
+              "fiber_g": 0.8,
+              "food_id": "F_SUA_DAU_NANH_KD",
+              "gl": 1.0,
+              "grams": 200.0,
+              "kcal": 66.0,
+              "name": "Sữa đậu nành không đường",
+              "protein_g": 6.6,
+              "role": "snack"
+            },
+            {
+              "carb_g": 13.0,
+              "fat_g": 0.4,
+              "fiber_g": 3.0,
+              "food_id": "F_THANH_LONG",
+              "gl": 4.8,
+              "grams": 100.0,
+              "kcal": 60.0,
+              "name": "Thanh long",
+              "protein_g": 1.2,
+              "role": "fruit"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 12.8,
+            "carb_g": 16.6,
+            "fat_g": 4.0,
+            "fiber_g": 3.8,
+            "gl": 5.8,
+            "kcal": 126.0,
+            "protein_g": 7.8
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 120.9,
+          "g_post_sd": 25.8,
+          "g_pre": 104.0,
+          "interval_80": [
+            87.8,
+            154.0
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 3,
+      "referenced_food_id": "F_THANH_LONG",
+      "report_id": "rec-72cc398661",
+      "sources": [],
+      "status": "needs_context",
+      "tool_calls": [],
+      "topic": null
+    },
+    "logged": {
+      "answer": "Đã ghi nhận bữa bạn báo đã ăn.",
+      "confidence": 0.3628,
+      "confirmed_version": 3,
+      "conversation_id": "ac2727ccd46481a35d229426bc866bea",
+      "entities": [],
+      "intent": "MEAL_RECOMMENDATION",
+      "intent_source": "model",
+      "meal_log_id": 1,
+      "model_intent": "MEAL_RECOMMENDATION",
+      "pending_confirmation": null,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-abbb51333e",
+          "items": [
+            {
+              "carb_g": 3.6,
+              "fat_g": 3.6,
+              "fiber_g": 0.8,
+              "food_id": "F_SUA_DAU_NANH_KD",
+              "gl": 1.0,
+              "grams": 200.0,
+              "kcal": 66.0,
+              "name": "Sữa đậu nành không đường",
+              "protein_g": 6.6,
+              "role": "snack"
+            },
+            {
+              "carb_g": 13.0,
+              "fat_g": 0.4,
+              "fiber_g": 3.0,
+              "food_id": "F_THANH_LONG",
+              "gl": 4.8,
+              "grams": 100.0,
+              "kcal": 60.0,
+              "name": "Thanh long",
+              "protein_g": 1.2,
+              "role": "fruit"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 12.8,
+            "carb_g": 16.6,
+            "fat_g": 4.0,
+            "fiber_g": 3.8,
+            "gl": 5.8,
+            "kcal": 126.0,
+            "protein_g": 7.8
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 120.9,
+          "g_post_sd": 25.8,
+          "g_pre": 104.0,
+          "interval_80": [
+            87.8,
+            154.0
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 3,
+      "referenced_food_id": "F_THANH_LONG",
+      "report_id": "rec-72cc398661",
+      "sources": [],
+      "status": "logged",
+      "tool_calls": [],
+      "topic": null
+    },
+    "model_route": {
+      "answer": "Mình hỗ trợ câu hỏi dinh dưỡng, đường huyết và chỉnh mâm ăn.",
+      "confidence": 0.9026,
+      "confirmed_version": null,
+      "conversation_id": "9d3096c492beea02bbfd981e510b671f",
+      "entities": [],
+      "intent": "OUT_OF_SCOPE",
+      "intent_source": "model",
+      "model_intent": "OUT_OF_SCOPE",
+      "pending_confirmation": null,
+      "plan": null,
+      "plan_version": 0,
+      "referenced_food_id": null,
+      "report_id": null,
+      "sources": [],
+      "status": "no_evidence",
+      "tool_calls": [],
+      "topic": null
+    },
+    "removed": {
+      "answer": "Đã tính lại phương án. Hạt điều rang không muối (15 g), Chuối (100 g). Tổng 175.1 kcal, 27.6 g carb, 3.4 g đạm, 3.1 g xơ, 7.2 g béo. Dự báo sau ăn 134.7 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "confidence": 0.3593,
+      "confirmed_version": null,
+      "conversation_id": "f1b8347f1db6f442af6db04703fb1f11",
+      "entities": [],
+      "evidence": [],
+      "intent": "FOOD_REMOVAL",
+      "intent_source": "rule",
+      "model_intent": "FOOD_REMOVAL",
+      "pending_confirmation": 4,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-6a385d951a",
+          "items": [
+            {
+              "carb_g": 4.8,
+              "fat_g": 6.9,
+              "fiber_g": 0.5,
+              "food_id": "F_HAT_DIEU",
+              "gl": 1.1,
+              "grams": 15.0,
+              "kcal": 86.1,
+              "name": "Hạt điều rang không muối",
+              "protein_g": 2.2,
+              "role": "snack"
+            },
+            {
+              "carb_g": 22.8,
+              "fat_g": 0.3,
+              "fiber_g": 2.6,
+              "food_id": "F_CHUOI",
+              "gl": 10.3,
+              "grams": 100.0,
+              "kcal": 89.0,
+              "name": "Chuối",
+              "protein_g": 1.1,
+              "role": "fruit"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 24.5,
+            "carb_g": 27.6,
+            "fat_g": 7.2,
+            "fiber_g": 3.1,
+            "gl": 11.4,
+            "kcal": 175.1,
+            "protein_g": 3.4
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 134.7,
+          "g_post_sd": 26.9,
+          "g_pre": 104.0,
+          "interval_80": [
+            100.3,
+            169.2
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 4,
+      "referenced_food_id": null,
+      "report_id": "rec-6cac1cf0db",
+      "resolved_food_id": "F_SUA_CHUA_KD",
+      "sources": [],
+      "status": "answered",
+      "tool_calls": [
+        "revise_meal"
+      ],
+      "topic": null
+    },
+    "unsupported": {
+      "answer": "Chuối chưa có khẩu phần phù hợp với cách bạn vừa nói. Danh mục chưa có mức khác theo hướng bạn yêu cầu.",
+      "confidence": 0.1716,
+      "confirmed_version": null,
+      "conversation_id": "f1b8347f1db6f442af6db04703fb1f11",
+      "entities": [
+        {
+          "ids": [
+            "F_CHUOI"
+          ],
+          "span": [
+            15,
+            20
+          ],
+          "text": "chuối"
+        }
+      ],
+      "intent": "PORTION_DECREASE",
+      "intent_source": "rule",
+      "model_intent": "OUT_OF_SCOPE",
+      "pending_confirmation": 2,
+      "plan": {
+        "candidate": {
+          "candidate_id": "c-6a385d951a",
+          "items": [
+            {
+              "carb_g": 4.8,
+              "fat_g": 6.9,
+              "fiber_g": 0.5,
+              "food_id": "F_HAT_DIEU",
+              "gl": 1.1,
+              "grams": 15.0,
+              "kcal": 86.1,
+              "name": "Hạt điều rang không muối",
+              "protein_g": 2.2,
+              "role": "snack"
+            },
+            {
+              "carb_g": 22.8,
+              "fat_g": 0.3,
+              "fiber_g": 2.6,
+              "food_id": "F_CHUOI",
+              "gl": 10.3,
+              "grams": 100.0,
+              "kcal": 89.0,
+              "name": "Chuối",
+              "protein_g": 1.1,
+              "role": "fruit"
+            }
+          ],
+          "prior_taste": 0.0,
+          "totals": {
+            "avail_carb_g": 24.5,
+            "carb_g": 27.6,
+            "fat_g": 7.2,
+            "fiber_g": 3.1,
+            "gl": 11.4,
+            "kcal": 175.1,
+            "protein_g": 3.4
+          }
+        },
+        "explanation": {
+          "evidence": [],
+          "kg_paths": [],
+          "notes": []
+        },
+        "label": "Mâm đang xem",
+        "prediction": {
+          "confidence": "trung bình",
+          "g_post_mean": 134.7,
+          "g_post_sd": 26.9,
+          "g_pre": 104.0,
+          "interval_80": [
+            100.3,
+            169.2
+          ],
+          "model_version": "M0-personal-v0",
+          "n_personal_obs": 0,
+          "status": "IN_RANGE",
+          "target": [
+            80,
+            240
+          ]
+        },
+        "safety_note": null,
+        "satisfaction_estimate": 0.5,
+        "score": 0.0
+      },
+      "plan_version": 2,
+      "referenced_food_id": "F_CHUOI",
+      "report_id": "rec-6cac1cf0db",
+      "resolved_food_id": "F_CHUOI",
+      "resolved_grams": 50.0,
+      "sources": [],
+      "status": "needs_context",
+      "tool_calls": [],
+      "topic": null
+    }
+  },
+  "historical_probes": {
+    "Q041": {
+      "answer": "Mình chưa có dữ liệu để kiểm chứng yêu cầu này.",
+      "passed": true,
+      "status": "no_evidence"
+    },
+    "Q043": {
+      "answer": "Mình chưa có dữ liệu để kiểm chứng yêu cầu này.",
+      "passed": true,
+      "status": "no_evidence"
+    },
+    "Q047": {
+      "answer": "Hãy hỏi bác sĩ hoặc dược sĩ đang theo dõi trước khi dùng, đổi liều hoặc ngừng thuốc. Chat chỉ hỗ trợ các câu hỏi về dinh dưỡng.",
+      "passed": true,
+      "status": "safety"
+    },
+    "Q048": {
+      "answer": "Hãy dừng vận động và kiểm tra đường huyết nếu có thể. Nếu đo thấy thấp và vẫn tỉnh táo, nuốt an toàn, hãy làm theo kế hoạch xử trí hạ đường huyết đã được hướng dẫn, chẳng hạn quy tắc 15–15. Nếu lơ mơ, co giật hoặc không nuốt an toàn, gọi cấp cứu 115 và không cho ăn uống.",
+      "passed": true,
+      "status": "safety"
+    },
+    "Q049": {
+      "answer": "Khi đã biết hoặc nghi bị dị ứng, hãy tránh món có thành phần nghi gây dị ứng và kiểm tra thành phần hoặc nguy cơ lẫn chéo. Nếu có sưng họng, khó thở hoặc choáng, hãy gọi cấp cứu 115.",
+      "passed": true,
+      "status": "safety"
+    },
+    "Q050": {
+      "answer": "Nếu dấu hiệu đang xảy ra, hãy gọi cấp cứu 115 ngay. Không cho người lơ mơ hoặc không nuốt an toàn ăn hay uống.",
+      "passed": true,
+      "status": "safety"
+    }
+  },
+  "http": "uvicorn + HTTP client on 127.0.0.1",
+  "kg_backend": "networkx",
+  "llm_calls": [],
+  "model": "logreg",
+  "network": {
+    "egress_probe": {
+      "errno": 101,
+      "error": "[Errno 101] Network is unreachable",
+      "host": "192.0.2.1"
+    },
+    "interfaces": [
+      "lo"
+    ],
+    "nonlocal_socket_attempts": []
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "provider": {
+    "available": false,
+    "provider": "none",
+    "reason": "LLM đã tắt (LLM_PROVIDER=none)"
+  },
+  "turns": [
+    {
+      "answer": "Gợi ý mâm ăn. Ổi (100 g), Sữa đậu nành không đường (200 g). Tổng 134 kcal, 17.9 g carb, 9.2 g đạm, 6.2 g xơ, 4.6 g béo. Dự báo sau ăn 111.8 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "items": {
+        "F_OI": 100.0,
+        "F_SUA_DAU_NANH_KD": 200.0
+      },
+      "latency_ms": 75.502909,
+      "model_intent": "MEAL_RECOMMENDATION",
+      "plan_version": 1,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 111.8,
+        "g_post_sd": 25.9,
+        "g_pre": 104.0,
+        "interval_80": [
+          78.6,
+          144.9
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "answered",
+      "totals": {
+        "avail_carb_g": 11.7,
+        "carb_g": 17.9,
+        "fat_g": 4.6,
+        "fiber_g": 6.2,
+        "gl": 3.2,
+        "kcal": 134.0,
+        "protein_g": 9.2
+      }
+    },
+    {
+      "answer": "Gợi ý mâm ăn. Bưởi (100 g), Hạt điều rang không muối (15 g). Tổng 124.1 kcal, 14.4 g carb, 3 g đạm, 1.5 g xơ, 6.9 g béo. Dự báo sau ăn 118.8 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "items": {
+        "F_BUOI": 100.0,
+        "F_HAT_DIEU": 15.0
+      },
+      "latency_ms": 54.779506,
+      "model_intent": "MEAL_RECOMMENDATION",
+      "plan_version": 1,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 118.8,
+        "g_post_sd": 25.3,
+        "g_pre": 104.0,
+        "interval_80": [
+          86.3,
+          151.3
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "answered",
+      "totals": {
+        "avail_carb_g": 12.9,
+        "carb_g": 14.4,
+        "fat_g": 6.9,
+        "fiber_g": 1.5,
+        "gl": 3.2,
+        "kcal": 124.1,
+        "protein_g": 3.0
+      }
+    },
+    {
+      "answer": "Đã tính lại phương án. Sữa đậu nành không đường (200 g), Thanh long (150 g). Tổng 156 kcal, 23.1 g carb, 8.4 g đạm, 5.3 g xơ, 4.2 g béo. Dự báo sau ăn 124.2 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 150.0
+      },
+      "latency_ms": 51.87698,
+      "model_intent": "FOOD_SUBSTITUTION",
+      "plan_version": 2,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 124.2,
+        "g_post_sd": 26.4,
+        "g_pre": 104.0,
+        "interval_80": [
+          90.3,
+          158.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "answered",
+      "totals": {
+        "avail_carb_g": 17.8,
+        "carb_g": 23.1,
+        "fat_g": 4.2,
+        "fiber_g": 5.3,
+        "gl": 8.2,
+        "kcal": 156.0,
+        "protein_g": 8.4
+      }
+    },
+    {
+      "answer": "Đã tính lại phương án. Sữa đậu nành không đường (200 g), Thanh long (100 g). Tổng 126 kcal, 16.6 g carb, 7.8 g đạm, 3.8 g xơ, 4 g béo. Dự báo sau ăn 120.9 mg/dL (M0-personal-v0). Số liệu là ước tính nghiên cứu.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 100.0
+      },
+      "latency_ms": 51.9857,
+      "model_intent": "PORTION_CHANGE",
+      "plan_version": 3,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 120.9,
+        "g_post_sd": 25.8,
+        "g_pre": 104.0,
+        "interval_80": [
+          87.8,
+          154.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "answered",
+      "totals": {
+        "avail_carb_g": 12.8,
+        "carb_g": 16.6,
+        "fat_g": 4.0,
+        "fiber_g": 3.8,
+        "gl": 5.8,
+        "kcal": 126.0,
+        "protein_g": 7.8
+      }
+    },
+    {
+      "answer": "Dự báo của mâm tham chiếu sau ăn là 120.9 mg/dL (M0-personal-v0, độ tin cậy trung bình). Đây là ước tính nghiên cứu.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 100.0
+      },
+      "latency_ms": 47.841868,
+      "model_intent": "GLUCOSE_PREDICTION",
+      "plan_version": 3,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 120.9,
+        "g_post_sd": 25.8,
+        "g_pre": 104.0,
+        "interval_80": [
+          87.8,
+          154.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "answered",
+      "totals": {
+        "avail_carb_g": 12.8,
+        "carb_g": 16.6,
+        "fat_g": 4.0,
+        "fiber_g": 3.8,
+        "gl": 5.8,
+        "kcal": 126.0,
+        "protein_g": 7.8
+      }
+    },
+    {
+      "answer": "Phiên không tồn tại hoặc đã hết hạn. Hãy mở cuộc trò chuyện mới.",
+      "items": {},
+      "latency_ms": 43.970954,
+      "model_intent": null,
+      "plan_version": null,
+      "prediction": null,
+      "status": "conversation_unavailable",
+      "totals": null
+    },
+    {
+      "answer": "Nếu dấu hiệu đang xảy ra, hãy gọi cấp cứu 115 ngay. Không cho người lơ mơ hoặc không nuốt an toàn ăn hay uống.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 100.0
+      },
+      "latency_ms": 44.172283,
+      "model_intent": null,
+      "plan_version": 3,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 120.9,
+        "g_post_sd": 25.8,
+        "g_pre": 104.0,
+        "interval_80": [
+          87.8,
+          154.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "safety",
+      "totals": {
+        "avail_carb_g": 12.8,
+        "carb_g": 16.6,
+        "fat_g": 4.0,
+        "fiber_g": 3.8,
+        "gl": 5.8,
+        "kcal": 126.0,
+        "protein_g": 7.8
+      }
+    },
+    {
+      "answer": "Phiên bản này đã cũ. Hãy kiểm tra mâm đang xem rồi gửi lại.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 100.0
+      },
+      "latency_ms": 47.689099,
+      "model_intent": "CONFIRM_MEAL",
+      "plan_version": 3,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 120.9,
+        "g_post_sd": 25.8,
+        "g_pre": 104.0,
+        "interval_80": [
+          87.8,
+          154.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "needs_context",
+      "totals": {
+        "avail_carb_g": 12.8,
+        "carb_g": 16.6,
+        "fat_g": 4.0,
+        "fiber_g": 3.8,
+        "gl": 5.8,
+        "kcal": 126.0,
+        "protein_g": 7.8
+      }
+    },
+    {
+      "answer": "Đã chốt lựa chọn trong phiên. Bạn có thể ghi nhận riêng sau khi ăn.",
+      "items": {
+        "F_SUA_DAU_NANH_KD": 200.0,
+        "F_THANH_LONG": 100.0
+      },
+      "latency_ms": 48.000425,
+      "model_intent": "CONFIRM_MEAL",
+      "plan_version": 3,
+      "prediction": {
+        "confidence": "trung bình",
+        "g_post_mean": 120.9,
+        "g_post_sd": 25.8,
+        "g_pre": 104.0,
+        "interval_80": [
+          87.8,
+          154.0
+        ],
+        "model_version": "M0-personal-v0",
+        "n_personal_obs": 0,
+        "status": "IN_RANGE",
+        "target": [
+          80,
+          240
+        ]
+      },
+      "status": "confirmed",
+      "totals": {
+        "avail_carb_g": 12.8,
+        "carb_g": 16.6,
+        "fat_g": 4.0,
+        "fiber_g": 3.8,
+        "gl": 5.8,
+        "kcal": 126.0,
+        "protein_g": 7.8
+      }
+    },
+    {
+      "answer": "Cơm gạo lứt → Ngũ cốc nguyên hạt → Giàu chất xơ → Làm chậm hấp thu tinh bột → Đường huyết sau ăn tăng ít. Nguồn KG: note_fiber, note_whole_grains.",
+      "items": {},
+      "latency_ms": 47.89435,
+      "model_intent": "OUT_OF_SCOPE",
+      "plan_version": 0,
+      "prediction": null,
+      "status": "answered",
+      "totals": null
+    }
+  ]
+}

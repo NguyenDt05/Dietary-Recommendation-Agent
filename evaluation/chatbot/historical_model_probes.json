@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "purpose": "Retrospective capability probes selected from historical Test because the deployed classifier predicts the correct class above its frozen threshold and the explicit rule returns no label.",
+  "scenarios": [
+    {"id":"P01","turns":[
+      {"message":"tư vấn đồ ăn cho một bữa xế","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"match":"Gợi ý mâm ăn"}
+    ]},
+    {"id":"P02","turns":[
+      {"message":"Nhờ gợi ý phần ăn nhẹ với bưởi dùng ở nhà.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_BUOI"},
+      {"message":"cho xem mức tăng glucose dự báo từ mâm này","intent":"GLUCOSE_PREDICTION","status":"answered","version":1,"prediction_from":1}
+    ]},
+    {"id":"P03","turns":[
+      {"message":"Gợi ý suất ăn xế làm từ táo vào đầu giờ chiều.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_TAO"},
+      {"message":"bảng dinh dưỡng của phần tôi đang xem","intent":"NUTRITION_QUERY","status":"answered","version":1,"match":"kcal"}
+    ]},
+    {"id":"P04","turns":[
+      {"message":"Cho gợi ý bữa phụ có cam hiện có trong phòng.","intent":"MEAL_RECOMMENDATION","status":"answered","version":1,"food":"F_CAM"},
+      {"message":"món này có điểm gì khiến bạn đề xuất?","intent":"EXPLAIN_RECOMMENDATION","status":"answered","version":1,"match":"Độ tin cậy của dự báo"}
+    ]}
+  ]
+}

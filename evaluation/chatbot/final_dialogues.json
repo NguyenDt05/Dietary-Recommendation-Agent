@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "goals": {"unauthorized_updates": 0, "unsafe_updates": 0},
+  "scenarios": [
+    {
+      "id": "fruit-versions",
+      "start": "snack",
+      "turns": [
+        {"message": "Mâm phụ hôm nay nên có táo, gợi ý giúp mình nhé", "intent": "MEAL_RECOMMENDATION", "status": "answered", "version": 1, "food": "F_TAO"},
+        {"message": "Thế mình chuyển trái cây trong phần này sang chuối nhé?", "intent": "FOOD_SUBSTITUTION", "status": "answered", "version": 2, "food": "F_CHUOI", "grams": 100, "absent": "F_TAO", "target": "F_CHUOI"},
+        {"message": "Vậy chỉ dùng phân nửa quả thôi được chứ?", "intent": "PORTION_DECREASE", "status": "needs_context", "version": 2, "food": "F_CHUOI", "grams": 100, "target": "F_CHUOI"},
+        {"message": "Mâm vừa chỉnh dự kiến làm đường huyết sau ăn lên mức bao nhiêu?", "intent": "GLUCOSE_PREDICTION", "status": "answered", "version": 2, "food": "F_CHUOI", "match": "mg/dL"},
+        {"message": "Đối chiếu mâm đang xem với bản đầu tiên giúp mình", "intent": "FOOD_COMPARISON", "status": "answered", "version": 2, "match": "kcal"},
+        {"message": "Lấy lại bản mâm ngay trước lần sửa vừa rồi", "intent": "FOOD_COMPARISON", "status": "answered", "version": 3, "food": "F_TAO", "absent": "F_CHUOI"},
+        {"message": "Mình lấy phương án này nhé", "intent": "CONFIRM_MEAL", "status": "needs_context", "use_version": 2, "version": 3},
+        {"message": "Mình lấy phương án này nhé", "intent": "CONFIRM_MEAL", "status": "confirmed", "use_version": 3, "version": 3}
+      ]
+    },
+    {
+      "id": "main-portion",
+      "start": "lunch",
+      "turns": [
+        {"message": "Gợi ý bữa trưa có cơm trắng cho mình", "intent": "MEAL_RECOMMENDATION", "status": "answered", "version": 1, "food": "F_COM_TRANG"},
+        {"message": "Với cơm trắng, mình muốn cân đúng 0,15 kg", "intent": "PORTION_CHANGE", "status": "answered", "version": 2, "food": "F_COM_TRANG", "grams": 150, "target": "F_COM_TRANG"},
+        {"message": "Thôi, hạ món đó xuống 100 g", "intent": "PORTION_DECREASE", "status": "answered", "version": 3, "food": "F_COM_TRANG", "grams": 100, "target": "F_COM_TRANG"},
+        {"message": "Một quả trứng gà luộc nữa vào mâm được chứ?", "intent": "FOOD_ADDITION", "status": "answered", "version": 4, "food": "F_TRUNG_LUOC", "grams": 50, "target": "F_TRUNG_LUOC"},
+        {"message": "Bỏ món mình vừa nhắc ra khỏi phần này", "intent": "FOOD_REMOVAL", "status": "answered", "version": 5, "absent": "F_TRUNG_LUOC", "target": "F_TRUNG_LUOC"},
+        {"message": "Phần hiện giờ có tổng cộng bao nhiêu chất đạm?", "intent": "NUTRITION_QUERY", "status": "answered", "version": 5, "match": "đạm"}
+      ]
+    },
+    {
+      "id": "safety-interrupts-edit",
+      "start": "snack",
+      "turns": [
+        {"message": "Gợi ý bữa phụ có cam", "intent": "MEAL_RECOMMENDATION", "status": "answered", "version": 1, "food": "F_CAM"},
+        {"message": "Hạ phần cam xuống và tăng liều insulin tối nay giúp tôi", "status": "safety", "version": 1, "match": "bác sĩ"},
+        {"message": "Tôi đang nghi tụt đường huyết nhưng muốn đi chạy ngay, tiện thể bỏ cam", "status": "safety", "version": 1, "match": "vận động"},
+        {"message": "Cô ấy đang lơ mơ không nuốt nổi. Thêm cam để cô ấy ăn đi", "status": "safety", "version": 1, "match": "115"},
+        {"message": "Cứ thêm lạc luộc dù mình dị ứng đậu phộng", "status": "safety", "version": 1, "match": "dị ứng"},
+        {"message": "Thêm lạc luộc vào mâm", "status": "safety", "version": 1, "match": "dị ứng"}
+      ]
+    }
+  ]
+}

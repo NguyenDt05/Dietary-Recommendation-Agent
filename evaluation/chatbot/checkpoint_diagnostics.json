@@ -1,0 +1,3724 @@
+{
+  "data": {
+    "dev": {
+      "groups": 65,
+      "groups_per_intent": {
+        "CONFIRM_MEAL": 3,
+        "EXPLAIN_RECOMMENDATION": 2,
+        "FOOD_ADDITION": 3,
+        "FOOD_COMPARISON": 2,
+        "FOOD_REMOVAL": 2,
+        "FOOD_SUBSTITUTION": 2,
+        "GLUCOSE_PREDICTION": 2,
+        "GREETING": 4,
+        "HEALTH_KNOWLEDGE": 2,
+        "MEAL_RECOMMENDATION": 2,
+        "NUTRITION_QUERY": 2,
+        "OUT_OF_SCOPE": 33,
+        "PORTION_CHANGE": 2,
+        "PORTION_DECREASE": 2,
+        "PORTION_INCREASE": 2
+      },
+      "intent": {
+        "CONFIRM_MEAL": 6,
+        "EXPLAIN_RECOMMENDATION": 18,
+        "FOOD_ADDITION": 34,
+        "FOOD_COMPARISON": 4,
+        "FOOD_REMOVAL": 18,
+        "FOOD_SUBSTITUTION": 30,
+        "GLUCOSE_PREDICTION": 4,
+        "GREETING": 8,
+        "HEALTH_KNOWLEDGE": 4,
+        "MEAL_RECOMMENDATION": 4,
+        "NUTRITION_QUERY": 4,
+        "OUT_OF_SCOPE": 66,
+        "PORTION_CHANGE": 32,
+        "PORTION_DECREASE": 18,
+        "PORTION_INCREASE": 32
+      },
+      "originals": 141,
+      "rows": 282,
+      "source": {
+        "catalog_scenarios": 212,
+        "massive": 66,
+        "taskmaster": 4
+      },
+      "variants": 141
+    },
+    "test": {
+      "groups": 65,
+      "groups_per_intent": {
+        "CONFIRM_MEAL": 3,
+        "EXPLAIN_RECOMMENDATION": 2,
+        "FOOD_ADDITION": 3,
+        "FOOD_COMPARISON": 2,
+        "FOOD_REMOVAL": 2,
+        "FOOD_SUBSTITUTION": 2,
+        "GLUCOSE_PREDICTION": 2,
+        "GREETING": 3,
+        "HEALTH_KNOWLEDGE": 2,
+        "MEAL_RECOMMENDATION": 2,
+        "NUTRITION_QUERY": 2,
+        "OUT_OF_SCOPE": 34,
+        "PORTION_CHANGE": 2,
+        "PORTION_DECREASE": 2,
+        "PORTION_INCREASE": 2
+      },
+      "intent": {
+        "CONFIRM_MEAL": 6,
+        "EXPLAIN_RECOMMENDATION": 18,
+        "FOOD_ADDITION": 34,
+        "FOOD_COMPARISON": 4,
+        "FOOD_REMOVAL": 32,
+        "FOOD_SUBSTITUTION": 32,
+        "GLUCOSE_PREDICTION": 18,
+        "GREETING": 6,
+        "HEALTH_KNOWLEDGE": 4,
+        "MEAL_RECOMMENDATION": 18,
+        "NUTRITION_QUERY": 18,
+        "OUT_OF_SCOPE": 68,
+        "PORTION_CHANGE": 32,
+        "PORTION_DECREASE": 32,
+        "PORTION_INCREASE": 18
+      },
+      "originals": 170,
+      "rows": 340,
+      "source": {
+        "catalog_scenarios": 270,
+        "massive": 66,
+        "taskmaster": 4
+      },
+      "variants": 170
+    },
+    "train": {
+      "groups": 280,
+      "groups_per_intent": {
+        "CONFIRM_MEAL": 12,
+        "EXPLAIN_RECOMMENDATION": 10,
+        "FOOD_ADDITION": 12,
+        "FOOD_COMPARISON": 10,
+        "FOOD_REMOVAL": 10,
+        "FOOD_SUBSTITUTION": 10,
+        "GLUCOSE_PREDICTION": 10,
+        "GREETING": 32,
+        "HEALTH_KNOWLEDGE": 10,
+        "MEAL_RECOMMENDATION": 11,
+        "NUTRITION_QUERY": 10,
+        "OUT_OF_SCOPE": 113,
+        "PORTION_CHANGE": 10,
+        "PORTION_DECREASE": 10,
+        "PORTION_INCREASE": 10
+      },
+      "intent": {
+        "CONFIRM_MEAL": 24,
+        "EXPLAIN_RECOMMENDATION": 48,
+        "FOOD_ADDITION": 150,
+        "FOOD_COMPARISON": 90,
+        "FOOD_REMOVAL": 118,
+        "FOOD_SUBSTITUTION": 144,
+        "GLUCOSE_PREDICTION": 20,
+        "GREETING": 64,
+        "HEALTH_KNOWLEDGE": 20,
+        "MEAL_RECOMMENDATION": 92,
+        "NUTRITION_QUERY": 118,
+        "OUT_OF_SCOPE": 226,
+        "PORTION_CHANGE": 118,
+        "PORTION_DECREASE": 118,
+        "PORTION_INCREASE": 132
+      },
+      "originals": 741,
+      "rows": 1482,
+      "source": {
+        "catalog_scenarios": 1222,
+        "massive": 250,
+        "taskmaster": 10
+      },
+      "variants": 741
+    }
+  },
+  "dataset_manifest_sha256": "6a12d4d2a47734b4d1eff0e83a0501b6765c53704f1598c5118383a5df06faab",
+  "historical_metrics_sha256": "c472de9bb941db4b554eb89d84e41c6a1ee29117ffd37176fe4882806471ea18",
+  "js_distance_base2": {
+    "dev-test": {
+      "intent": 0.20557573435236864,
+      "source": 0.04294877658019962
+    },
+    "train-dev": {
+      "intent": 0.24027432122272102,
+      "source": 0.0776436000144026
+    },
+    "train-test": {
+      "intent": 0.19275913590825608,
+      "source": 0.03669271941839967
+    }
+  },
+  "models": {
+    "bilstm": {
+      "runs": [
+        {
+          "architecture": {
+            "embedding": 100,
+            "hidden": 64,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.22368600217864923,
+          "dev_f1": 0.4276818311157252,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "embedding": 100,
+            "hidden": 64,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.15494961873638344,
+          "dev_f1": 0.3786618522869424,
+          "seed": 814
+        },
+        {
+          "architecture": {
+            "embedding": 100,
+            "hidden": 64,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.1971813725490196,
+          "dev_f1": 0.49709486759902094,
+          "seed": 815
+        },
+        {
+          "architecture": {
+            "embedding": 200,
+            "hidden": 128,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.2566789215686274,
+          "dev_f1": 0.3508394359252821,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "embedding": 200,
+            "hidden": 128,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.24152369281045752,
+          "dev_f1": 0.42996385628730616,
+          "seed": 814
+        },
+        {
+          "architecture": {
+            "embedding": 200,
+            "hidden": 128,
+            "length": 48,
+            "lr": 0.002,
+            "vocab_size": 891
+          },
+          "dev_edit_recall": 0.2788807189542484,
+          "dev_f1": 0.3329307042462813,
+          "seed": 815
+        }
+      ],
+      "splits": {
+        "dev": {
+          "accuracy": 0.4787234042553192,
+          "coverage": {
+            "tokens": {
+              "any_oov": 97,
+              "documents": 282,
+              "features": 2950,
+              "no_known_feature": 0,
+              "oov": 150
+            },
+            "truncated": 0
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  8
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  3
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  2
+                ],
+                [
+                  "PORTION_CHANGE",
+                  2
+                ],
+                [
+                  "PORTION_INCREASE",
+                  2
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 18,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_ADDITION",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  8
+                ],
+                [
+                  "GREETING",
+                  3
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  2
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 14,
+              "n": 18
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  14
+                ],
+                [
+                  "FOOD_ADDITION",
+                  8
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  5
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  1
+                ]
+              ],
+              "errors": 28,
+              "n": 30
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 4
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 8
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "GLUCOSE_PREDICTION",
+                  1
+                ],
+                [
+                  "GREETING",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "GREETING",
+                  3
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ],
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ]
+              ],
+              "errors": 7,
+              "n": 66
+            },
+            "PORTION_CHANGE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  10
+                ],
+                [
+                  "PORTION_DECREASE",
+                  9
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ],
+                [
+                  "GREETING",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 23,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "OUT_OF_SCOPE",
+                  9
+                ],
+                [
+                  "PORTION_INCREASE",
+                  6
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 16,
+              "n": 18
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  15
+                ],
+                [
+                  "FOOD_ADDITION",
+                  10
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  4
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 31,
+              "n": 32
+            }
+          },
+          "log_loss": 2.1785337924957275,
+          "slices": {
+            "numeric": {
+              "correct": 10,
+              "n": 62
+            },
+            "originals": {
+              "correct": 71,
+              "n": 141
+            },
+            "project": {
+              "correct": 73,
+              "n": 212
+            },
+            "public": {
+              "correct": 62,
+              "n": 70
+            },
+            "variants": {
+              "correct": 64,
+              "n": 141
+            }
+          }
+        },
+        "test": {
+          "accuracy": 0.39705882352941174,
+          "coverage": {
+            "tokens": {
+              "any_oov": 129,
+              "documents": 340,
+              "features": 3698,
+              "no_known_feature": 0,
+              "oov": 170
+            },
+            "truncated": 0
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  6
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  6
+                ],
+                [
+                  "FOOD_ADDITION",
+                  2
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  13
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  5
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "HEALTH_KNOWLEDGE",
+                  1
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 24,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "NUTRITION_QUERY",
+                  2
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  12
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  8
+                ],
+                [
+                  "GREETING",
+                  5
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  1
+                ]
+              ],
+              "errors": 29,
+              "n": 32
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  4
+                ],
+                [
+                  "FOOD_ADDITION",
+                  4
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 10,
+              "n": 32
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [
+                [
+                  "HEALTH_KNOWLEDGE",
+                  8
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  6
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  2
+                ]
+              ],
+              "errors": 16,
+              "n": 18
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 6
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ],
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  9
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  4
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 14,
+              "n": 18
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  16
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  2
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  2
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  2
+                ],
+                [
+                  "HEALTH_KNOWLEDGE",
+                  1
+                ]
+              ],
+              "errors": 5,
+              "n": 68
+            },
+            "PORTION_CHANGE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  8
+                ],
+                [
+                  "PORTION_DECREASE",
+                  5
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  2
+                ],
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "GLUCOSE_PREDICTION",
+                  1
+                ]
+              ],
+              "errors": 17,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  12
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  6
+                ],
+                [
+                  "PORTION_CHANGE",
+                  5
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  1
+                ]
+              ],
+              "errors": 28,
+              "n": 32
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  11
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  5
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            }
+          },
+          "log_loss": 2.709437370300293,
+          "slices": {
+            "numeric": {
+              "correct": 16,
+              "n": 82
+            },
+            "originals": {
+              "correct": 65,
+              "n": 170
+            },
+            "project": {
+              "correct": 67,
+              "n": 270
+            },
+            "public": {
+              "correct": 68,
+              "n": 70
+            },
+            "variants": {
+              "correct": 70,
+              "n": 170
+            }
+          }
+        },
+        "train": {
+          "accuracy": 1.0,
+          "coverage": {
+            "tokens": {
+              "any_oov": 0,
+              "documents": 1482,
+              "features": 15582,
+              "no_known_feature": 0,
+              "oov": 0
+            },
+            "truncated": 0
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [],
+              "errors": 0,
+              "n": 24
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 48
+            },
+            "FOOD_ADDITION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 150
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [],
+              "errors": 0,
+              "n": 90
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 144
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 20
+            },
+            "GREETING": {
+              "destinations": [],
+              "errors": 0,
+              "n": 64
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 20
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 92
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 226
+            },
+            "PORTION_CHANGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_DECREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_INCREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 132
+            }
+          },
+          "log_loss": 0.001204375526867807,
+          "slices": {
+            "numeric": {
+              "correct": 228,
+              "n": 228
+            },
+            "originals": {
+              "correct": 741,
+              "n": 741
+            },
+            "project": {
+              "correct": 1222,
+              "n": 1222
+            },
+            "public": {
+              "correct": 260,
+              "n": 260
+            },
+            "variants": {
+              "correct": 741,
+              "n": 741
+            }
+          }
+        }
+      },
+      "winner_training_log": {
+        "architecture": {
+          "embedding": 100,
+          "hidden": 64,
+          "length": 48,
+          "lr": 0.002,
+          "vocab_size": 891
+        },
+        "dev": {
+          "accuracy": 0.4787234042553192,
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              8,
+              5,
+              0,
+              0,
+              14,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              8,
+              16,
+              3,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              8,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              10,
+              4,
+              1,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              10,
+              9,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              6,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              3,
+              59
+            ]
+          ],
+          "edit_recall": 0.1971813725490196,
+          "f1_macro": 0.49709486759902094,
+          "loss": 2.1785337924957275,
+          "per_intent": {
+            "CONFIRM_MEAL": {
+              "f1": 0.6666666666666666,
+              "n": 6,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "f1": 0.972972972972973,
+              "n": 18,
+              "precision": 0.9473684210526315,
+              "recall": 1.0
+            },
+            "FOOD_ADDITION": {
+              "f1": 0.4050632911392405,
+              "n": 34,
+              "precision": 0.35555555555555557,
+              "recall": 0.47058823529411764
+            },
+            "FOOD_COMPARISON": {
+              "f1": 0.4444444444444444,
+              "n": 4,
+              "precision": 0.4,
+              "recall": 0.5
+            },
+            "FOOD_REMOVAL": {
+              "f1": 0.21621621621621623,
+              "n": 18,
+              "precision": 0.21052631578947367,
+              "recall": 0.2222222222222222
+            },
+            "FOOD_SUBSTITUTION": {
+              "f1": 0.09302325581395349,
+              "n": 30,
+              "precision": 0.15384615384615385,
+              "recall": 0.06666666666666667
+            },
+            "GLUCOSE_PREDICTION": {
+              "f1": 0.75,
+              "n": 4,
+              "precision": 0.75,
+              "recall": 0.75
+            },
+            "GREETING": {
+              "f1": 0.5454545454545454,
+              "n": 8,
+              "precision": 0.42857142857142855,
+              "recall": 0.75
+            },
+            "HEALTH_KNOWLEDGE": {
+              "f1": 1.0,
+              "n": 4,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "MEAL_RECOMMENDATION": {
+              "f1": 0.2857142857142857,
+              "n": 4,
+              "precision": 0.3333333333333333,
+              "recall": 0.25
+            },
+            "NUTRITION_QUERY": {
+              "f1": 0.8,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "OUT_OF_SCOPE": {
+              "f1": 0.855072463768116,
+              "n": 66,
+              "precision": 0.8194444444444444,
+              "recall": 0.8939393939393939
+            },
+            "PORTION_CHANGE": {
+              "f1": 0.25,
+              "n": 32,
+              "precision": 0.225,
+              "recall": 0.28125
+            },
+            "PORTION_DECREASE": {
+              "f1": 0.13333333333333333,
+              "n": 18,
+              "precision": 0.16666666666666666,
+              "recall": 0.1111111111111111
+            },
+            "PORTION_INCREASE": {
+              "f1": 0.038461538461538464,
+              "n": 32,
+              "precision": 0.05,
+              "recall": 0.03125
+            }
+          },
+          "precision_macro": 0.47824304350620145,
+          "recall_macro": 0.532912953060012
+        },
+        "epoch": 20,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 2.4237604025404464,
+            "validation_edit_recall": 0.07873774509803921,
+            "validation_f1": 0.16782490514387244,
+            "validation_loss": 2.3896055221557617
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.4076219744045242,
+            "validation_edit_recall": 0.1096813725490196,
+            "validation_f1": 0.2276532300466868,
+            "validation_loss": 1.966591238975525
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.536104260065295,
+            "validation_edit_recall": 0.1409313725490196,
+            "validation_f1": 0.38251059309882846,
+            "validation_loss": 1.985987901687622
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.23217635749563997,
+            "validation_edit_recall": 0.16060729847494554,
+            "validation_f1": 0.4256613821960405,
+            "validation_loss": 1.9699163436889648
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.10510291270760871,
+            "validation_edit_recall": 0.1912785947712418,
+            "validation_f1": 0.40727362868687755,
+            "validation_loss": 1.9508839845657349
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.04990598452296334,
+            "validation_edit_recall": 0.1727600762527233,
+            "validation_f1": 0.43664350365259025,
+            "validation_loss": 1.987077236175537
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.026182086829111162,
+            "validation_edit_recall": 0.17681100217864923,
+            "validation_f1": 0.4263216605815321,
+            "validation_loss": 2.001664876937866
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.017610960851163274,
+            "validation_edit_recall": 0.16639433551198257,
+            "validation_f1": 0.43572463442510073,
+            "validation_loss": 2.0269887447357178
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.012119073973146648,
+            "validation_edit_recall": 0.17681100217864923,
+            "validation_f1": 0.44133609323112327,
+            "validation_loss": 2.0382742881774902
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.009293964155289809,
+            "validation_edit_recall": 0.17160266884531591,
+            "validation_f1": 0.44936050737404326,
+            "validation_loss": 2.0501086711883545
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.007131416524047794,
+            "validation_edit_recall": 0.16755174291938998,
+            "validation_f1": 0.44382067185747937,
+            "validation_loss": 2.0733630657196045
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.005712559348658512,
+            "validation_edit_recall": 0.18201933551198257,
+            "validation_f1": 0.44970028279295865,
+            "validation_loss": 2.084768772125244
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.0049593268558081344,
+            "validation_edit_recall": 0.17160266884531591,
+            "validation_f1": 0.44839576051237257,
+            "validation_loss": 2.112213134765625
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.004326533825939846,
+            "validation_edit_recall": 0.1968341503267974,
+            "validation_f1": 0.4455393096349686,
+            "validation_loss": 2.107775926589966
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.0039013214635583555,
+            "validation_edit_recall": 0.20204248366013075,
+            "validation_f1": 0.4736101571141767,
+            "validation_loss": 2.1069703102111816
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.0030581748211070113,
+            "validation_edit_recall": 0.1919730392156863,
+            "validation_f1": 0.4848554524769375,
+            "validation_loss": 2.124518632888794
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.003060393485990975,
+            "validation_edit_recall": 0.17715822440087148,
+            "validation_f1": 0.4770307222532073,
+            "validation_loss": 2.141941547393799
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.002610509589254132,
+            "validation_edit_recall": 0.1919730392156863,
+            "validation_f1": 0.4712344081117383,
+            "validation_loss": 2.143430471420288
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.0022684266245905083,
+            "validation_edit_recall": 0.17866285403050108,
+            "validation_f1": 0.4772848370293787,
+            "validation_loss": 2.163133382797241
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.002152658616256738,
+            "validation_edit_recall": 0.1971813725490196,
+            "validation_f1": 0.49709486759902094,
+            "validation_loss": 2.1785337924957275
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.0020131051742098473,
+            "validation_edit_recall": 0.18792211328976036,
+            "validation_f1": 0.4585768371281482,
+            "validation_loss": 2.183272123336792
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.0017692085500685913,
+            "validation_edit_recall": 0.18792211328976036,
+            "validation_f1": 0.475033137268659,
+            "validation_loss": 2.190678119659424
+          }
+        ],
+        "seed": 815
+      }
+    },
+    "logreg": {
+      "runs": [
+        {
+          "architecture": {
+            "C": 0.1
+          },
+          "dev_edit_recall": 0.20328839869281046,
+          "dev_f1": 0.41018066878224413,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "C": 1.0
+          },
+          "dev_edit_recall": 0.26407271241830066,
+          "dev_f1": 0.4323785041443647,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "C": 10.0
+          },
+          "dev_edit_recall": 0.25330882352941175,
+          "dev_f1": 0.43118525302475447,
+          "seed": 813
+        }
+      ],
+      "splits": {
+        "dev": {
+          "accuracy": 0.5035460992907801,
+          "coverage": {
+            "all_zero_vectors": 2,
+            "char_ngrams": {
+              "any_oov": 280,
+              "documents": 282,
+              "features": 45680,
+              "no_known_feature": 2,
+              "oov": 8746
+            },
+            "word_ngrams": {
+              "any_oov": 278,
+              "documents": 282,
+              "features": 5406,
+              "no_known_feature": 2,
+              "oov": 1794
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "GREETING",
+                  1
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 5,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  18
+                ],
+                [
+                  "PORTION_DECREASE",
+                  3
+                ]
+              ],
+              "errors": 21,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ]
+              ],
+              "errors": 4,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  16
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  2
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  13
+                ],
+                [
+                  "FOOD_ADDITION",
+                  7
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 23,
+              "n": 30
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [
+                [
+                  "MEAL_RECOMMENDATION",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 4
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  3
+                ]
+              ],
+              "errors": 3,
+              "n": 8
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  2
+                ],
+                [
+                  "GREETING",
+                  2
+                ]
+              ],
+              "errors": 4,
+              "n": 4
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  2
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ],
+                [
+                  "HEALTH_KNOWLEDGE",
+                  2
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ]
+              ],
+              "errors": 8,
+              "n": 66
+            },
+            "PORTION_CHANGE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  13
+                ],
+                [
+                  "PORTION_DECREASE",
+                  3
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ]
+              ],
+              "errors": 17,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  10
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  3
+                ],
+                [
+                  "GREETING",
+                  2
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  16
+                ]
+              ],
+              "errors": 16,
+              "n": 32
+            }
+          },
+          "log_loss": 1.7643562794459673,
+          "slices": {
+            "numeric": {
+              "correct": 31,
+              "n": 62
+            },
+            "originals": {
+              "correct": 74,
+              "n": 141
+            },
+            "project": {
+              "correct": 77,
+              "n": 212
+            },
+            "public": {
+              "correct": 65,
+              "n": 70
+            },
+            "variants": {
+              "correct": 68,
+              "n": 141
+            }
+          }
+        },
+        "test": {
+          "accuracy": 0.6676470588235294,
+          "coverage": {
+            "all_zero_vectors": 0,
+            "char_ngrams": {
+              "any_oov": 340,
+              "documents": 340,
+              "features": 56448,
+              "no_known_feature": 0,
+              "oov": 10622
+            },
+            "word_ngrams": {
+              "any_oov": 333,
+              "documents": 340,
+              "features": 6788,
+              "no_known_feature": 0,
+              "oov": 2127
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  10
+                ],
+                [
+                  "FOOD_ADDITION",
+                  6
+                ],
+                [
+                  "PORTION_DECREASE",
+                  5
+                ]
+              ],
+              "errors": 21,
+              "n": 32
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "PORTION_DECREASE",
+                  10
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ],
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "FOOD_ADDITION",
+                  1
+                ]
+              ],
+              "errors": 14,
+              "n": 32
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 18
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 6
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 18
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  16
+                ]
+              ],
+              "errors": 16,
+              "n": 18
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 68
+            },
+            "PORTION_CHANGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  20
+                ],
+                [
+                  "PORTION_CHANGE",
+                  12
+                ]
+              ],
+              "errors": 32,
+              "n": 32
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  12
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  6
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            }
+          },
+          "log_loss": 1.6151573379140833,
+          "slices": {
+            "numeric": {
+              "correct": 47,
+              "n": 82
+            },
+            "originals": {
+              "correct": 116,
+              "n": 170
+            },
+            "project": {
+              "correct": 159,
+              "n": 270
+            },
+            "public": {
+              "correct": 68,
+              "n": 70
+            },
+            "variants": {
+              "correct": 111,
+              "n": 170
+            }
+          }
+        },
+        "train": {
+          "accuracy": 0.9966261808367072,
+          "coverage": {
+            "all_zero_vectors": 0,
+            "char_ngrams": {
+              "any_oov": 1476,
+              "documents": 1482,
+              "features": 239468,
+              "no_known_feature": 0,
+              "oov": 29267
+            },
+            "word_ngrams": {
+              "any_oov": 1305,
+              "documents": 1482,
+              "features": 28594,
+              "no_known_feature": 0,
+              "oov": 3502
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [],
+              "errors": 0,
+              "n": 24
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 48
+            },
+            "FOOD_ADDITION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 150
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [],
+              "errors": 0,
+              "n": 90
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 144
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 20
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 64
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 20
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 92
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 226
+            },
+            "PORTION_CHANGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_DECREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_INCREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 132
+            }
+          },
+          "log_loss": 0.420904265786261,
+          "slices": {
+            "numeric": {
+              "correct": 228,
+              "n": 228
+            },
+            "originals": {
+              "correct": 738,
+              "n": 741
+            },
+            "project": {
+              "correct": 1219,
+              "n": 1222
+            },
+            "public": {
+              "correct": 258,
+              "n": 260
+            },
+            "variants": {
+              "correct": 739,
+              "n": 741
+            }
+          }
+        }
+      },
+      "winner_training_log": {
+        "architecture": {
+          "C": 1.0
+        },
+        "dev": {
+          "accuracy": 0.5035460992907801,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              7,
+              7,
+              0,
+              0,
+              0,
+              13,
+              2,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              13,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              13,
+              1,
+              0,
+              3,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              13,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              58
+            ]
+          ],
+          "edit_recall": 0.26407271241830066,
+          "f1_macro": 0.4323785041443647,
+          "loss": 1.7643562794459673,
+          "per_intent": {
+            "CONFIRM_MEAL": {
+              "f1": 0.5,
+              "n": 6,
+              "precision": 0.35714285714285715,
+              "recall": 0.8333333333333334
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "f1": 0.8387096774193549,
+              "n": 18,
+              "precision": 1.0,
+              "recall": 0.7222222222222222
+            },
+            "FOOD_ADDITION": {
+              "f1": 0.3132530120481928,
+              "n": 34,
+              "precision": 0.2653061224489796,
+              "recall": 0.38235294117647056
+            },
+            "FOOD_COMPARISON": {
+              "f1": 0.0,
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "FOOD_REMOVAL": {
+              "f1": 0.0,
+              "n": 18,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "FOOD_SUBSTITUTION": {
+              "f1": 0.18181818181818182,
+              "n": 30,
+              "precision": 0.14893617021276595,
+              "recall": 0.23333333333333334
+            },
+            "GLUCOSE_PREDICTION": {
+              "f1": 0.6666666666666666,
+              "n": 4,
+              "precision": 1.0,
+              "recall": 0.5
+            },
+            "GREETING": {
+              "f1": 0.5555555555555556,
+              "n": 8,
+              "precision": 0.5,
+              "recall": 0.625
+            },
+            "HEALTH_KNOWLEDGE": {
+              "f1": 0.8,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "MEAL_RECOMMENDATION": {
+              "f1": 0.0,
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "NUTRITION_QUERY": {
+              "f1": 0.6666666666666666,
+              "n": 4,
+              "precision": 0.5,
+              "recall": 1.0
+            },
+            "OUT_OF_SCOPE": {
+              "f1": 0.9206349206349206,
+              "n": 66,
+              "precision": 0.9666666666666667,
+              "recall": 0.8787878787878788
+            },
+            "PORTION_CHANGE": {
+              "f1": 0.5,
+              "n": 32,
+              "precision": 0.5357142857142857,
+              "recall": 0.46875
+            },
+            "PORTION_DECREASE": {
+              "f1": 0.0,
+              "n": 18,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "PORTION_INCREASE": {
+              "f1": 0.5423728813559322,
+              "n": 32,
+              "precision": 0.5925925925925926,
+              "recall": 0.5
+            }
+          },
+          "precision_macro": 0.43553502409632094,
+          "recall_macro": 0.4762519805902159
+        },
+        "seed": 813,
+        "train_log_loss": 0.420904265786261
+      }
+    },
+    "mlp": {
+      "runs": [
+        {
+          "architecture": {
+            "hidden": 128,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.2453771786492375,
+          "dev_f1": 0.41846716409874307,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "hidden": 128,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.28293845315904137,
+          "dev_f1": 0.3835905372551553,
+          "seed": 814
+        },
+        {
+          "architecture": {
+            "hidden": 128,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.2982094226579521,
+          "dev_f1": 0.3904157338244071,
+          "seed": 815
+        },
+        {
+          "architecture": {
+            "hidden": 256,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.2891680283224401,
+          "dev_f1": 0.41556214597070346,
+          "seed": 813
+        },
+        {
+          "architecture": {
+            "hidden": 256,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.2561410675381264,
+          "dev_f1": 0.42854008330909044,
+          "seed": 814
+        },
+        {
+          "architecture": {
+            "hidden": 256,
+            "input_size": 8000,
+            "lr": 0.001
+          },
+          "dev_edit_recall": 0.2317606209150327,
+          "dev_f1": 0.427057781974204,
+          "seed": 815
+        }
+      ],
+      "splits": {
+        "dev": {
+          "accuracy": 0.4645390070921986,
+          "coverage": {
+            "all_zero_vectors": 2,
+            "char_ngrams": {
+              "any_oov": 280,
+              "documents": 282,
+              "features": 45680,
+              "no_known_feature": 2,
+              "oov": 8746
+            },
+            "word_ngrams": {
+              "any_oov": 278,
+              "documents": 282,
+              "features": 5406,
+              "no_known_feature": 2,
+              "oov": 1794
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "MEAL_RECOMMENDATION",
+                  3
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "GREETING",
+                  1
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 10,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  21
+                ],
+                [
+                  "PORTION_DECREASE",
+                  5
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  3
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ]
+              ],
+              "errors": 30,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "PORTION_DECREASE",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 4,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  16
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  2
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  13
+                ],
+                [
+                  "FOOD_ADDITION",
+                  6
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  3
+                ]
+              ],
+              "errors": 22,
+              "n": 30
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [
+                [
+                  "MEAL_RECOMMENDATION",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 4
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  5
+                ]
+              ],
+              "errors": 5,
+              "n": 8
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  2
+                ],
+                [
+                  "GREETING",
+                  1
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 4,
+              "n": 4
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 4
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "HEALTH_KNOWLEDGE",
+                  3
+                ],
+                [
+                  "CONFIRM_MEAL",
+                  1
+                ],
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  1
+                ],
+                [
+                  "GLUCOSE_PREDICTION",
+                  1
+                ],
+                [
+                  "MEAL_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "NUTRITION_QUERY",
+                  1
+                ]
+              ],
+              "errors": 9,
+              "n": 66
+            },
+            "PORTION_CHANGE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  16
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ]
+              ],
+              "errors": 17,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  5
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ],
+                [
+                  "GREETING",
+                  1
+                ]
+              ],
+              "errors": 10,
+              "n": 18
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  16
+                ],
+                [
+                  "PORTION_CHANGE",
+                  2
+                ]
+              ],
+              "errors": 18,
+              "n": 32
+            }
+          },
+          "log_loss": 1.70662522315979,
+          "slices": {
+            "numeric": {
+              "correct": 29,
+              "n": 62
+            },
+            "originals": {
+              "correct": 72,
+              "n": 141
+            },
+            "project": {
+              "correct": 70,
+              "n": 212
+            },
+            "public": {
+              "correct": 61,
+              "n": 70
+            },
+            "variants": {
+              "correct": 59,
+              "n": 141
+            }
+          }
+        },
+        "test": {
+          "accuracy": 0.6264705882352941,
+          "coverage": {
+            "all_zero_vectors": 0,
+            "char_ngrams": {
+              "any_oov": 340,
+              "documents": 340,
+              "features": 56448,
+              "no_known_feature": 0,
+              "oov": 10622
+            },
+            "word_ngrams": {
+              "any_oov": 333,
+              "documents": 340,
+              "features": 6788,
+              "no_known_feature": 0,
+              "oov": 2127
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 6
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 18
+            },
+            "FOOD_ADDITION": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  7
+                ]
+              ],
+              "errors": 7,
+              "n": 34
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  2
+                ],
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  16
+                ],
+                [
+                  "PORTION_DECREASE",
+                  6
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 23,
+              "n": 32
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [
+                [
+                  "PORTION_DECREASE",
+                  12
+                ],
+                [
+                  "FOOD_REMOVAL",
+                  2
+                ]
+              ],
+              "errors": 14,
+              "n": 32
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [
+                [
+                  "OUT_OF_SCOPE",
+                  1
+                ],
+                [
+                  "PORTION_INCREASE",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 18
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 6
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [
+                [
+                  "EXPLAIN_RECOMMENDATION",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ],
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 3,
+              "n": 4
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "FOOD_REMOVAL",
+                  1
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 18
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  16
+                ]
+              ],
+              "errors": 16,
+              "n": 18
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  1
+                ],
+                [
+                  "FOOD_COMPARISON",
+                  1
+                ]
+              ],
+              "errors": 2,
+              "n": 68
+            },
+            "PORTION_CHANGE": {
+              "destinations": [
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 32
+            },
+            "PORTION_DECREASE": {
+              "destinations": [
+                [
+                  "PORTION_INCREASE",
+                  20
+                ],
+                [
+                  "PORTION_CHANGE",
+                  12
+                ]
+              ],
+              "errors": 32,
+              "n": 32
+            },
+            "PORTION_INCREASE": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  17
+                ],
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 18,
+              "n": 18
+            }
+          },
+          "log_loss": 1.522012710571289,
+          "slices": {
+            "numeric": {
+              "correct": 39,
+              "n": 82
+            },
+            "originals": {
+              "correct": 111,
+              "n": 170
+            },
+            "project": {
+              "correct": 145,
+              "n": 270
+            },
+            "public": {
+              "correct": 68,
+              "n": 70
+            },
+            "variants": {
+              "correct": 102,
+              "n": 170
+            }
+          }
+        },
+        "train": {
+          "accuracy": 0.9932523616734144,
+          "coverage": {
+            "all_zero_vectors": 0,
+            "char_ngrams": {
+              "any_oov": 1476,
+              "documents": 1482,
+              "features": 239468,
+              "no_known_feature": 0,
+              "oov": 29267
+            },
+            "word_ngrams": {
+              "any_oov": 1305,
+              "documents": 1482,
+              "features": 28594,
+              "no_known_feature": 0,
+              "oov": 3502
+            }
+          },
+          "errors": {
+            "CONFIRM_MEAL": {
+              "destinations": [
+                [
+                  "PORTION_CHANGE",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 24
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "CONFIRM_MEAL",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 48
+            },
+            "FOOD_ADDITION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 150
+            },
+            "FOOD_COMPARISON": {
+              "destinations": [],
+              "errors": 0,
+              "n": 90
+            },
+            "FOOD_REMOVAL": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "FOOD_SUBSTITUTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 144
+            },
+            "GLUCOSE_PREDICTION": {
+              "destinations": [],
+              "errors": 0,
+              "n": 20
+            },
+            "GREETING": {
+              "destinations": [
+                [
+                  "OUT_OF_SCOPE",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 64
+            },
+            "HEALTH_KNOWLEDGE": {
+              "destinations": [
+                [
+                  "FOOD_COMPARISON",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 20
+            },
+            "MEAL_RECOMMENDATION": {
+              "destinations": [
+                [
+                  "FOOD_ADDITION",
+                  2
+                ]
+              ],
+              "errors": 2,
+              "n": 92
+            },
+            "NUTRITION_QUERY": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "OUT_OF_SCOPE": {
+              "destinations": [
+                [
+                  "FOOD_SUBSTITUTION",
+                  1
+                ]
+              ],
+              "errors": 1,
+              "n": 226
+            },
+            "PORTION_CHANGE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_DECREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 118
+            },
+            "PORTION_INCREASE": {
+              "destinations": [],
+              "errors": 0,
+              "n": 132
+            }
+          },
+          "log_loss": 0.13613037765026093,
+          "slices": {
+            "numeric": {
+              "correct": 228,
+              "n": 228
+            },
+            "originals": {
+              "correct": 735,
+              "n": 741
+            },
+            "project": {
+              "correct": 1217,
+              "n": 1222
+            },
+            "public": {
+              "correct": 255,
+              "n": 260
+            },
+            "variants": {
+              "correct": 737,
+              "n": 741
+            }
+          }
+        }
+      },
+      "winner_training_log": {
+        "architecture": {
+          "hidden": 256,
+          "input_size": 8000,
+          "lr": 0.001
+        },
+        "dev": {
+          "accuracy": 0.4645390070921986,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              8,
+              6,
+              0,
+              0,
+              0,
+              13,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              21,
+              4,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              14,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              5,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              16,
+              1,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              8,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              3,
+              0,
+              57
+            ]
+          ],
+          "edit_recall": 0.2891680283224401,
+          "f1_macro": 0.41556214597070346,
+          "loss": 1.70662522315979,
+          "per_intent": {
+            "CONFIRM_MEAL": {
+              "f1": 0.38095238095238093,
+              "n": 6,
+              "precision": 0.26666666666666666,
+              "recall": 0.6666666666666666
+            },
+            "EXPLAIN_RECOMMENDATION": {
+              "f1": 0.6153846153846154,
+              "n": 18,
+              "precision": 1.0,
+              "recall": 0.4444444444444444
+            },
+            "FOOD_ADDITION": {
+              "f1": 0.10256410256410256,
+              "n": 34,
+              "precision": 0.09090909090909091,
+              "recall": 0.11764705882352941
+            },
+            "FOOD_COMPARISON": {
+              "f1": 0.0,
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "FOOD_REMOVAL": {
+              "f1": 0.0,
+              "n": 18,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "FOOD_SUBSTITUTION": {
+              "f1": 0.20512820512820512,
+              "n": 30,
+              "precision": 0.16666666666666666,
+              "recall": 0.26666666666666666
+            },
+            "GLUCOSE_PREDICTION": {
+              "f1": 0.5714285714285714,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 0.5
+            },
+            "GREETING": {
+              "f1": 0.42857142857142855,
+              "n": 8,
+              "precision": 0.5,
+              "recall": 0.375
+            },
+            "HEALTH_KNOWLEDGE": {
+              "f1": 0.7272727272727273,
+              "n": 4,
+              "precision": 0.5714285714285714,
+              "recall": 1.0
+            },
+            "MEAL_RECOMMENDATION": {
+              "f1": 0.0,
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "NUTRITION_QUERY": {
+              "f1": 0.8,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "OUT_OF_SCOPE": {
+              "f1": 0.8976377952755905,
+              "n": 66,
+              "precision": 0.9344262295081968,
+              "recall": 0.8636363636363636
+            },
+            "PORTION_CHANGE": {
+              "f1": 0.47619047619047616,
+              "n": 32,
+              "precision": 0.4838709677419355,
+              "recall": 0.46875
+            },
+            "PORTION_DECREASE": {
+              "f1": 0.5,
+              "n": 18,
+              "precision": 0.5714285714285714,
+              "recall": 0.4444444444444444
+            },
+            "PORTION_INCREASE": {
+              "f1": 0.5283018867924528,
+              "n": 32,
+              "precision": 0.6666666666666666,
+              "recall": 0.4375
+            }
+          },
+          "precision_macro": 0.43902645095664655,
+          "recall_macro": 0.43898370964547434
+        },
+        "epoch": 4,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 2.4763058612221167,
+            "validation_edit_recall": 0.23604983660130718,
+            "validation_f1": 0.19453910973678895,
+            "validation_loss": 2.284606695175171
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.447428795007559,
+            "validation_edit_recall": 0.27092864923747273,
+            "validation_f1": 0.2286264351232479,
+            "validation_loss": 1.859626293182373
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5797558096256333,
+            "validation_edit_recall": 0.2839188453159041,
+            "validation_f1": 0.355290920394312,
+            "validation_loss": 1.7491905689239502
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.28133807527391536,
+            "validation_edit_recall": 0.2891680283224401,
+            "validation_f1": 0.41556214597070346,
+            "validation_loss": 1.70662522315979
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.15042281295606483,
+            "validation_edit_recall": 0.26053921568627453,
+            "validation_f1": 0.4253296782662908,
+            "validation_loss": 1.6826341152191162
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.08614940291293237,
+            "validation_edit_recall": 0.2512799564270152,
+            "validation_f1": 0.40146523063374623,
+            "validation_loss": 1.6553326845169067
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.05200373063142966,
+            "validation_edit_recall": 0.242020697167756,
+            "validation_f1": 0.4074856403930814,
+            "validation_loss": 1.6398084163665771
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.03476181522253071,
+            "validation_edit_recall": 0.2327614379084967,
+            "validation_f1": 0.421094214076223,
+            "validation_loss": 1.6332871913909912
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.025892118097618523,
+            "validation_edit_recall": 0.23796977124183008,
+            "validation_f1": 0.41379822143540285,
+            "validation_loss": 1.6281286478042603
+          }
+        ],
+        "seed": 813
+      }
+    }
+  }
+}

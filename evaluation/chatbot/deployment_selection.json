@@ -1,0 +1,30 @@
+{
+  "eligible_validation_ranks": {
+    "bilstm": [
+      4,
+      22,
+      7,
+      0.40712081908402054,
+      -2.1785337924957275
+    ],
+    "logreg": [
+      5,
+      23,
+      7,
+      0.38188676662654547,
+      -1.7643562794459673
+    ],
+    "mlp": [
+      5,
+      23,
+      7,
+      0.37764391067622444,
+      -1.70662522315979
+    ]
+  },
+  "lock_sha256": "1628d837037e9689609261a092b61b6a81e2bd803f2d5f0b0c0562d5fb2851ea",
+  "protocol": "Among the three hybrids, require zero safety failures, invalid catalog plans and log-count violations on dialogue validation. Maximize (dialogues passed, turns passed, context turns passed, 0.70 * historical validation macro F1 + 0.30 * historical validation edit recall, negative historical validation log loss). Freeze before scoring holdout.",
+  "selected_at_utc": "2026-12-17T09:31:41.576164+00:00",
+  "validation_sha256": "0c93eddb39570c7c11fa01e879ae83d4daf5e4d5b56bf0fa8723d64e47073e4c",
+  "winner": "logreg"
+}
