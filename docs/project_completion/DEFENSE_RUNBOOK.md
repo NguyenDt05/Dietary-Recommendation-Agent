@@ -41,6 +41,23 @@ $env:RAG_RETRIEVAL_MODE = 'kg_hybrid'
 
 Nếu FAISS không có wheel phù hợp, chỉ cài `requirements-retrieval.txt`. E5 dùng cache cục bộ tại runtime. Khi thiếu snapshot hoặc lỗi index, runtime ghi fallback và dùng BM25. Các profile benchmark nghiêm ngặt ghi lỗi thay cho việc đổi phương pháp âm thầm. [Model card E5](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3)
 
+## Trình diễn benchmark đã khóa
+
+Mở [tổng kết](../../evaluation/project_completion/FINAL_EVALUATION_SUMMARY.md) và [bản khóa](../../evaluation/project_completion/benchmark_lock.json). Dùng Runtime Evaluation để giải thích tác động của allowlist. Dùng Retrieval Benchmark để so bốn phương pháp trên cùng corpus. Mở trace Q027 và Q035 để đối chiếu độ phủ văn bản với đường KG thực trả. Dùng Response Evaluation để chỉ rõ lượt DeepSeek, fallback, từ chối và thiếu nguồn. [Truy xuất](../../evaluation/project_completion/RETRIEVAL_EVALUATION.md) · [Phản hồi](../../evaluation/project_completion/RESPONSE_EVALUATION.md)
+
+Để tái chạy, chuẩn bị E5 cache theo phiên bản trên, Neo4j cô lập `127.0.0.1:17687` theo hướng dẫn demo và `NEO4J_PASSWORD` của phiên đó. Nạp khóa DeepSeek qua môi trường hoặc `.env` cục bộ. Dùng một thư mục output khác để giữ nguyên hiện vật chính thức. Lượt Test nhận summary và JSONL cùng tên của Dev smoke cùng bản khóa. Lệnh response có thể phát sinh chi phí API. [Thiết lập Neo4j](NEO4J_DEMO.md)
+
+```powershell
+$ragReplay = Join-Path $env:TEMP ('dietary-rag-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $ragReplay
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.project_completion.benchmark_knowledge dev_smoke --output "$ragReplay/dev.json"
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.project_completion.benchmark_knowledge runtime --output "$ragReplay/runtime.json"
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.project_completion.benchmark_knowledge retrieval --output "$ragReplay/retrieval.json"
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.project_completion.benchmark_knowledge response --smoke "$ragReplay/dev.json" --output "$ragReplay/response.json"
+```
+
+File kết quả thô lưu câu hỏi, cách định tuyến, chunk thực tế, trace KG, thời gian, token quan sát được và output. Phần chấm offline chính thức gắn với hash từng câu trả lời. Nếu chạy lại DeepSeek, cần rà đầu ra mới trước khi đối chiếu điểm nội dung. [Đối chiếu 51 câu](../project_audit/11-examination-question-mapping.md)
+
 ## Lệnh kiểm chứng và rollback
 
 ```powershell

@@ -14,10 +14,10 @@
 | G1 | PASS smoke | `deepseek-flash` sinh câu trả lời từ public context, 743 token do provider báo. Chế độ vẫn opt-in. |
 | G2 | PASS cho kiểm thử | Kiểm schema, đủ ý, ID trong context, văn bản canonical và đoạn được duyệt cho câu hỏi. Prompt v1 có lượt phải fallback vì sai schema. |
 | G3 | PASS cho kiểm thử | Kiểm lại Safety với cả đầu ra và fallback, từ chối khi thiếu căn cứ. Suite sau Phase 3 đạt 93 test. |
-| E1 | DRAFT / BLOCKED | Bộ dự thảo do agent soạn có 50 câu, kiểm tự động 15 Dev/35 Test và toàn bộ chunk. Người dùng báo bộ câu hỏi của họ chưa được gửi. Chờ tiếp nhận và rà soát trước khi khóa nhãn. |
-| E2–E3 | BLOCKED | Runner và cách tính đã chuẩn bị. Chưa chấm tập Test, chưa chạy DeepSeek hàng loạt, chưa có chấm tay. |
+| E1 | Đã khóa | 50 câu đã duyệt, gồm 15 Dev và 35 Test. Runner đối chiếu mã câu, nhãn, span và đường KG. Nhãn được AI hỗ trợ. [Khóa benchmark](../../evaluation/project_completion/benchmark_lock.json) |
+| E2–E3 | Đã đo | Ba chế độ đánh giá có kết quả riêng. Bốn phương pháp retrieval và bốn profile phản hồi dùng cùng split và cấu hình đã khóa. [Tổng kết](../../evaluation/project_completion/FINAL_EVALUATION_SUMMARY.md) |
 | A1 | PASS | Collector thử nghiệm nối request, call cha/con và task ID. Phủ 606/606 request đo. |
-| A2 | PASS với profile độc lập, BLOCKED với lượt live hàng loạt | M0 NetworkX/Neo4j, M1, lỗi tiêm và tải 1/4/8 đã chạy. E3 chưa có bộ câu hỏi đã duyệt. |
+| A2 | Đã đo | M0 NetworkX/Neo4j, M1, lỗi tiêm và tải 1/4/8 đã chạy. Phép đo DeepSeek hàng loạt có riêng số lượt sinh, fallback, token và E2E latency. [Đánh giá phản hồi](../../evaluation/project_completion/RESPONSE_EVALUATION.md) |
 | A3 | PASS cho kịch bản đã chạy | Chrome qua Neo4j, M0, S1, citation và no_evidence. Feedback/M1 qua benchmark HTTP. DeepSeek trực tuyến và fallback Neo4j có artifact riêng. |
 
 [Neo4j demo](NEO4J_DEMO.md) · [Kết quả Neo4j](../../evaluation/project_completion/neo4j_evidence.json)
@@ -26,6 +26,6 @@ Sau Phase 1 chạy 81 test. Sau Phase 2 chạy 84 test. [Corpus manifest](../../
 
 [DeepSeek smoke](../../evaluation/project_completion/deepseek_smoke.json)
 
-[Câu hỏi và đáp án dự thảo](../../evaluation/project_completion/BENCHMARK_REVIEW.md) · [Qrels dự thảo](../../evaluation/project_completion/qrels_draft.json) · [Đối chiếu đề thi](../project_audit/11-examination-question-mapping.md)
+[Câu hỏi và nhãn đã duyệt](../../evaluation/project_completion/BENCHMARK_REVIEW.md) · [Qrels đã khóa](../../evaluation/project_completion/qrels_draft.json) · [Đối chiếu 51 câu thi](../project_audit/11-examination-question-mapping.md)
 
-Sau Phase 4 và Phase 5 chạy lại suite 93 test. [Benchmark Agent/Performance](../../evaluation/project_completion/REPORT.md) · [Chrome](../../evaluation/project_completion/ui_smoke.json)
+Sau Phase 4 và Phase 5 chạy lại suite 93 test. Lượt nghiệm thu bộ RAG thu thập và chạy 96 test, gồm ba ca mới của profile nghiên cứu. [Log hồi quy](../../evaluation/project_completion/regression_run.txt) · [Benchmark Agent/Performance](../../evaluation/project_completion/REPORT.md) · [Chrome](../../evaluation/project_completion/ui_smoke.json)
